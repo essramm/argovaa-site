@@ -176,10 +176,10 @@ footer{background:#040b1a;border-top:1px solid rgba(59,111,255,0.1);padding:28px
   <div class="ax-bar">
     <a href="index.html" class="ax-logo">Argovaa</a>
     <button type="button" class="ax-toggle" id="ax-toggle" aria-expanded="false" aria-controls="ax-menu">Menu</button>
-    <ul class="ax-menu" id="ax-menu"><li><a href="agent-builder.html">Build</a></li><li><a href="tokenomics.html">Cost</a></li><li><a href="benchmarks.html">Performance</a></li><li><a href="golden-signals.html" aria-current="page">Monitor</a></li><li><a href="platform.html#pricing">Pricing</a></li></ul>
+    <ul class="ax-menu" id="ax-menu"><li><a href="agent-builder.html">Build</a></li><li><a href="tokenomics.html">Cost</a></li><li><a href="benchmarks.html" aria-current="page">Performance</a></li><li><a href="golden-signals.html">Monitor</a></li><li><a href="platform.html#pricing">Pricing</a></li></ul>
     <div class="ax-actions"><span class="ax-user" id="nav-user"></span><button type="button" class="ax-link" onclick="signOut()">Sign out</button><a class="ax-btn" href="get-started.html">Get started</a></div>
   </div>
-  <div class="ax-tabs"><div class="ax-tabs-in"><span>Monitor</span><a href="golden-signals.html">Golden signals</a><a href="analyser.html" aria-current="page">GC and thread dump analyser (sign-in)</a></div></div>
+  <div class="ax-tabs"><div class="ax-tabs-in"><span>Performance</span><a href="benchmarks.html">Model leaderboard</a><a href="perftest.html">Load test your API (sign-in)</a><a href="analyser.html" aria-current="page">GC and thread dump analyser (sign-in)</a></div></div>
 </header>
 <script>
 // Show user name in nav
@@ -195,7 +195,7 @@ function signOut() {
 
 <div class="hero-banner">
   <div class="hb-pill"><span class="hb-dot"></span>Powered by Claude AI — real intelligence, not pattern matching</div>
-  <h1 class="hb-title">GC & thread dump<br><em>analyser</em></h1>
+  <h1 class="hb-title ax-title">GC and thread dump analyser</h1>
   <p class="hb-sub">Paste your GC log, thread dump, or heap data. The Argovaa AI agent analyses it instantly — identifying root causes, quantifying impact, and giving you exact fixes.</p>
 </div>
 

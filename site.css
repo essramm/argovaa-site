@@ -46,3 +46,6 @@
   .ax-tabs-in::-webkit-scrollbar{display:none}
 }
 @media (max-width:560px){.ax-cols{grid-template-columns:1fr}}
+
+/* Page headings on inner pages: same voice as the homepage */
+.ax-title{font-family:'Instrument Sans',system-ui,sans-serif!important;font-weight:500!important;font-style:normal!important;letter-spacing:-0.035em!important;line-height:1.02!important;font-size:clamp(38px,5.4vw,68px)!important;text-transform:none!important;color:#fff}

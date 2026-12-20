@@ -35,7 +35,7 @@ nav{background:var(--ink);padding:0 48px;height:58px;display:flex;align-items:ce
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:0.3}}
 
 /* HERO */
-.hero{padding:64px 48px 48px;border-bottom:1px solid var(--bd);background:var(--ink);position:relative;overflow:hidden}
+.hero{padding:64px 48px 48px;border-bottom:1px solid var(--bd);background:var(--bg);position:relative;overflow:hidden}
 .hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.03) 1px,transparent 1px);background-size:48px 48px;pointer-events:none}
 .hero-inner{max-width:1100px;margin:0 auto;position:relative;z-index:1}
 .hero-kicker{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(0,229,160,0.25);color:#00e5a0;font-family:'Space Mono',monospace;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;padding:5px 12px;margin-bottom:22px}
@@ -224,14 +224,14 @@ footer{background:#0b1528;border-top:1px solid var(--bd);padding:28px 48px;displ
     <ul class="ax-menu" id="ax-menu"><li><a href="agent-builder.html">Build</a></li><li><a href="tokenomics.html">Cost</a></li><li><a href="benchmarks.html" aria-current="page">Performance</a></li><li><a href="golden-signals.html">Monitor</a></li><li><a href="platform.html#pricing">Pricing</a></li></ul>
     <div class="ax-actions"><span class="ax-user" id="update-badge"></span><a class="ax-link" href="login.html">Sign in</a><a class="ax-btn" href="get-started.html">Get started</a></div>
   </div>
-  <div class="ax-tabs"><div class="ax-tabs-in"><span>Performance</span><a href="benchmarks.html" aria-current="page">Model leaderboard</a><a href="perftest.html">Load test your API (sign-in)</a></div></div>
+  <div class="ax-tabs"><div class="ax-tabs-in"><span>Performance</span><a href="benchmarks.html" aria-current="page">Model leaderboard</a><a href="perftest.html">Load test your API (sign-in)</a><a href="analyser.html">GC and thread dump analyser (sign-in)</a></div></div>
 </header>
 
 <section class="hero">
   <div class="hero-grid"></div>
   <div class="hero-inner">
     <div class="hero-kicker"><span class="live-dot"></span>Live AI inference benchmarks — auto-updated daily</div>
-    <h1>GPU inference<br>performance<br><em>benchmarks</em></h1>
+    <h1 class="ax-title">Model leaderboard</h1>
     <p class="hero-sub">Independent AI inference benchmarks across NVIDIA, AMD and Intel GPUs. Real data from OpenAI, Anthropic, Azure OAI and open source models — automatically refreshed every 24 hours from live sources.</p>
     <div class="hero-stats">
       <div class="hstat"><div class="hstat-val g" id="stat-models">—</div><div class="hstat-label">Models tracked</div></div>
