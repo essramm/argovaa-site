@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Argovaa — Business Outreach System</title>
+<title>Skale Labs — Business Outreach System</title>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Syne:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -178,7 +178,7 @@ tr:last-child td{border-bottom:none}
 <body>
 
 <nav>
-  <a href="index.html" class="logo">argovaa<span>.</span></a>
+  <a href="index.html" class="logo">skalelabs<span>.</span></a>
   <div class="nav-title">Business Outreach System</div>
   <div class="nav-badge"><span class="live-dot"></span>AI-Powered Lead Generation</div>
 </nav>
@@ -378,7 +378,7 @@ tr:last-child td{border-bottom:none}
         <div class="o-card selected" id="otype-nosite" onclick="selectOutreachType('nosite')">
           <div class="o-card-icon">🌐</div>
           <div class="o-card-title">No website → Build one</div>
-          <div class="o-card-desc">For businesses with no web presence. Offer Argovaa's website creation service with a simple, professional site.</div>
+          <div class="o-card-desc">For businesses with no web presence. Offer Skale Labs’ website creation service with a simple, professional site.</div>
           <span class="o-card-badge badge-red">No website found</span>
         </div>
         <div class="o-card" id="otype-noagent" onclick="selectOutreachType('noagent')">
@@ -718,26 +718,26 @@ function generateEmail() {
   document.getElementById('gen-btn').disabled = true;
 
   const prompt = selectedType === 'nosite'
-    ? `Write a friendly, professional cold outreach email from "Argovaa" (an AI platform company based in San Ramon, CA) to the owner of "${name}", a ${type||'local business'} in ${loc||'the area'}. They currently have NO website. Offer to build them a professional website quickly and affordably. ${owner ? `Address the owner as ${owner}.` : ''} 
+    ? `Write a friendly, professional cold outreach email from "Skale Labs" (an AI platform company based in San Ramon, CA) to the owner of "${name}", a ${type||'local business'} in ${loc||'the area'}. They currently have NO website. Offer to build them a professional website quickly and affordably. ${owner ? `Address the owner as ${owner}.` : ''} 
     
     The email should:
     - Be warm, not salesy
     - Mention we noticed they don't have a website
     - Explain how a website helps their specific type of business
-    - Mention Argovaa can have a site live in days
+    - Mention Skale Labs can have a site live in days
     - Include a clear call to action (reply or schedule a call)
     - Be under 200 words
-    - Sign off as "The Argovaa Team | support@argovaa.com | argovaa.com"`
-    : `Write a friendly, professional cold outreach email from "Argovaa" (an AI platform company based in San Ramon, CA) to the owner of "${name}", a ${type||'local business'} in ${loc||'the area'}. They have a website but NO AI agents or automation. ${owner ? `Address the owner as ${owner}.` : ''}
+    - Sign off as "The Skale Labs Team | support@argovaa.com | skalelabs.ai"`
+    : `Write a friendly, professional cold outreach email from "Skale Labs" (an AI platform company based in San Ramon, CA) to the owner of "${name}", a ${type||'local business'} in ${loc||'the area'}. They have a website but NO AI agents or automation. ${owner ? `Address the owner as ${owner}.` : ''}
     
     The email should:
     - Acknowledge their existing website (positive)
     - Explain what an AI agent could do specifically for their type of business (booking agent, customer service bot, FAQ bot, etc.)
-    - Mention Argovaa builds and deploys agents in under a week using their own data
+    - Mention Skale Labs builds and deploys agents in under a week using their own data
     - Keep it conversational and specific to their industry
     - Include a clear CTA (reply or book a demo)
     - Be under 200 words
-    - Sign off as "The Argovaa Team | support@argovaa.com | argovaa.com"`;
+    - Sign off as "The Skale Labs Team | support@argovaa.com | skalelabs.ai"`;
 
   function done() {
     document.getElementById('ai-thinking').classList.remove('show');
@@ -749,8 +749,8 @@ function generateEmail() {
       ? 'Let us build your website — ' + name
       : 'A quick idea for ' + name;
     var body = selectedType === 'nosite'
-      ? 'Hi' + (owner ? ' ' + owner : ' there') + ',\n\nI came across ' + name + ' while looking at local ' + (type||'businesses') + ' in ' + (loc||'the area') + ' and noticed you don\'t have a website yet.\n\nIn today\'s world, a professional website is often the first impression customers get — and without one, you could be missing out on a lot of business.\n\nAt Argovaa, we specialise in building clean, professional websites for local businesses quickly and affordably. We can have your site live in just a few days, with:\n\n• A professional online presence\n• Mobile-friendly design\n• Contact forms and booking options\n• Local SEO optimisation\n\nWould you be open to a quick 15-minute call this week?\n\nBest,\nThe Argovaa Team\nsupport@argovaa.com | argovaa.com'
-      : 'Hi' + (owner ? ' ' + owner : ' there') + ',\n\nI came across ' + name + '\'s website — it looks great! I wanted to reach out because I think there\'s an opportunity to take it even further.\n\nMany ' + (type||'businesses') + ' like yours are now using AI agents to handle customer questions 24/7, automate bookings, and personalise the experience for every visitor — without adding staff.\n\nAt Argovaa, we build and deploy custom AI agents in under a week using your own data. Imagine:\n\n• A 24/7 customer service agent\n• Automated booking and scheduling\n• AI that answers questions instantly\n\nWould you be open to a quick 15-minute demo?\n\nBest,\nThe Argovaa Team\nsupport@argovaa.com | argovaa.com';
+      ? 'Hi' + (owner ? ' ' + owner : ' there') + ',\n\nI came across ' + name + ' while looking at local ' + (type||'businesses') + ' in ' + (loc||'the area') + ' and noticed you don\'t have a website yet.\n\nIn today\'s world, a professional website is often the first impression customers get — and without one, you could be missing out on a lot of business.\n\nAt Skale Labs, we specialise in building clean, professional websites for local businesses quickly and affordably. We can have your site live in just a few days, with:\n\n• A professional online presence\n• Mobile-friendly design\n• Contact forms and booking options\n• Local SEO optimisation\n\nWould you be open to a quick 15-minute call this week?\n\nBest,\nThe Skale Labs Team\nsupport@argovaa.com | skalelabs.ai'
+      : 'Hi' + (owner ? ' ' + owner : ' there') + ',\n\nI came across ' + name + '\'s website — it looks great! I wanted to reach out because I think there\'s an opportunity to take it even further.\n\nMany ' + (type||'businesses') + ' like yours are now using AI agents to handle customer questions 24/7, automate bookings, and personalise the experience for every visitor — without adding staff.\n\nAt Skale Labs, we build and deploy custom AI agents in under a week using your own data. Imagine:\n\n• A 24/7 customer service agent\n• Automated booking and scheduling\n• AI that answers questions instantly\n\nWould you be open to a quick 15-minute demo?\n\nBest,\nThe Skale Labs Team\nsupport@argovaa.com | skalelabs.ai';
     document.getElementById('email-subject').value = subject;
     document.getElementById('email-body').value = body;
     done();
@@ -762,7 +762,7 @@ function generateEmail() {
     body: JSON.stringify({
       model: 'claude-sonnet-4-20250514',
       max_tokens: 600,
-      system: 'You write concise, warm, personalised outreach emails for a tech company called Argovaa. Always include a specific subject line on the first line formatted as "Subject: [subject line here]" then a blank line then the email body.',
+      system: 'You write concise, warm, personalised outreach emails for a tech company called Skale Labs. Always include a specific subject line on the first line formatted as "Subject: [subject line here]" then a blank line then the email body.',
       messages: [{ role: 'user', content: prompt }]
     })
   }).then(function(res) {

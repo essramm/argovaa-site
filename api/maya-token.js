@@ -1,6 +1,6 @@
 // api/maya-token.js
 //
-// Gives a website visitor a short-lived ticket to talk to Maya, Argovaa's AI
+// Gives a website visitor a short-lived ticket to talk to Maya, Skale Labs’ AI
 // assistant. The ticket is a LiveKit access token for a brand-new private room,
 // and it asks LiveKit to send the "maya" agent into that room.
 //
@@ -17,7 +17,7 @@ import crypto from 'node:crypto';
 const AGENT_NAME = 'maya';
 const TOKEN_TTL_SECONDS = 10 * 60;
 
-const BASE_ORIGINS = ['https://argovaa.com', 'https://www.argovaa.com'];
+const BASE_ORIGINS = ['https://skalelabs.ai', 'https://www.skalelabs.ai'];
 
 // Best-effort abuse brake: max tokens per IP per window, per server instance.
 const RATE_WINDOW_MS = 10 * 60 * 1000;
@@ -34,7 +34,7 @@ function isAllowed(origin) {
   // This project's own Vercel preview deployments.
   try {
     const host = new URL(origin).hostname;
-    return host.endsWith('.vercel.app') && host.includes('argovaa');
+    return host.endsWith('.vercel.app') && host.includes('skalelabs');
   } catch {
     return false;
   }
@@ -71,7 +71,8 @@ function liveKitToken({ apiKey, apiSecret, identity, name, room }) {
       canPublishData: true,
     },
     roomConfig: {
-      agents: [{ agentName: AGENT_NAME }],
+      // Tells Maya which company she represents on this site (see agent.py BRANDS).
+      agents: [{ agentName: AGENT_NAME, metadata: JSON.stringify({ brand: 'skalelabs' }) }],
     },
   };
   const unsigned = `${b64url(JSON.stringify(header))}.${b64url(JSON.stringify(payload))}`;

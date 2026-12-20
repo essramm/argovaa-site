@@ -1,6 +1,6 @@
 // api/agent-chat.js
 //
-// Serverless function that lets a browser talk to an Argovaa agent without ever
+// Serverless function that lets a browser talk to an Skale Labs agent without ever
 // seeing your Anthropic key. The key stays in Vercel's environment variables.
 //
 //   POST /api/agent-chat
@@ -32,8 +32,8 @@ const DEFAULT_MAX_TOKENS = 1024;
 // Sites allowed to call this function. Extra origins can be added in Vercel via
 // ALLOWED_ORIGINS as a comma-separated list, without editing this file.
 const BASE_ORIGINS = [
-  'https://argovaa.com',
-  'https://www.argovaa.com',
+  'https://skalelabs.ai',
+  'https://www.skalelabs.ai',
   'https://californiahairsurgeon.com',
   'https://www.californiahairsurgeon.com',
 ];
@@ -220,7 +220,7 @@ async function fetchDoc(doc, hosts) {
       redirect: 'follow',
       headers: {
         accept: 'text/html',
-        'user-agent': 'ArgovaaPatientAssistant/1.0 (+https://www.argovaa.com)',
+        'user-agent': 'SkaleLabsPatientAssistant/1.0 (+https://www.skalelabs.ai)',
       },
     });
     // If a redirect sent us somewhere else, don't trust it.

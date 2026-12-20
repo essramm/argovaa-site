@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Argovaa – AI-powered GC log and thread dump analyser. Paste your logs and get instant AI diagnosis, root cause analysis and JVM tuning recommendations.">
-<title>Argovaa – GC & Thread Dump Analyser</title>
+<meta name="description" content="Skale Labs – AI-powered GC log and thread dump analyser. Paste your logs and get instant AI diagnosis, root cause analysis and JVM tuning recommendations.">
+<title>Skale Labs – GC & Thread Dump Analyser</title>
 <script>
 // Auth guard — redirect to login if not signed in
 (function(){
@@ -174,7 +174,7 @@ footer{background:#040b1a;border-top:1px solid rgba(59,111,255,0.1);padding:28px
 
 <header class="ax-head" id="ax-head">
   <div class="ax-bar">
-    <a href="index.html" class="ax-logo">Argovaa</a>
+    <a href="index.html" class="ax-logo">Skale Labs</a>
     <button type="button" class="ax-toggle" id="ax-toggle" aria-expanded="false" aria-controls="ax-menu">Menu</button>
     <ul class="ax-menu" id="ax-menu"><li><a href="index.html#services">Services</a></li><li><a href="agent-builder.html">Build</a></li><li><a href="benchmarks.html" aria-current="page">Performance</a></li><li><a href="golden-signals.html">Monitor</a></li><li><a href="tokenomics.html">Cost</a></li><li><a href="platform.html#pricing">Plans</a></li></ul>
     <div class="ax-actions"><span class="ax-user" id="nav-user"></span><button type="button" class="ax-link" onclick="signOut()">Sign out</button><a class="ax-btn" href="get-started.html">Get started</a></div>
@@ -196,7 +196,7 @@ function signOut() {
 <div class="hero-banner">
   <div class="hb-pill"><span class="hb-dot"></span>Powered by Claude AI — real intelligence, not pattern matching</div>
   <h1 class="hb-title ax-title">GC and thread dump analyser</h1>
-  <p class="hb-sub">Paste your GC log, thread dump, or heap data. The Argovaa AI agent analyses it instantly — identifying root causes, quantifying impact, and giving you exact fixes.</p>
+  <p class="hb-sub">Paste your GC log, thread dump, or heap data. The Skale Labs agent analyses it instantly — identifying root causes, quantifying impact, and giving you exact fixes.</p>
 </div>
 
 <div class="app-wrap">
@@ -296,7 +296,7 @@ function signOut() {
         <div class="chat-msgs" id="chat-msgs">
           <div class="chat-msg fade-in">
             <div class="cav ai">AV</div>
-            <div class="cbub ai-b">Hi! I'm the Argovaa AI agent powered by Claude. Run an analysis above, then ask me anything — I can explain issues in detail, suggest JVM tuning flags, compare options, or help you understand GC behaviour for your specific workload.</div>
+            <div class="cbub ai-b">Hi! I'm the Skale Labs agent powered by Claude. Run an analysis above, then ask me anything — I can explain issues in detail, suggest JVM tuning flags, compare options, or help you understand GC behaviour for your specific workload.</div>
           </div>
         </div>
         <div class="chat-chips" id="chat-chips">
@@ -318,7 +318,7 @@ function signOut() {
 <footer class="ax-foot" id="ax-foot">
   <div class="ax-foot-in">
     <div class="ax-cols">
-      <div><a href="index.html" class="ax-logo">Argovaa</a>
+      <div><a href="index.html" class="ax-logo">Skale Labs</a>
         <p>Websites and AI assistants for small businesses, and visibility for the teams who run AI.</p></div>
       <div><h4>Services</h4><ul>
         <li><a href="get-started.html">Websites</a></li><li><a href="get-started.html">AI assistants</a></li>
@@ -331,7 +331,7 @@ function signOut() {
         <li><a href="index.html#team">Team</a></li><li><a href="mailto:support@argovaa.com">support@argovaa.com</a></li>
         <li><a href="login.html">Sign in</a></li></ul></div>
     </div>
-    <div class="ax-legal"><span>© 2026 Argovaa AI · San Ramon, California</span><span>Maya is an AI assistant.</span></div>
+    <div class="ax-legal"><span>© 2026 Skale Labs · San Ramon, California</span><span>Maya is an AI assistant.</span></div>
   </div>
 </footer>
 
@@ -371,20 +371,20 @@ const samples = {
 [2025-04-18T10:22:01.567+0000][gc] GC(146) Pause Full (G1 Evacuation Pause) 1980M->1960M(2048M) 7891.234ms`,
   thread: `"http-nio-8080-exec-3" #42 daemon prio=5 os_prio=0 cpu=12345.67ms elapsed=3456.78s tid=0x00007f1234567890 nid=0x1234 waiting for monitor entry [0x00007f9876543210]
    java.lang.Thread.State: BLOCKED (on object monitor)
-	at com.argovaa.service.UserSessionService.acquireSession(UserSessionService.java:142)
-	- waiting to lock <0x000000076b3a5678> (a com.argovaa.pool.ConnectionPool)
-	at com.argovaa.servlet.RequestHandler.handle(RequestHandler.java:89)
+	at com.skalelabs.service.UserSessionService.acquireSession(UserSessionService.java:142)
+	- waiting to lock <0x000000076b3a5678> (a com.skalelabs.pool.ConnectionPool)
+	at com.skalelabs.servlet.RequestHandler.handle(RequestHandler.java:89)
 
 "scheduled-task-1" #18 daemon prio=5 os_prio=0 cpu=8901.23ms elapsed=3456.78s tid=0x00007f9876543210 nid=0x5678 waiting for monitor entry
    java.lang.Thread.State: BLOCKED (on object monitor)
-	at com.argovaa.pool.ConnectionPool.getConnection(ConnectionPool.java:67)
-	- waiting to lock <0x000000076b3a9012> (a com.argovaa.service.UserSessionService)
-	at com.argovaa.scheduler.SessionCleanupTask.run(SessionCleanupTask.java:44)
+	at com.skalelabs.pool.ConnectionPool.getConnection(ConnectionPool.java:67)
+	- waiting to lock <0x000000076b3a9012> (a com.skalelabs.service.UserSessionService)
+	at com.skalelabs.scheduler.SessionCleanupTask.run(SessionCleanupTask.java:44)
 
 "http-nio-8080-exec-4" #43 daemon prio=5 os_prio=0 cpu=234.56ms elapsed=3456.78s
    java.lang.Thread.State: WAITING (on object monitor)
 	at java.lang.Object.wait(Native Method)
-	at com.argovaa.pool.ConnectionPool.awaitConnection(ConnectionPool.java:123)`
+	at com.skalelabs.pool.ConnectionPool.awaitConnection(ConnectionPool.java:123)`
 };
 
 function switchMode(mode, el) {
@@ -601,7 +601,7 @@ async function sendChat() {
       body: JSON.stringify({
         model: 'claude-sonnet-4-20250514',
         max_tokens: 1000,
-        system: `You are an expert JVM performance engineer for Argovaa. Answer questions about GC tuning, thread analysis, heap memory, and JVM performance. Be concise, technical, and actionable. Use inline code formatting for JVM flags and class names. Keep responses under 200 words. ${context}`,
+        system: `You are an expert JVM performance engineer for Skale Labs. Answer questions about GC tuning, thread analysis, heap memory, and JVM performance. Be concise, technical, and actionable. Use inline code formatting for JVM flags and class names. Keep responses under 200 words. ${context}`,
         messages: [{ role: 'user', content: val }]
       })
     });

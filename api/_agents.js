@@ -1,6 +1,6 @@
 // api/_agents.js
 //
-// Server-side agent definitions for Argovaa.
+// Server-side agent definitions for Skale Labs.
 //
 // The browser sends only an agent KEY (e.g. "hair-restoration-patient-assistant").
 // The system prompt and knowledge index live here, on the server, so nobody can

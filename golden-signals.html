@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Argovaa — Golden Signals for AI Agents</title>
+<title>Skale Labs — Golden Signals for AI Agents</title>
 <meta name="description" content="Monitor throughput, availability, latency, and errors across every AI agent in your stack. Full-stack reliability for agentic workloads.">
 <script>
 (function(){try{const s=JSON.parse(localStorage.getItem('argovaa_session')||'{}');window._isLoggedIn=!!s.loggedIn;}catch(e){window._isLoggedIn=false;}})();
@@ -139,7 +139,7 @@ footer{background:#0a0f1c;border-top:1px solid rgba(255,255,255,0.06);padding:28
 
 <header class="ax-head" id="ax-head">
   <div class="ax-bar">
-    <a href="index.html" class="ax-logo">Argovaa</a>
+    <a href="index.html" class="ax-logo">Skale Labs</a>
     <button type="button" class="ax-toggle" id="ax-toggle" aria-expanded="false" aria-controls="ax-menu">Menu</button>
     <ul class="ax-menu" id="ax-menu"><li><a href="index.html#services">Services</a></li><li><a href="agent-builder.html">Build</a></li><li><a href="benchmarks.html">Performance</a></li><li><a href="golden-signals.html" aria-current="page">Monitor</a></li><li><a href="tokenomics.html">Cost</a></li><li><a href="platform.html#pricing">Plans</a></li></ul>
     <div class="ax-actions"><a class="ax-link" href="login.html">Sign in</a><a class="ax-btn" href="get-started.html">Get started</a></div>
@@ -235,7 +235,7 @@ footer{background:#0a0f1c;border-top:1px solid rgba(255,255,255,0.06);padding:28
   <div class="max">
     <div class="sec-tag">Customer snippet hub</div>
     <div class="sec-h" style="margin-bottom:8px">INSTRUMENT YOUR SERVICE<br><span class="acc">IN MINUTES</span></div>
-    <p style="font-size:15px;color:var(--mid);max-width:520px;line-height:1.75;font-weight:300;margin-bottom:28px">Copy one snippet into your service to start sending golden signals to Argovaa. Production code is locked — sign in to access your API key and copy-ready snippets.</p>
+    <p style="font-size:15px;color:var(--mid);max-width:520px;line-height:1.75;font-weight:300;margin-bottom:28px">Copy one snippet into your service to start sending golden signals to Skale Labs. Production code is locked — sign in to access your API key and copy-ready snippets.</p>
 
     <div class="snippet-tabs">
       <button class="stab on" onclick="showSnippet('js',this)">JavaScript</button>
@@ -251,14 +251,14 @@ footer{background:#0a0f1c;border-top:1px solid rgba(255,255,255,0.06);padding:28
         </div>
         <div class="code-body" id="js-code-wrap">
           <pre id="js-code"><span class="kw">&lt;script&gt;</span>
-  <span class="var">window</span>.<span class="var">ArgovaaConfig</span> = {
+  <span class="var">window</span>.<span class="var">SkaleLabsConfig</span> = {
     <span class="var">apiKey</span>: <span class="str">"YOUR_PUBLIC_CLIENT_KEY"</span>,
     <span class="var">service</span>: <span class="str">"customer-agent-app"</span>,
     <span class="var">environment</span>: <span class="str">"production"</span>,
     <span class="var">dashboardId</span>: <span class="str">"golden-signals"</span>
   };
 <span class="kw">&lt;/script&gt;</span>
-<span class="kw">&lt;script</span> src=<span class="str">"https://cdn.argovaa.com/telemetry/argovaa-golden-signals.js"</span> <span class="var">async</span><span class="kw">&gt;&lt;/script&gt;</span>
+<span class="kw">&lt;script</span> src=<span class="str">"https://cdn.skalelabs.ai/telemetry/skalelabs-golden-signals.js"</span> <span class="var">async</span><span class="kw">&gt;&lt;/script&gt;</span>
 
 <span class="cm">// Automatically tracks: throughput, latency, errors, availability</span>
 <span class="cm">// on every agent call. No additional code needed.</span></pre>
@@ -273,20 +273,20 @@ footer{background:#0a0f1c;border-top:1px solid rgba(255,255,255,0.06);padding:28
     <div class="snippet-panel" id="sp-node">
       <div class="code-block">
         <div class="code-head">
-          <span class="code-lang">Node.js — npm install @argovaa/sdk</span>
+          <span class="code-lang">Node.js — npm install @skalelabs/sdk</span>
           <button class="code-copy" onclick="copySnip('node-code')">Copy</button>
         </div>
         <div class="code-body">
-          <pre id="node-code"><span class="kw">import</span> { <span class="var">Argovaa</span> } <span class="kw">from</span> <span class="str">"@argovaa/sdk"</span>;
+          <pre id="node-code"><span class="kw">import</span> { <span class="var">Skale Labs</span> } <span class="kw">from</span> <span class="str">"@skalelabs/sdk"</span>;
 
-<span class="kw">const</span> <span class="var">argovaa</span> = <span class="kw">new</span> <span class="fn">Argovaa</span>({
+<span class="kw">const</span> <span class="var">skalelabs</span> = <span class="kw">new</span> <span class="fn">Skale Labs</span>({
   <span class="var">apiKey</span>: process.<span class="var">env</span>.<span class="var">ARGOVAA_API_KEY</span>,
   <span class="var">service</span>: <span class="str">"agent-runtime-api"</span>,
   <span class="var">environment</span>: <span class="str">"production"</span>
 });
 
 <span class="kw">export async function</span> <span class="fn">runAgent</span>(req, res) {
-  <span class="kw">const</span> <span class="var">trace</span> = <span class="var">argovaa</span>.<span class="fn">startTrace</span>(<span class="str">"agent_request"</span>, {
+  <span class="kw">const</span> <span class="var">trace</span> = <span class="var">skalelabs</span>.<span class="fn">startTrace</span>(<span class="str">"agent_request"</span>, {
     <span class="var">tenantId</span>: req.headers[<span class="str">"x-tenant-id"</span>],
     <span class="var">agentName</span>: <span class="str">"support-agent"</span>
   });
@@ -315,20 +315,20 @@ footer{background:#0a0f1c;border-top:1px solid rgba(255,255,255,0.06);padding:28
     <div class="snippet-panel" id="sp-python">
       <div class="code-block">
         <div class="code-head">
-          <span class="code-lang">Python — pip install argovaa-sdk</span>
+          <span class="code-lang">Python — pip install skalelabs-sdk</span>
           <button class="code-copy" onclick="copySnip('py-code')">Copy</button>
         </div>
         <div class="code-body">
-          <pre id="py-code"><span class="kw">from</span> <span class="var">argovaa</span> <span class="kw">import</span> <span class="var">Argovaa</span>
+          <pre id="py-code"><span class="kw">from</span> <span class="var">skalelabs</span> <span class="kw">import</span> <span class="var">Skale Labs</span>
 
-<span class="var">argovaa</span> = <span class="fn">Argovaa</span>(
+<span class="var">skalelabs</span> = <span class="fn">Skale Labs</span>(
     api_key=os.environ[<span class="str">"ARGOVAA_API_KEY"</span>],
     service=<span class="str">"agent-runtime-api"</span>,
     environment=<span class="str">"production"</span>
 )
 
 <span class="kw">def</span> <span class="fn">run_agent</span>(request):
-    <span class="kw">with</span> argovaa.<span class="fn">trace</span>(<span class="str">"agent_request"</span>, agent_name=<span class="str">"finance-agent"</span>) <span class="kw">as</span> trace:
+    <span class="kw">with</span> skalelabs.<span class="fn">trace</span>(<span class="str">"agent_request"</span>, agent_name=<span class="str">"finance-agent"</span>) <span class="kw">as</span> trace:
         <span class="kw">try</span>:
             response = agent.<span class="fn">execute</span>(request.json)
             trace.<span class="fn">throughput</span>(requests=<span class="num">1</span>, tokens=response.usage.total_tokens)
@@ -352,7 +352,7 @@ footer{background:#0a0f1c;border-top:1px solid rgba(255,255,255,0.06);padding:28
 <!-- PRICING: single table lives on platform.html#pricing -->
 <div style="background:#0d1420;padding:36px 40px;text-align:center;font-family:'Instrument Sans',system-ui,sans-serif">
   <div style="font-family:'DM Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:1.5px;color:rgba(255,255,255,0.45);margin-bottom:10px">Plans</div>
-  <div style="color:#fff;font-size:18px;margin-bottom:18px">Golden-signal monitoring is included in every Argovaa plan.</div>
+  <div style="color:#fff;font-size:18px;margin-bottom:18px">Golden-signal monitoring is included in every Skale Labs plan.</div>
   <a href="platform.html#pricing" style="background:#2563eb;color:#fff;padding:11px 22px;text-decoration:none;font-size:14px;display:inline-block;margin:4px">See pricing →</a>
   <a href="get-started.html" style="color:#fff;padding:11px 22px;text-decoration:none;font-size:14px;border:1px solid rgba(255,255,255,0.25);display:inline-block;margin:4px">Free consultation</a>
 </div>
@@ -360,7 +360,7 @@ footer{background:#0a0f1c;border-top:1px solid rgba(255,255,255,0.06);padding:28
 <footer class="ax-foot" id="ax-foot">
   <div class="ax-foot-in">
     <div class="ax-cols">
-      <div><a href="index.html" class="ax-logo">Argovaa</a>
+      <div><a href="index.html" class="ax-logo">Skale Labs</a>
         <p>Websites and AI assistants for small businesses, and visibility for the teams who run AI.</p></div>
       <div><h4>Services</h4><ul>
         <li><a href="get-started.html">Websites</a></li><li><a href="get-started.html">AI assistants</a></li>
@@ -373,7 +373,7 @@ footer{background:#0a0f1c;border-top:1px solid rgba(255,255,255,0.06);padding:28
         <li><a href="index.html#team">Team</a></li><li><a href="mailto:support@argovaa.com">support@argovaa.com</a></li>
         <li><a href="login.html">Sign in</a></li></ul></div>
     </div>
-    <div class="ax-legal"><span>© 2026 Argovaa AI · San Ramon, California</span><span>Maya is an AI assistant.</span></div>
+    <div class="ax-legal"><span>© 2026 Skale Labs · San Ramon, California</span><span>Maya is an AI assistant.</span></div>
   </div>
 </footer>
 

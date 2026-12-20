@@ -1,4 +1,4 @@
-// maya-widget.js — "Talk to Maya", Argovaa's AI assistant.
+// maya-widget.js — "Talk to Maya", Skale Labs’ AI assistant.
 //
 // Adds a floating launcher and a panel with two ways to talk to Maya:
 //  • Video call: face to face over LiveKit. /api/maya-token gives this browser a
@@ -11,7 +11,7 @@ const LIVEKIT_URL = 'https://cdn.jsdelivr.net/npm/livekit-client@2.26.3/dist/liv
 const TOKEN_URL = '/api/maya-token';
 const CHAT_URL = '/api/maya-chat';
 const PHOTO = '/img/maya.jpg';
-const GREETING = "Hi, I'm Maya, Argovaa's AI assistant. What kind of business do you run?";
+const GREETING = "Hi, I'm Maya, Skale Labs’ AI assistant. What kind of business do you run?";
 
 const css = `
 .maya-launch{position:fixed;right:22px;bottom:22px;z-index:9998;display:flex;align-items:center;gap:10px;
@@ -72,13 +72,13 @@ const css = `
 `;
 
 const html = `
-<button class="maya-launch" type="button" aria-label="Talk to Maya, Argovaa's AI assistant">
+<button class="maya-launch" type="button" aria-label="Talk to Maya, Skale Labs’ AI assistant">
   <img src="${PHOTO}" alt=""><i class="dot"></i><span>Talk to Maya</span>
 </button>
-<div class="maya-panel" role="dialog" aria-label="Talk to Maya, Argovaa's AI assistant">
+<div class="maya-panel" role="dialog" aria-label="Talk to Maya, Skale Labs’ AI assistant">
   <div class="maya-head">
     <img src="${PHOTO}" alt="">
-    <div class="who"><b>Maya</b><small>Argovaa’s AI assistant</small></div>
+    <div class="who"><b>Maya</b><small>Skale Labs’ AI assistant</small></div>
     <button class="maya-x" type="button" aria-label="Close">×</button>
   </div>
   <div class="maya-tabs" role="tablist">
@@ -87,7 +87,7 @@ const html = `
   </div>
   <div class="maya-video">
     <div class="maya-stage">
-      <img src="${PHOTO}" alt="Maya, Argovaa's AI assistant">
+      <img src="${PHOTO}" alt="Maya, Skale Labs’ AI assistant">
       <video playsinline autoplay muted></video>
       <div class="maya-status">Ready when you are</div>
     </div>
@@ -142,8 +142,8 @@ function linkify(text) {
   const esc = text.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   return esc
     .replace(/\bhttps?:\/\/[^\s<]+[^\s<.,;:!?)]/g, (u) => `<a href="${u}" target="_blank" rel="noopener">${u}</a>`)
-    .replace(/(^|[\s(])((?:www\.)?argovaa\.com\/[^\s<]*[^\s<.,;:!?)])/g, (m, pre, u) => `${pre}<a href="https://${u.replace(/^www\./, 'www.')}" target="_blank" rel="noopener">${u}</a>`)
-    .replace(/\b([\w.+-]+@argovaa\.com)\b/g, '<a href="mailto:$1">$1</a>');
+    .replace(/(^|[\s(])((?:www\.)?skalelabs\.com\/[^\s<]*[^\s<.,;:!?)])/g, (m, pre, u) => `${pre}<a href="https://${u.replace(/^www\./, 'www.')}" target="_blank" rel="noopener">${u}</a>`)
+    .replace(/\b([\w.+-]+@skalelabs\.com)\b/g, '<a href="mailto:$1">$1</a>');
 }
 function addMsg(who, text, cls = '') {
   const el = document.createElement('div');

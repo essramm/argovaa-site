@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Argovaa — Token Cost of Ownership (TCO)</title>
+<title>Skale Labs — Token Cost of Ownership (TCO)</title>
 <meta name="description" content="Instrument your AI service, pull AWS CUR cloud costs, blend LLM token costs, and get the true total cost of ownership per request.">
 <script>
 (function(){
@@ -181,7 +181,7 @@ footer{background:var(--ink);border-top:1px solid rgba(255,255,255,0.08);padding
 
 <header class="ax-head" id="ax-head">
   <div class="ax-bar">
-    <a href="index.html" class="ax-logo">Argovaa</a>
+    <a href="index.html" class="ax-logo">Skale Labs</a>
     <button type="button" class="ax-toggle" id="ax-toggle" aria-expanded="false" aria-controls="ax-menu">Menu</button>
     <ul class="ax-menu" id="ax-menu"><li><a href="index.html#services">Services</a></li><li><a href="agent-builder.html">Build</a></li><li><a href="benchmarks.html">Performance</a></li><li><a href="golden-signals.html">Monitor</a></li><li><a href="tokenomics.html" aria-current="page">Cost</a></li><li><a href="platform.html#pricing">Plans</a></li></ul>
     <div class="ax-actions"><span class="ax-user" id="nav-user"></span><button type="button" class="ax-link" onclick="signOut()">Sign out</button><a class="ax-btn" href="get-started.html">Get started</a></div>
@@ -248,39 +248,39 @@ footer{background:var(--ink);border-top:1px solid rgba(255,255,255,0.08);padding
 <div class="panel on" id="panel-1">
   <div class="panel-inner">
     <div class="sec-lbl" style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-bottom:10px;display:flex;align-items:center;gap:8px"><span style="width:20px;height:1px;background:var(--accent)"></span>Step 1 — Instrument your service</div>
-    <div style="font-family:'Instrument Sans',sans-serif;font-size:clamp(28px,3vw,44px);line-height:0.95;color:var(--ink);margin-bottom:8px;font-weight:500;letter-spacing:-0.02em">ADD THE ARGOVAA SDK<br><span style="color:var(--accent)">TO YOUR SERVICE</span></div>
-    <p style="font-size:14px;color:var(--mid);max-width:600px;line-height:1.75;margin-bottom:32px;font-weight:300">Copy one of the snippets below into your service. The SDK tracks token usage, latency, and request metadata — sending it to Argovaa for cost blending.</p>
+    <div style="font-family:'Instrument Sans',sans-serif;font-size:clamp(28px,3vw,44px);line-height:0.95;color:var(--ink);margin-bottom:8px;font-weight:500;letter-spacing:-0.02em">ADD THE SKALE LABS SDK<br><span style="color:var(--accent)">TO YOUR SERVICE</span></div>
+    <p style="font-size:14px;color:var(--mid);max-width:600px;line-height:1.75;margin-bottom:32px;font-weight:300">Copy one of the snippets below into your service. The SDK tracks token usage, latency, and request metadata — sending it to Skale Labs for cost blending.</p>
 
     <div class="two-col">
       <div>
         <!-- Python SDK -->
         <div class="code-block">
           <div class="code-head">
-            <span class="code-lang">Python — pip install argovaa-sdk</span>
+            <span class="code-lang">Python — pip install skalelabs-sdk</span>
             <button class="code-copy" onclick="copyCode('py-code')">Copy</button>
           </div>
-          <div class="code-body"><pre id="py-code"><span class="kw">import</span> <span class="var">argovaa</span>
+          <div class="code-body"><pre id="py-code"><span class="kw">import</span> <span class="var">skalelabs</span>
 <span class="kw">from</span> <span class="var">openai</span> <span class="kw">import</span> <span class="var">OpenAI</span>
 
-<span class="cm"># Initialise with your Argovaa API key</span>
-<span class="var">argovaa</span>.<span class="fn">init</span>(
+<span class="cm"># Initialise with your Skale Labs API key</span>
+<span class="var">skalelabs</span>.<span class="fn">init</span>(
   api_key=<span class="str">"arg_live_xxxxxxxxxxxx"</span>,
   service_name=<span class="str">"my-ai-service"</span>,
   environment=<span class="str">"production"</span>
 )
 
 <span class="cm"># Wrap your existing LLM client</span>
-<span class="var">client</span> = <span class="var">argovaa</span>.<span class="fn">wrap</span>(<span class="fn">OpenAI</span>())
+<span class="var">client</span> = <span class="var">skalelabs</span>.<span class="fn">wrap</span>(<span class="fn">OpenAI</span>())
 
 <span class="cm"># Use exactly as before — tracking is automatic</span>
 <span class="var">response</span> = <span class="var">client</span>.chat.completions.<span class="fn">create</span>(
   model=<span class="str">"gpt-4o"</span>,
   messages=[{<span class="str">"role"</span>: <span class="str">"user"</span>, <span class="str">"content"</span>: prompt}],
-  <span class="cm"># Argovaa captures: tokens, latency, cost, model</span>
+  <span class="cm"># Skale Labs captures: tokens, latency, cost, model</span>
 )
 
 <span class="cm"># Optionally tag requests for cost attribution</span>
-<span class="kw">with</span> <span class="var">argovaa</span>.<span class="fn">trace</span>(
+<span class="kw">with</span> <span class="var">skalelabs</span>.<span class="fn">trace</span>(
   user_id=<span class="var">user_id</span>,
   feature=<span class="str">"document-summary"</span>,
   tenant=<span class="var">tenant_id</span>       <span class="cm"># for multi-tenant billing</span>
@@ -291,21 +291,21 @@ footer{background:var(--ink);border-top:1px solid rgba(255,255,255,0.08);padding
         <!-- Node SDK -->
         <div class="code-block">
           <div class="code-head">
-            <span class="code-lang">Node.js — npm install @argovaa/sdk</span>
+            <span class="code-lang">Node.js — npm install @skalelabs/sdk</span>
             <button class="code-copy" onclick="copyCode('node-code')">Copy</button>
           </div>
-          <div class="code-body"><pre id="node-code"><span class="kw">import</span> { <span class="var">Argovaa</span> } <span class="kw">from</span> <span class="str">'@argovaa/sdk'</span>;
+          <div class="code-body"><pre id="node-code"><span class="kw">import</span> { <span class="var">Skale Labs</span> } <span class="kw">from</span> <span class="str">'@skalelabs/sdk'</span>;
 <span class="kw">import</span> <span class="var">OpenAI</span> <span class="kw">from</span> <span class="str">'openai'</span>;
 
-<span class="cm">// Initialise Argovaa</span>
-<span class="kw">const</span> <span class="var">argovaa</span> = <span class="kw">new</span> <span class="fn">Argovaa</span>({
+<span class="cm">// Initialise Skale Labs</span>
+<span class="kw">const</span> <span class="var">skalelabs</span> = <span class="kw">new</span> <span class="fn">Skale Labs</span>({
   apiKey: <span class="str">'arg_live_xxxxxxxxxxxx'</span>,
   serviceName: <span class="str">'my-ai-service'</span>,
   environment: <span class="str">'production'</span>,
 });
 
 <span class="cm">// Wrap your OpenAI client</span>
-<span class="kw">const</span> <span class="var">openai</span> = <span class="var">argovaa</span>.<span class="fn">wrap</span>(<span class="kw">new</span> <span class="fn">OpenAI</span>());
+<span class="kw">const</span> <span class="var">openai</span> = <span class="var">skalelabs</span>.<span class="fn">wrap</span>(<span class="kw">new</span> <span class="fn">OpenAI</span>());
 
 <span class="cm">// Tracking is fully automatic from here</span>
 <span class="kw">const</span> <span class="var">response</span> = <span class="kw">await</span> <span class="var">openai</span>.chat.completions.<span class="fn">create</span>({
@@ -314,7 +314,7 @@ footer{background:var(--ink);border-top:1px solid rgba(255,255,255,0.08);padding
 });
 
 <span class="cm">// Tag for multi-tenant cost attribution</span>
-<span class="kw">await</span> <span class="var">argovaa</span>.<span class="fn">trace</span>({
+<span class="kw">await</span> <span class="var">skalelabs</span>.<span class="fn">trace</span>({
   userId: <span class="var">userId</span>,
   feature: <span class="str">'document-summary'</span>,
   tenant: <span class="var">tenantId</span>,
@@ -355,7 +355,7 @@ footer{background:var(--ink);border-top:1px solid rgba(255,255,255,0.08);padding
         <!-- Your API key -->
         <div class="card">
           <div class="card-head">
-            <div class="card-title">Your Argovaa API key</div>
+            <div class="card-title">Your Skale Labs API key</div>
           </div>
           <div class="card-body">
             <div style="background:var(--surface2);border:1px solid var(--bd);padding:12px 14px;font-family:'DM Mono',monospace;font-size:12px;color:var(--accent);display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
@@ -465,7 +465,7 @@ footer{background:var(--ink);border-top:1px solid rgba(255,255,255,0.08);padding
               </div>
               <div style="display:flex;gap:10px;align-items:flex-start">
                 <div style="width:22px;height:22px;background:var(--accent-dim);border:1px solid rgba(29,78,216,0.2);display:flex;align-items:center;justify-content:center;font-family:'DM Mono',monospace;font-size:10px;font-weight:500;color:var(--accent);flex-shrink:0">4</div>
-                <div style="font-size:13px;color:var(--mid);line-height:1.6">Download the CSV from S3 and upload it here — Argovaa parses EC2, ECS, Lambda, and networking automatically</div>
+                <div style="font-size:13px;color:var(--mid);line-height:1.6">Download the CSV from S3 and upload it here — Skale Labs parses EC2, ECS, Lambda, and networking automatically</div>
               </div>
             </div>
           </div>
@@ -653,7 +653,7 @@ footer{background:var(--ink);border-top:1px solid rgba(255,255,255,0.08);padding
 <!-- PRICING: single table lives on platform.html#pricing -->
 <div style="background:#0d1420;padding:36px 40px;text-align:center;font-family:'Instrument Sans',system-ui,sans-serif">
   <div style="font-family:'DM Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:1.5px;color:rgba(255,255,255,0.45);margin-bottom:10px">Plans</div>
-  <div style="color:#fff;font-size:18px;margin-bottom:18px">Cost-per-request tracking is included in every Argovaa plan.</div>
+  <div style="color:#fff;font-size:18px;margin-bottom:18px">Cost-per-request tracking is included in every Skale Labs plan.</div>
   <a href="platform.html#pricing" style="background:#2563eb;color:#fff;padding:11px 22px;text-decoration:none;font-size:14px;display:inline-block;margin:4px">See pricing →</a>
   <a href="get-started.html" style="color:#fff;padding:11px 22px;text-decoration:none;font-size:14px;border:1px solid rgba(255,255,255,0.25);display:inline-block;margin:4px">Free consultation</a>
 </div>
@@ -661,7 +661,7 @@ footer{background:var(--ink);border-top:1px solid rgba(255,255,255,0.08);padding
 <footer class="ax-foot" id="ax-foot">
   <div class="ax-foot-in">
     <div class="ax-cols">
-      <div><a href="index.html" class="ax-logo">Argovaa</a>
+      <div><a href="index.html" class="ax-logo">Skale Labs</a>
         <p>Websites and AI assistants for small businesses, and visibility for the teams who run AI.</p></div>
       <div><h4>Services</h4><ul>
         <li><a href="get-started.html">Websites</a></li><li><a href="get-started.html">AI assistants</a></li>
@@ -674,7 +674,7 @@ footer{background:var(--ink);border-top:1px solid rgba(255,255,255,0.08);padding
         <li><a href="index.html#team">Team</a></li><li><a href="mailto:support@argovaa.com">support@argovaa.com</a></li>
         <li><a href="login.html">Sign in</a></li></ul></div>
     </div>
-    <div class="ax-legal"><span>© 2026 Argovaa AI · San Ramon, California</span><span>Maya is an AI assistant.</span></div>
+    <div class="ax-legal"><span>© 2026 Skale Labs · San Ramon, California</span><span>Maya is an AI assistant.</span></div>
   </div>
 </footer>
 
@@ -924,7 +924,7 @@ function exportCSV(){
   });
   const csv=rows.map(r=>r.join(',')).join('\n');
   const a=document.createElement('a');a.href='data:text/csv;charset=utf-8,'+encodeURIComponent(csv);
-  a.download='argovaa-tco-report.csv';a.click();
+  a.download='skalelabs-tco-report.csv';a.click();
 }
 
 // Init

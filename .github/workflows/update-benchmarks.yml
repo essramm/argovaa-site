@@ -31,7 +31,7 @@ jobs:
 
       - name: Commit updated data
         run: |
-          git config user.name "argovaa-benchmark-bot"
+          git config user.name "skalelabs-benchmark-bot"
           git config user.email "bot@argovaa.com"
           git add data/benchmarks.json
           git diff --staged --quiet || git commit -m "Auto-update benchmark data $(date -u '+%Y-%m-%d %H:%M UTC')"

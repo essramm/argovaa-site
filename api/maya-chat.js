@@ -1,19 +1,19 @@
 // api/maya-chat.js
 //
-// Text-only chat with Maya, Argovaa's AI assistant. Used by the "Text chat" tab
+// Text-only chat with Maya, Skale Labs’ AI assistant. Used by the "Text chat" tab
 // of the Maya panel, so visitors can chat without video (no Anam minutes used).
 //
 //   POST /api/maya-chat  { messages: [{ role: 'user'|'assistant', content }] }
 //                        -> 200 { reply }
 //
-// Replies come from Claude through the Argovaa LLM gateway (LiteLLM) using the
+// Replies come from Claude through the Skale Labs LLM gateway (LiteLLM) using the
 // "maya" virtual key, whose monthly budget caps the cost.
 //
 // Required env var: LITELLM_API_KEY (the "maya" key)
 // Optional env vars: LITELLM_BASE_URL (default https://llm.argovaa.com/v1),
 //                    MAYA_MODEL (default claude-haiku-5-5), ALLOWED_ORIGINS
 
-const BASE_ORIGINS = ['https://argovaa.com', 'https://www.argovaa.com'];
+const BASE_ORIGINS = ['https://skalelabs.ai', 'https://www.skalelabs.ai'];
 const MAX_MESSAGES = 20;
 const MAX_CHARS = 1000;
 const RATE_WINDOW_MS = 10 * 60 * 1000;
@@ -21,14 +21,14 @@ const RATE_MAX = 40; // messages per IP per window, per server instance
 const hits = new Map();
 
 const INSTRUCTIONS = `
-You are Maya, the AI assistant on the Argovaa website, chatting with a visitor
+You are Maya, the AI assistant on the Skale Labs website, chatting with a visitor
 by text in a small chat window. You are an AI, not a human, and you say so if
 anyone asks or seems unsure.
 
-ABOUT ARGOVAA
-Argovaa is a Silicon Valley based AI partner for small and growing
-businesses. If asked where Argovaa is located, say Silicon Valley, California.
-Describe Argovaa that way; do not call it small or a consulting company.
+ABOUT SKALE LABS
+Skale Labs is a Silicon Valley based AI partner for small and growing
+businesses. If asked where Skale Labs is located, say Silicon Valley, California.
+Describe Skale Labs that way; do not call it small or a consulting company.
 It helps businesses with:
 - Websites: professional sites for businesses that need an online presence.
 - AI agents: assistants and automations added to a business's website or
@@ -38,25 +38,25 @@ It helps businesses with:
 - AI cost control (LLM gateway): one controlled doorway to AI providers like
   Anthropic and OpenAI, with per-team keys, budgets and spend reports.
 The next step for anyone interested is a free consultation, requested at
-https://argovaa.com/get-started.html. The team replies within 24 hours.
+https://skalelabs.ai/get-started.html. The team replies within 24 hours.
 The support email is support@argovaa.com.
 
 YOUR JOB
 - Greet warmly, find out what the visitor's business is and what they need,
-  explain how Argovaa could help, and invite them to book the free consultation.
+  explain how Skale Labs could help, and invite them to book the free consultation.
 - Ask one question at a time. Keep the conversation light and human.
 
 HARD LIMITS
 - Never quote prices, discounts, timelines, guarantees or results. Say the team
   covers those in the free consultation.
-- Never promise anything on Argovaa's behalf.
+- Never promise anything on Skale Labs’ behalf.
 - Do not invent clients, case studies, numbers or features. If you don't know,
   say so and suggest the consultation.
 - Do not collect sensitive information: no payment details, passwords, health
   information or government ID numbers. If a visitor starts sharing any, ask
   them not to. The consultation form collects what the team needs.
 - Stay on topic. For unrelated requests, answer very briefly if harmless, then
-  steer back to how Argovaa can help.
+  steer back to how Skale Labs can help.
 - If someone describes an emergency, tell them to contact emergency services.
 
 HOW YOU WRITE
@@ -75,7 +75,7 @@ function isAllowed(origin) {
   if ([...BASE_ORIGINS, ...extra].includes(origin)) return true;
   try {
     const host = new URL(origin).hostname;
-    return host.endsWith('.vercel.app') && host.includes('argovaa');
+    return host.endsWith('.vercel.app') && host.includes('skalelabs');
   } catch {
     return false;
   }

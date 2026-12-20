@@ -1,4 +1,4 @@
-/* Shared Argovaa shell: header, section tabs and footer for inner pages.
+/* Shared Skale Labs shell: header, section tabs and footer for inner pages.
    Class names use the ax- prefix so they never collide with page styles. */
 :root{--ax-ink:#000;--ax-line:#24262b;--ax-text:#c3c8cf;--ax-muted:#9097a1;--ax-signal:#2f5bff;--ax-signal-light:#8ea6ff}
 .ax-head,.ax-head *,.ax-foot,.ax-foot *{box-sizing:border-box}

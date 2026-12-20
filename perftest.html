@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Argovaa – Performance Benchmarking Portal</title>
+<title>Skale Labs – Performance Benchmarking Portal</title>
 <script>
 (function(){
   try{
@@ -147,7 +147,7 @@ footer{background:#111614;border-top:1px solid rgba(255,255,255,0.06);padding:24
 
 <header class="ax-head" id="ax-head">
   <div class="ax-bar">
-    <a href="index.html" class="ax-logo">Argovaa</a>
+    <a href="index.html" class="ax-logo">Skale Labs</a>
     <button type="button" class="ax-toggle" id="ax-toggle" aria-expanded="false" aria-controls="ax-menu">Menu</button>
     <ul class="ax-menu" id="ax-menu"><li><a href="index.html#services">Services</a></li><li><a href="agent-builder.html">Build</a></li><li><a href="benchmarks.html" aria-current="page">Performance</a></li><li><a href="golden-signals.html">Monitor</a></li><li><a href="tokenomics.html">Cost</a></li><li><a href="platform.html#pricing">Plans</a></li></ul>
     <div class="ax-actions"><span class="ax-user" id="nav-user"></span><button type="button" class="ax-link" onclick="signOut()">Sign out</button><a class="ax-btn" href="get-started.html">Get started</a></div>
@@ -158,7 +158,7 @@ footer{background:#111614;border-top:1px solid rgba(255,255,255,0.06);padding:24
 <div class="page-wrap">
   <div class="page-header">
     <h1 class="page-title ax-title">Load test your API</h1>
-    <p class="page-sub">Choose your benchmarking tool, configure your test, and run performance benchmarks directly from Argovaa with real-time results and live metrics.</p>
+    <p class="page-sub">Choose your benchmarking tool, configure your test, and run performance benchmarks directly from Skale Labs with real-time results and live metrics.</p>
   </div>
 
   <!-- TOOL SELECTOR -->
@@ -263,7 +263,7 @@ footer{background:#111614;border-top:1px solid rgba(255,255,255,0.06);padding:24
           <div class="tab-panel active" id="tab-basic">
             <div class="field">
               <label>Target URL</label>
-              <input type="url" id="t-url" placeholder="https://your-app.com" value="https://argovaa.com">
+              <input type="url" id="t-url" placeholder="https://your-app.com" value="https://skalelabs.ai">
               <div class="field-hint">The URL you want to benchmark</div>
             </div>
             <div class="field-row">
@@ -293,7 +293,7 @@ footer{background:#111614;border-top:1px solid rgba(255,255,255,0.06);padding:24
             </div>
             <div class="field">
               <label>Test name</label>
-              <input type="text" id="t-name" placeholder="My benchmark" value="Argovaa benchmark">
+              <input type="text" id="t-name" placeholder="My benchmark" value="Skale Labs benchmark">
             </div>
           </div>
 
@@ -416,7 +416,7 @@ footer{background:#111614;border-top:1px solid rgba(255,255,255,0.06);padding:24
             </div>
             <div style="display:flex;gap:10px;align-items:flex-start">
               <div style="width:22px;height:22px;border-radius:6px;background:rgba(0,229,160,0.1);border:1px solid rgba(0,229,160,0.18);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#00e5a0;flex-shrink:0">3</div>
-              <div style="font-size:12px;color:rgba(255,255,255,0.5);line-height:1.6">Click Run — Argovaa calls the BlazeMeter API and streams live metrics back to this page</div>
+              <div style="font-size:12px;color:rgba(255,255,255,0.5);line-height:1.6">Click Run — Skale Labs calls the BlazeMeter API and streams live metrics back to this page</div>
             </div>
             <div style="display:flex;gap:10px;align-items:flex-start">
               <div style="width:22px;height:22px;border-radius:6px;background:rgba(0,229,160,0.1);border:1px solid rgba(0,229,160,0.18);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#00e5a0;flex-shrink:0">4</div>
@@ -433,7 +433,7 @@ footer{background:#111614;border-top:1px solid rgba(255,255,255,0.06);padding:24
 <footer class="ax-foot" id="ax-foot">
   <div class="ax-foot-in">
     <div class="ax-cols">
-      <div><a href="index.html" class="ax-logo">Argovaa</a>
+      <div><a href="index.html" class="ax-logo">Skale Labs</a>
         <p>Websites and AI assistants for small businesses, and visibility for the teams who run AI.</p></div>
       <div><h4>Services</h4><ul>
         <li><a href="get-started.html">Websites</a></li><li><a href="get-started.html">AI assistants</a></li>
@@ -446,7 +446,7 @@ footer{background:#111614;border-top:1px solid rgba(255,255,255,0.06);padding:24
         <li><a href="index.html#team">Team</a></li><li><a href="mailto:support@argovaa.com">support@argovaa.com</a></li>
         <li><a href="login.html">Sign in</a></li></ul></div>
     </div>
-    <div class="ax-legal"><span>© 2026 Argovaa AI · San Ramon, California</span><span>Maya is an AI assistant.</span></div>
+    <div class="ax-legal"><span>© 2026 Skale Labs · San Ramon, California</span><span>Maya is an AI assistant.</span></div>
   </div>
 </footer>
 
@@ -695,7 +695,7 @@ async function runBzmTest(){
   const users=parseInt(document.getElementById('t-users').value)||25;
   const duration=parseInt(document.getElementById('t-duration').value)||5;
   const ramp=parseInt(document.getElementById('t-ramp').value)||60;
-  const testName=document.getElementById('t-name').value||'Argovaa test';
+  const testName=document.getElementById('t-name').value||'Skale Labs test';
   const location=document.getElementById('t-location')?.value||'us-west-1';
   const sla=parseInt(document.getElementById('t-sla').value)||500;
 
@@ -792,7 +792,7 @@ async function runK6Test(){
   const users=parseInt(document.getElementById('t-users').value)||25;
   const duration=parseInt(document.getElementById('t-duration').value)||5;
   const ramp=parseInt(document.getElementById('t-ramp').value)||60;
-  const testName=document.getElementById('t-name').value||'Argovaa k6 test';
+  const testName=document.getElementById('t-name').value||'Skale Labs k6 test';
   const sla=parseInt(document.getElementById('t-sla').value)||500;
   const projectId=parseInt(key.projectId)||0;
 

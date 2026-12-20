@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Argovaa — Agent Builder</title>
+<title>Skale Labs — Agent Builder</title>
 <meta name="description" content="Build and deploy AI agents connected to your data. 6-step wizard — domain, template, data, model, test, deploy.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -219,7 +219,7 @@ footer{background:var(--ink);border-top:1px solid rgba(255,255,255,0.06);padding
 
 <header class="ax-head" id="ax-head">
   <div class="ax-bar">
-    <a href="index.html" class="ax-logo">Argovaa</a>
+    <a href="index.html" class="ax-logo">Skale Labs</a>
     <button type="button" class="ax-toggle" id="ax-toggle" aria-expanded="false" aria-controls="ax-menu">Menu</button>
     <ul class="ax-menu" id="ax-menu"><li><a href="index.html#services">Services</a></li><li><a href="agent-builder.html" aria-current="page">Build</a></li><li><a href="benchmarks.html">Performance</a></li><li><a href="golden-signals.html">Monitor</a></li><li><a href="tokenomics.html">Cost</a></li><li><a href="platform.html#pricing">Plans</a></li></ul>
     <div class="ax-actions"><span class="ax-user" id="nav-user"></span><a class="ax-link" href="login.html">Sign in</a><a class="ax-btn" href="get-started.html">Get started</a></div>
@@ -549,13 +549,13 @@ footer{background:var(--ink);border-top:1px solid rgba(255,255,255,0.06);padding
         <div class="deploy-card">
           <div style="font-family:'DM Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:0.8px;color:var(--mid);margin-bottom:8px">REST API endpoint</div>
           <div class="deploy-endpoint">
-            <span id="endpoint-url">https://agents.argovaa.com/v1/—</span>
+            <span id="endpoint-url">https://agents.skalelabs.ai/v1/—</span>
             <button class="copy-btn" onclick="copyEndpoint()">Copy</button>
           </div>
 
           <div class="code-block">
             <div class="code-head"><span class="code-lang">cURL — test your deployed agent</span><button class="copy-btn" style="color:var(--accent)" onclick="copyCurl()">Copy</button></div>
-            <div class="code-body"><pre id="curl-code"><span class="fn">curl</span> -X POST <span class="str">"https://agents.argovaa.com/v1/ask"</span> \
+            <div class="code-body"><pre id="curl-code"><span class="fn">curl</span> -X POST <span class="str">"https://agents.skalelabs.ai/v1/ask"</span> \
   -H <span class="str">"Authorization: Bearer arg_live_xxxx"</span> \
   -H <span class="str">"Content-Type: application/json"</span> \
   -d <span class="str">'{"agent_id":"<span id="agent-id-curl">agent_xxxx</span>","question":"Hello!"}'</span></pre></div>
@@ -564,7 +564,7 @@ footer{background:var(--ink);border-top:1px solid rgba(255,255,255,0.06);padding
           <div class="code-block">
             <div class="code-head"><span class="code-lang">Embed widget — one line of HTML</span><button class="copy-btn" style="color:var(--accent)" onclick="copyWidget()">Copy</button></div>
             <div class="code-body"><pre id="widget-code"><span class="kw">&lt;script</span>
-  src=<span class="str">"https://cdn.argovaa.com/widget.js"</span>
+  src=<span class="str">"https://cdn.skalelabs.ai/widget.js"</span>
   data-agent=<span class="str">"<span id="agent-id-widget">agent_xxxx</span>"</span>
   data-theme=<span class="str">"light"</span>
   data-title=<span class="str">"<span id="agent-name-widget">My agent</span>"</span>
@@ -586,7 +586,7 @@ footer{background:var(--ink);border-top:1px solid rgba(255,255,255,0.06);padding
 <footer class="ax-foot" id="ax-foot">
   <div class="ax-foot-in">
     <div class="ax-cols">
-      <div><a href="index.html" class="ax-logo">Argovaa</a>
+      <div><a href="index.html" class="ax-logo">Skale Labs</a>
         <p>Websites and AI assistants for small businesses, and visibility for the teams who run AI.</p></div>
       <div><h4>Services</h4><ul>
         <li><a href="get-started.html">Websites</a></li><li><a href="get-started.html">AI assistants</a></li>
@@ -599,7 +599,7 @@ footer{background:var(--ink);border-top:1px solid rgba(255,255,255,0.06);padding
         <li><a href="index.html#team">Team</a></li><li><a href="mailto:support@argovaa.com">support@argovaa.com</a></li>
         <li><a href="login.html">Sign in</a></li></ul></div>
     </div>
-    <div class="ax-legal"><span>© 2026 Argovaa AI · San Ramon, California</span><span>Maya is an AI assistant.</span></div>
+    <div class="ax-legal"><span>© 2026 Skale Labs · San Ramon, California</span><span>Maya is an AI assistant.</span></div>
   </div>
 </footer>
 
@@ -839,7 +839,7 @@ async function sendTest() {
 
   // Build system prompt with agent config
   const sysPrompt = state.systemPrompt ||
-    `You are ${state.agentName || 'an AI assistant'} built on Argovaa. Domain: ${state.domain || 'General'}. ${state.template ? 'Role: ' + state.template + '.' : ''} Be helpful, accurate, and concise.`;
+    `You are ${state.agentName || 'an AI assistant'} built on Skale Labs. Domain: ${state.domain || 'General'}. ${state.template ? 'Role: ' + state.template + '.' : ''} Be helpful, accurate, and concise.`;
 
   try {
     const res = await fetch('https://api.anthropic.com/v1/messages', {
@@ -920,7 +920,7 @@ async function deployAgent() {
   document.getElementById('pre-deploy').style.display = 'none';
   document.getElementById('post-deploy').style.display = 'block';
 
-  const endpoint = `https://agents.argovaa.com/v1/${state.agentId}`;
+  const endpoint = `https://agents.skalelabs.ai/v1/${state.agentId}`;
   document.getElementById('endpoint-url').textContent = endpoint;
   document.getElementById('agent-id-curl').textContent = state.agentId;
   document.getElementById('agent-id-widget').textContent = state.agentId;

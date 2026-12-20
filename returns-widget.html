@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Argovaa Returns Assistant — Embed Demo</title>
+<title>Skale Labs Returns Assistant — Embed Demo</title>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /* ── Demo page styles ─────────────────────────────────────────────────────── */
@@ -29,7 +29,7 @@ body{font-family:'DM Sans',sans-serif;background:#f0f4f8;color:#0d1420;min-heigh
 .copy-embed-btn:hover{background:#2563eb}
 
 /* ── WIDGET STYLES ────────────────────────────────────────────────────────── */
-#argovaa-widget-container{position:fixed;bottom:24px;right:24px;z-index:9999;font-family:'DM Sans',sans-serif}
+#skalelabs-widget-container{position:fixed;bottom:24px;right:24px;z-index:9999;font-family:'DM Sans',sans-serif}
 
 /* Bubble */
 .aw-bubble{width:56px;height:56px;background:#1a56db;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 20px rgba(26,86,219,0.4);transition:transform 0.2s,box-shadow 0.2s;position:relative}
@@ -115,7 +115,7 @@ body{font-family:'DM Sans',sans-serif;background:#f0f4f8;color:#0d1420;min-heigh
 <!-- Demo page content -->
 <div class="demo-page">
   <div class="demo-header">
-    <div class="demo-tag">Argovaa Agent Builder</div>
+    <div class="demo-tag">Skale Labs Agent Builder</div>
     <div class="demo-title">Returns Assistant — Live Demo</div>
     <div class="demo-sub">Your agent is embedded in this page. Click the blue button in the bottom-right corner to start.</div>
   </div>
@@ -150,9 +150,9 @@ body{font-family:'DM Sans',sans-serif;background:#f0f4f8;color:#0d1420;min-heigh
 
   <div class="embed-code-section">
     <div class="embed-code-title">Embed this widget on any page — copy &amp; paste</div>
-    <div class="embed-code" id="embed-code">&lt;!-- Argovaa Returns Agent Widget --&gt;
+    <div class="embed-code" id="embed-code">&lt;!-- Skale Labs Returns Agent Widget --&gt;
 &lt;script
-  src="https://cdn.argovaa.com/widget.js"
+  src="https://cdn.skalelabs.ai/widget.js"
   data-agent="agent_jj39spuu"
   data-theme="light"
   data-title="Returns Assistant"
@@ -165,7 +165,7 @@ body{font-family:'DM Sans',sans-serif;background:#f0f4f8;color:#0d1420;min-heigh
 <!-- ═══════════════════════════════════════════════════════════════════════ -->
 <!-- WIDGET                                                                   -->
 <!-- ═══════════════════════════════════════════════════════════════════════ -->
-<div id="argovaa-widget-container">
+<div id="skalelabs-widget-container">
 
   <!-- Chat window -->
   <div class="aw-window closed" id="aw-window">
@@ -181,7 +181,7 @@ body{font-family:'DM Sans',sans-serif;background:#f0f4f8;color:#0d1420;min-heigh
         </div>
       </div>
       <div class="aw-header-right">
-        <span class="aw-powered">ARGOVAA</span>
+        <span class="aw-powered">SKALE LABS</span>
         <button class="aw-header-btn" onclick="toggleWidget()" title="Close">✕</button>
       </div>
     </div>
@@ -220,7 +220,7 @@ body{font-family:'DM Sans',sans-serif;background:#f0f4f8;color:#0d1420;min-heigh
     </div>
 
     <div class="aw-footer">
-      <a class="aw-footer-brand" href="https://argovaa.com" target="_blank">Powered by Argovaa</a>
+      <a class="aw-footer-brand" href="https://skalelabs.ai" target="_blank">Powered by Skale Labs</a>
       <span class="aw-footer-policy" onclick="quickAsk('What is your full return policy?')">View policy</span>
     </div>
   </div>
