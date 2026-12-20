@@ -1,632 +1,436 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Argovaa — Build AI Agents with Full Visibility</title>
-<meta name="description" content="Build and deploy AI agents connected to your data. Full visibility into cost, performance, and reliability. 6-step wizard — domain, template, data, model, test, deploy.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Argovaa — Websites and AI assistants for small businesses</title>
+<meta name="description" content="Argovaa builds websites and AI assistants for small businesses, and gives technical teams the tools to see what their AI costs and how it performs. Based in San Ramon, CA.">
+<meta name="theme-color" content="#000000">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
 :root{
-  --bg:#f8fafc;--surface:#ffffff;--surface2:#f1f5f9;--surface3:#e2e8f0;
-  --ink:#0d1420;--ink2:#1e293b;--ink3:#0f172a;
-  --mid:#475569;--faint:#94a3b8;
-  --accent:#2563eb;--accent-bright:#3b82f6;--accent-dim:rgba(37,99,235,0.06);
-  --red:#dc2626;--amber:#d97706;--emerald:#059669;--purple:#7c3aed;
-  --bd:rgba(13,20,32,0.10);--bd2:rgba(13,20,32,0.05);
-  --navy-bd:rgba(37,99,235,0.12)
+  --ink:#000000;
+  --paper:#ffffff;
+  --fog:#f4f5f7;
+  --graphite:#9097a1;
+  --slate:#4b5563;
+  --line-dark:#24262b;
+  --line-light:#e3e6ea;
+  --signal:#2f5bff;
+  --signal-light:#8ea6ff;
+  --max:1200px;
+  --gutter:clamp(20px,4vw,48px);
 }
+*{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font-family:'DM Sans',sans-serif;font-size:15px;line-height:1.6;overflow-x:hidden;min-height:100vh;display:flex;flex-direction:column}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{font-family:'Instrument Sans',system-ui,-apple-system,sans-serif;background:var(--ink);color:var(--paper);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--signal-light);outline-offset:3px;border-radius:2px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gutter)}
 
-/* NAV */
-nav{position:sticky;top:0;z-index:200;height:54px;display:flex;align-items:center;justify-content:space-between;padding:0 40px;border-bottom:1px solid rgba(13,20,32,0.08);background:#ffffff;backdrop-filter:blur(24px) saturate(160%);flex-shrink:0;box-shadow:0 1px 0 rgba(37,99,235,0.06)}
-.logo{font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:3px;color:#0d1420;text-decoration:none}
-.logo em{color:#2563eb;font-style:normal}
-.nav-links{display:flex;gap:0;list-style:none}
-.nav-links a{font-size:11px;color:rgba(13,20,32,0.45);text-decoration:none;font-family:'DM Mono',monospace;letter-spacing:0.4px;text-transform:uppercase;transition:color 0.2s;padding:0 12px;height:54px;display:flex;align-items:center;border-bottom:2px solid transparent}
-.nav-links a:hover{color:#0d1420}
-.nav-links a.act{color:#2563eb;border-bottom-color:#2563eb}
-.nav-right{display:flex;align-items:center;gap:10px}
-.btn-so{background:transparent;color:rgba(13,20,32,0.5);padding:6px 14px;font-size:12px;border:1px solid rgba(13,20,32,0.15);cursor:pointer;font-family:'DM Sans',sans-serif;transition:all 0.2s;text-decoration:none}
-.btn-so:hover{border-color:rgba(13,20,32,0.4);color:#0d1420}
-.btn-nav{background:var(--accent);color:#fff;padding:7px 16px;font-size:12px;font-weight:500;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;text-decoration:none;display:inline-block}
+/* Buttons: one primary, one secondary, used the same way everywhere */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:500 15px/1 'Instrument Sans',sans-serif;padding:14px 22px;border-radius:999px;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.btn-primary{background:var(--signal);color:#fff}
+.btn-primary:hover{background:#1f45e0}
+.btn-secondary{background:transparent;color:inherit;border-color:currentColor}
+.on-dark .btn-secondary{border-color:#4a4f57}
+.on-dark .btn-secondary:hover{border-color:#fff}
+.on-light .btn-secondary{border-color:#c9ced5}
+.on-light .btn-secondary:hover{border-color:var(--ink)}
 
-/* HERO STRIP */
-.hero-strip{
-  background:#f0f5ff;
-  color:var(--ink);padding:36px 40px 32px;position:relative;overflow:hidden
+/* Nav */
+.nav{position:sticky;top:0;z-index:50;background:rgba(0,0,0,.86);backdrop-filter:saturate(160%) blur(14px);border-bottom:1px solid var(--line-dark)}
+.nav .wrap{display:flex;align-items:center;height:64px;gap:32px}
+.logo{font-weight:600;font-size:19px;letter-spacing:-.02em;text-decoration:none;color:#fff}
+.nav-menu{display:flex;gap:4px;list-style:none;margin-right:auto}
+.nav-menu a{display:block;padding:8px 12px;font-size:15px;color:#c3c8cf;text-decoration:none;border-radius:6px}
+.nav-menu a:hover{color:#fff}
+.nav-actions{display:flex;align-items:center;gap:10px}
+.nav-actions .signin{font-size:15px;color:#c3c8cf;text-decoration:none;padding:8px 10px}
+.nav-actions .signin:hover{color:#fff}
+.nav-actions .btn{padding:10px 18px;font-size:14px}
+.nav-toggle{display:none;margin-left:auto;background:none;border:1px solid #3a3e45;color:#fff;border-radius:999px;font:500 14px 'Instrument Sans',sans-serif;padding:8px 14px;cursor:pointer}
+
+/* Hero */
+.hero{padding:clamp(56px,9vw,120px) 0 clamp(64px,9vw,112px)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:clamp(32px,5vw,72px);align-items:end}
+.hero h1{font-size:clamp(44px,6.6vw,92px);line-height:1;letter-spacing:-.045em;font-weight:500;max-width:13ch}
+.hero-lede{margin-top:28px;font-size:clamp(18px,1.6vw,21px);line-height:1.5;color:#c3c8cf;max-width:56ch}
+.hero-ctas{margin-top:36px;display:flex;gap:12px;flex-wrap:wrap}
+.hero-note{margin-top:18px;font-size:14px;color:var(--graphite)}
+
+.maya{border:1px solid var(--line-dark);border-radius:20px;overflow:hidden;background:#050608;width:100%;max-width:340px;justify-self:end}
+.maya-photo{position:relative;aspect-ratio:1/1;overflow:hidden}
+.maya-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;filter:saturate(.95)}
+.maya-live{position:absolute;left:14px;top:14px;display:flex;align-items:center;gap:8px;background:rgba(0,0,0,.6);backdrop-filter:blur(8px);color:#fff;font-size:13px;padding:6px 11px;border-radius:999px}
+.maya-live i{width:7px;height:7px;border-radius:50%;background:#3ddc84;display:block}
+.maya-body{padding:18px 18px 20px}
+.maya-body h2{font-size:19px;font-weight:500;letter-spacing:-.01em}
+.maya-body p{margin-top:6px;font-size:15px;color:var(--graphite);line-height:1.5}
+.maya-body .btn{margin-top:16px;width:100%}
+
+/* The corner Maya button waits until the hero card has scrolled away */
+.maya-launch{transition:opacity .25s,transform .25s,visibility .25s}
+body.maya-card-visible .maya-launch{opacity:0;visibility:hidden;pointer-events:none;transform:translateY(10px)}
+@media (prefers-reduced-motion:reduce){.maya-launch{transition:none}}
+
+/* Sections */
+section{scroll-margin-top:72px}
+.band{padding:clamp(72px,10vw,128px) 0}
+.on-light{background:var(--paper);color:var(--ink)}
+.on-fog{background:var(--fog);color:var(--ink)}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:end;margin-bottom:clamp(40px,6vw,72px)}
+.head h2{font-size:clamp(34px,4.4vw,60px);line-height:1.04;letter-spacing:-.035em;font-weight:500;max-width:16ch}
+.head p{font-size:18px;color:var(--slate);max-width:52ch}
+.on-dark .head p{color:#b7bdc5}
+
+/* Service rows */
+.rows{border-top:1px solid var(--line-light)}
+.row{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr) auto;gap:clamp(16px,3vw,48px);align-items:baseline;padding:30px 0;border-bottom:1px solid var(--line-light);text-decoration:none;color:inherit}
+.row h3{font-size:clamp(22px,2.2vw,28px);font-weight:500;letter-spacing:-.02em}
+.row p{color:var(--slate);max-width:60ch}
+.row .go{font-size:15px;font-weight:500;color:var(--signal);white-space:nowrap}
+a.row:hover h3{color:var(--signal)}
+
+/* Industries */
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips a{font-size:16px;text-decoration:none;color:var(--ink);background:var(--paper);border:1px solid var(--line-light);padding:12px 18px;border-radius:999px}
+.chips a:hover{border-color:var(--ink)}
+
+/* Platform (dark) */
+.platform{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line-dark)}
+.tool{padding:28px 28px 32px 0;text-decoration:none;color:inherit;border-right:1px solid var(--line-dark);margin-right:28px;display:flex;flex-direction:column;gap:10px}
+.tool:last-child{border-right:0;margin-right:0}
+.tool h3{font-size:22px;font-weight:500;letter-spacing:-.02em}
+.tool p{color:#b7bdc5;font-size:16px;flex:1}
+.tool .go{color:var(--signal-light);font-size:15px;font-weight:500}
+.tool:hover h3{color:var(--signal-light)}
+.platform-links{margin-top:40px;display:flex;gap:24px;flex-wrap:wrap;font-size:15px;color:#b7bdc5}
+.platform-links a{color:#fff;text-underline-offset:4px}
+
+/* Process: a real sequence, so it is numbered */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);counter-reset:step;list-style:none}
+.steps li{border-top:2px solid var(--ink);padding-top:22px;counter-increment:step}
+.steps li::before{content:counter(step);display:block;font-size:15px;font-weight:600;color:var(--signal);margin-bottom:14px}
+.steps h3{font-size:22px;font-weight:500;letter-spacing:-.02em}
+.steps p{margin-top:8px;color:var(--slate)}
+
+/* Quote */
+.quote{max-width:900px}
+.quote blockquote{font-size:clamp(24px,2.8vw,36px);line-height:1.3;letter-spacing:-.02em;font-weight:400}
+.quote figcaption{margin-top:24px;font-size:16px;color:var(--slate)}
+.quote figcaption b{color:var(--ink);font-weight:500}
+
+/* Team */
+.team{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
+.person{border-top:1px solid var(--line-light);padding-top:24px}
+.person h3{font-size:22px;font-weight:500;letter-spacing:-.02em}
+.person .role{color:var(--signal);font-size:15px;font-weight:500;margin-top:2px}
+.person p{margin-top:12px;color:var(--slate);max-width:58ch}
+
+/* Closing */
+.closing{padding:clamp(88px,12vw,160px) 0}
+.closing h2{font-size:clamp(40px,6vw,84px);line-height:1;letter-spacing:-.045em;font-weight:500;max-width:14ch}
+.closing p{margin-top:24px;font-size:19px;color:#c3c8cf;max-width:52ch}
+.closing .hero-ctas{margin-top:36px}
+
+/* Footer */
+footer{border-top:1px solid var(--line-dark);padding:56px 0 40px;color:#b7bdc5;font-size:15px}
+.foot{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:32px}
+.foot h4{color:#fff;font-size:15px;font-weight:500;margin-bottom:14px}
+.foot ul{list-style:none;display:grid;gap:9px}
+.foot a{text-decoration:none}
+.foot a:hover{color:#fff}
+.foot .tag{margin-top:12px;max-width:34ch}
+.legal{margin-top:48px;padding-top:22px;border-top:1px solid var(--line-dark);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--graphite)}
+
+/* Responsive */
+@media (max-width:980px){
+  .hero-grid{grid-template-columns:1fr;align-items:start}
+  .maya{max-width:360px;justify-self:start}
+  .head{grid-template-columns:1fr}
+  .platform{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tool:nth-child(2){border-right:0;margin-right:0}
+  .tool:nth-child(n+3){border-top:1px solid var(--line-dark)}
+  .foot{grid-template-columns:1fr 1fr}
 }
-.hero-strip::before{
-  content:'';position:absolute;inset:0;pointer-events:none;
-  background:
-    radial-gradient(ellipse 50% 100% at 80% 45%, rgba(37,99,235,0.07) 0%, transparent 65%),
-    radial-gradient(ellipse 35% 70% at 15% 80%, rgba(99,102,241,0.05) 0%, transparent 55%),
-    radial-gradient(ellipse 25% 50% at 50% 5%, rgba(59,130,246,0.04) 0%, transparent 50%)
+@media (max-width:820px){
+  .nav-toggle{display:block}
+  .nav .wrap{flex-wrap:wrap;height:auto;min-height:64px;gap:0;padding-top:12px;padding-bottom:12px}
+  .nav-menu,.nav-actions{display:none;width:100%}
+  .nav.open .nav-menu{display:flex;flex-direction:column;padding:8px 0}
+  .nav.open .nav-actions{display:flex;padding:8px 0 18px}
+  .nav-menu a{padding:12px 0;font-size:17px}
+  .row{grid-template-columns:1fr}
+  .steps,.team{grid-template-columns:1fr}
 }
-.hero-strip::after{
-  content:'';position:absolute;inset:0;pointer-events:none;
-  background-image:
-    repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(59,130,246,0.04) 40px),
-    repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(59,130,246,0.04) 40px);
-  background-size:40px 40px
+@media (max-width:560px){
+  .platform{grid-template-columns:1fr}
+  .tool{border-right:0;margin-right:0;padding-right:0}
+  .tool+.tool{border-top:1px solid var(--line-dark)}
+  .foot{grid-template-columns:1fr}
 }
-.hero-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center;position:relative;z-index:1}
-.hero-eyebrow{font-family:'DM Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:2px;color:#2563eb;margin-bottom:12px}
-.hero-headline{font-family:'Bebas Neue',sans-serif;font-size:clamp(32px,4vw,52px);letter-spacing:2px;line-height:1.05;color:#0d1420;margin-bottom:14px}
-.hero-headline .acc{color:#2563eb}
-.hero-sub{font-size:14px;color:#475569;line-height:1.7;max-width:460px;font-weight:300;margin-bottom:20px}
-.hero-ctas{display:flex;gap:10px;align-items:center}
-.btn-hero-primary{background:var(--accent);color:#fff;padding:11px 24px;font-size:13px;font-weight:500;text-decoration:none;display:inline-block;transition:background 0.2s}
-.btn-hero-primary:hover{background:var(--accent-bright)}
-.btn-hero-ghost{color:#475569;font-size:12px;font-family:'DM Mono',monospace;text-transform:uppercase;letter-spacing:0.5px;text-decoration:none;padding:11px 0;transition:color 0.2s}
-.btn-hero-ghost:hover{color:#0d1420}
-.hero-metrics{display:flex;gap:0;background:#ffffff;border:1px solid rgba(13,20,32,0.10);box-shadow:0 2px 8px rgba(13,20,32,0.06)}
-.hm{padding:16px 22px;border-right:1px solid rgba(13,20,32,0.08)}
-.hm:last-child{border-right:none}
-.hm-val{font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:1px;color:#2563eb}
-.hm-label{font-family:'DM Mono',monospace;font-size:9px;text-transform:uppercase;letter-spacing:0.8px;color:#94a3b8;margin-top:2px}
-
-/* WIZARD SHELL */
-#wizard{display:grid;grid-template-columns:260px 1fr;flex:1;min-height:calc(100vh - 54px)}
-
-/* SIDEBAR */
-.sidebar{
-  background:#f1f5f9;
-  padding:28px 0;border-right:1px solid rgba(13,20,32,0.08);display:flex;flex-direction:column;position:sticky;top:54px;height:calc(100vh - 54px);overflow-y:auto;
-  box-shadow:inset -1px 0 0 rgba(37,99,235,0.04)
-}
-.sidebar-title{font-family:'DM Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:1.5px;color:#94a3b8;padding:0 24px;margin-bottom:20px}
-.wizard-steps{display:flex;flex-direction:column;gap:0;flex:1}
-.wstep{display:flex;align-items:center;gap:12px;padding:14px 24px;cursor:pointer;transition:background 0.15s;position:relative;border-left:3px solid transparent}
-.wstep:hover{background:rgba(37,99,235,0.04)}
-.wstep.active{background:rgba(37,99,235,0.08);border-left-color:var(--accent);box-shadow:inset 0 0 20px rgba(37,99,235,0.04)}
-.wstep.done{border-left-color:var(--emerald)}
-.wstep-num{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'DM Mono',monospace;font-size:11px;font-weight:500;flex-shrink:0;transition:all 0.2s}
-.wstep .wstep-num{background:rgba(13,20,32,0.06);border:1px solid rgba(13,20,32,0.12);color:#94a3b8}
-.wstep.active .wstep-num{background:var(--accent);border-color:var(--accent);color:#fff}
-.wstep.done .wstep-num{background:var(--emerald);border-color:var(--emerald);color:#fff}
-.wstep-info{}
-.wstep-name{font-family:'DM Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:0.5px;color:#94a3b8;font-weight:500}
-.wstep.active .wstep-name{color:#0d1420}
-.wstep.done .wstep-name{color:#059669}
-.wstep-sub{font-size:11px;color:#b0bec5;margin-top:1px}
-.wstep.active .wstep-sub{color:#475569}
-
-/* Agent summary in sidebar */
-.agent-summary{margin:20px 24px 0;background:#ffffff;border:1px solid rgba(13,20,32,0.10);padding:14px}
-.as-title{font-family:'DM Mono',monospace;font-size:9px;text-transform:uppercase;letter-spacing:1px;color:#94a3b8;margin-bottom:10px}
-.as-row{display:flex;justify-content:space-between;font-size:11px;margin-bottom:5px}
-.as-label{color:#94a3b8}
-.as-val{color:#475569;font-family:'DM Mono',monospace;font-size:10px;text-align:right;max-width:100px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-
-/* MAIN CONTENT */
-.wizard-main{padding:40px;overflow-y:auto;background:var(--bg)}
-.step-panel{display:none}.step-panel.active{display:block}
-.step-header{margin-bottom:32px}
-.step-tag{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-bottom:8px;display:flex;align-items:center;gap:8px}
-.step-tag::before{content:'';width:16px;height:1px;background:var(--accent)}
-.step-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(28px,3vw,40px);letter-spacing:2px;color:#0d1420;margin-bottom:10px}
-.step-title .acc{color:var(--accent)}
-.step-desc{font-size:14px;color:var(--mid);line-height:1.7;max-width:560px;font-weight:300}
-
-/* DOMAIN CARDS */
-.domain-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:28px}
-.dcard{background:var(--surface);border:1px solid var(--bd);padding:20px;cursor:pointer;transition:all 0.15s;position:relative}
-.dcard:hover{border-color:var(--accent);background:var(--accent-dim)}
-.dcard.selected{border:2px solid var(--accent);background:var(--accent-dim)}
-.dcard.selected::after{content:'✓';position:absolute;top:10px;right:12px;font-size:14px;color:var(--accent);font-weight:700}
-.dcard-icon{font-size:24px;margin-bottom:10px;opacity:0.7}
-.dcard-name{font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:1px;color:#0d1420;margin-bottom:5px}
-.dcard-desc{font-size:12px;color:var(--mid);line-height:1.6}
-
-/* TEMPLATE CARDS */
-.template-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:28px}
-.tcard{background:var(--surface);border:1px solid var(--bd);padding:18px;cursor:pointer;transition:all 0.15s;position:relative}
-.tcard:hover{border-color:var(--accent);background:var(--accent-dim)}
-.tcard.selected{border:2px solid var(--accent);background:var(--accent-dim)}
-.tcard.selected::after{content:'✓';position:absolute;top:10px;right:12px;font-size:13px;color:var(--accent);font-weight:700}
-.tcard-name{font-weight:500;font-size:14px;color:#0d1420;margin-bottom:4px}
-.tcard-desc{font-size:12px;color:var(--mid);line-height:1.6;margin-bottom:8px}
-.tcard-tags{display:flex;gap:5px;flex-wrap:wrap}
-.ttag{font-family:'DM Mono',monospace;font-size:9px;padding:2px 6px;border:1px solid var(--bd);color:var(--mid)}
-
-/* FIELDS */
-.field{margin-bottom:16px}
-.field label{display:block;font-family:'DM Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:0.8px;color:var(--mid);margin-bottom:7px}
-.field input,.field select,.field textarea{width:100%;background:var(--surface);border:1px solid var(--bd);padding:10px 13px;color:#0d1420;font-size:13px;font-family:'DM Sans',sans-serif;outline:none;transition:border-color 0.2s}
-.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--accent)}
-.field textarea{resize:vertical;min-height:100px;font-family:'DM Mono',monospace;font-size:12px;line-height:1.7}
-.field-hint{font-size:11px;color:var(--mid);margin-top:4px}
-.field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-
-/* DATA SOURCE GRID */
-.ds-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px}
-.ds-item{background:var(--surface);border:1px solid var(--bd);padding:14px 12px;text-align:center;cursor:pointer;transition:all 0.15s}
-.ds-item:hover{border-color:var(--accent);background:var(--accent-dim)}
-.ds-item.selected{border:2px solid var(--accent);background:var(--accent-dim)}
-.ds-icon{font-size:18px;margin-bottom:6px;opacity:0.6}
-.ds-name{font-family:'DM Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:0.3px;color:#0d1420}
-.ds-connections{margin-top:12px;display:flex;flex-direction:column;gap:8px}
-.ds-conn{background:var(--surface);border:1px solid var(--bd);padding:10px 14px;display:flex;align-items:center;gap:10px;font-size:12px}
-.ds-conn-icon{font-size:14px;flex-shrink:0}
-.ds-conn-input{flex:1;background:transparent;border:none;outline:none;font-size:12px;font-family:'DM Mono',monospace;color:var(--mid)}
-.ds-conn-input::placeholder{color:var(--faint)}
-.ds-conn-remove{background:none;border:none;color:var(--faint);cursor:pointer;font-size:14px;padding:0}
-
-/* MODEL CARDS */
-.model-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
-.mcard{background:var(--surface);border:1px solid var(--bd);padding:16px;cursor:pointer;transition:all 0.15s}
-.mcard:hover{border-color:var(--accent);background:var(--accent-dim)}
-.mcard.selected{border:2px solid var(--accent);background:var(--accent-dim)}
-.mcard-name{font-weight:500;font-size:13px;color:#0d1420;margin-bottom:3px}
-.mcard-provider{font-family:'DM Mono',monospace;font-size:9px;padding:2px 6px;display:inline-block;margin-bottom:7px}
-.mp-openai{background:rgba(5,150,105,0.08);color:var(--emerald);border:1px solid rgba(5,150,105,0.18)}
-.mp-anthropic{background:rgba(220,38,38,0.06);color:var(--red);border:1px solid rgba(220,38,38,0.16)}
-.mp-azure{background:rgba(37,99,235,0.07);color:var(--accent);border:1px solid rgba(37,99,235,0.16)}
-.mp-oss{background:rgba(124,58,237,0.07);color:var(--purple);border:1px solid rgba(124,58,237,0.16)}
-.mcard-stats{display:flex;flex-direction:column;gap:3px}
-.mcard-stat{display:flex;justify-content:space-between;font-size:11px}
-.ms-label{color:var(--mid)}
-.ms-val{font-family:'DM Mono',monospace;color:#0d1420}
-
-/* CHAT TESTER */
-.chat-tester{background:var(--surface);border:1px solid var(--bd);overflow:hidden;margin-bottom:20px;box-shadow:0 1px 4px rgba(13,20,32,0.05)}
-.ct-head{padding:12px 16px;background:#1e293b;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,0.06)}
-.ct-title{font-family:'DM Mono',monospace;font-size:11px;color:rgba(255,255,255,0.65);text-transform:uppercase;letter-spacing:0.5px}
-.ct-status{font-family:'DM Mono',monospace;font-size:10px;display:flex;align-items:center;gap:5px}
-.ct-dot{width:5px;height:5px;border-radius:50%;animation:blink 2s infinite}
-@keyframes blink{0%,100%{opacity:1}50%{opacity:0.3}}
-.ct-msgs{height:280px;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;background:#f8fafc}
-.ct-msg{display:flex;gap:8px;align-items:flex-start}
-.ct-av{width:26px;height:26px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:10px;letter-spacing:0.5px}
-.ct-bubble{padding:9px 12px;font-size:13px;line-height:1.6;max-width:88%}
-.msg-agent .ct-av{background:rgba(37,99,235,0.08);border:1px solid rgba(37,99,235,0.18);color:var(--accent)}
-.msg-agent .ct-bubble{background:#ffffff;border:1px solid var(--bd);color:#0d1420}
-.msg-user .ct-av{background:rgba(124,58,237,0.08);border:1px solid rgba(124,58,237,0.18);color:var(--purple)}
-.msg-user .ct-bubble{background:rgba(37,99,235,0.06);border:1px solid rgba(37,99,235,0.12);color:#0d1420}
-.msg-user{flex-direction:row-reverse}
-.ct-input-row{display:flex;gap:0;border-top:1px solid var(--bd);background:#ffffff}
-.ct-input{flex:1;border:none;outline:none;padding:12px 14px;font-size:13px;font-family:'DM Sans',sans-serif;background:transparent;color:#0d1420}
-.ct-input::placeholder{color:var(--faint)}
-.ct-send{background:var(--accent);color:#fff;border:none;padding:0 20px;cursor:pointer;font-size:13px;font-family:'DM Sans',sans-serif;transition:background 0.2s}
-.ct-send:hover{background:var(--accent-bright)}
-.ct-send:disabled{background:var(--faint);cursor:not-allowed}
-.ct-typing{display:flex;gap:4px;align-items:center;padding:8px 12px}
-.ct-typing span{width:6px;height:6px;border-radius:50%;background:var(--faint);animation:typing 1.2s infinite}
-.ct-typing span:nth-child(2){animation-delay:0.2s}
-.ct-typing span:nth-child(3){animation-delay:0.4s}
-@keyframes typing{0%,80%,100%{opacity:0.3}40%{opacity:1}}
-
-/* DEPLOY PANEL */
-.deploy-card{background:var(--surface);border:1px solid var(--bd);padding:24px;margin-bottom:16px}
-.deploy-endpoint{background:#1e293b;border:1px solid rgba(255,255,255,0.08);padding:12px 16px;font-family:'DM Mono',monospace;font-size:12px;color:#86efac;display:flex;align-items:center;justify-content:space-between;margin:10px 0}
-.copy-btn{font-family:'DM Mono',monospace;font-size:10px;color:var(--accent);background:none;border:none;cursor:pointer;transition:color 0.2s}
-.copy-btn:hover{color:var(--accent-bright)}
-.code-block{background:#1e293b;border:1px solid rgba(255,255,255,0.06);overflow:hidden;margin-bottom:14px}
-.code-head{padding:8px 14px;border-bottom:1px solid rgba(255,255,255,0.06);display:flex;align-items:center;justify-content:space-between}
-.code-lang{font-family:'DM Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:0.8px;color:rgba(255,255,255,0.35)}
-.code-body{padding:14px;overflow-x:auto}
-.code-body pre{font-family:'DM Mono',monospace;font-size:11px;line-height:1.8;color:rgba(255,255,255,0.75);white-space:pre}
-.kw{color:#93c5fd}.str{color:#86efac}.cm{color:rgba(255,255,255,0.3)}.fn{color:#fde68a}.var{color:#d8b4fe}
-
-/* NAV BUTTONS */
-.wizard-nav{display:flex;align-items:center;justify-content:space-between;margin-top:32px;padding-top:24px;border-top:1px solid var(--bd)}
-.btn-back{background:transparent;color:var(--mid);padding:11px 24px;font-size:13px;border:1px solid var(--bd);cursor:pointer;font-family:'DM Sans',sans-serif;transition:all 0.2s}
-.btn-back:hover{border-color:#0d1420;color:#0d1420}
-.btn-next{background:var(--accent);color:#fff;padding:11px 28px;font-size:13px;font-weight:500;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all 0.2s;display:flex;align-items:center;gap:8px}
-.btn-next:hover{background:var(--accent-bright)}
-.btn-next:disabled{background:var(--faint);cursor:not-allowed}
-.btn-deploy{background:var(--emerald);color:#fff;padding:11px 28px;font-size:13px;font-weight:500;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all 0.2s}
-.btn-deploy:hover{background:#047857}
-
-/* SPINNER */
-.spinner{width:14px;height:14px;border:2px solid rgba(255,255,255,0.3);border-top-color:#fff;border-radius:50%;animation:spin 0.8s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-
-/* PROGRESS */
-.progress-bar{height:3px;background:var(--bd);margin-bottom:32px}
-.progress-fill{height:100%;background:var(--accent);transition:width 0.4s}
-
-/* SUCCESS */
-.success-banner{background:rgba(5,150,105,0.06);border:1px solid rgba(5,150,105,0.18);padding:16px 20px;display:flex;align-items:center;gap:12px;margin-bottom:20px}
-.success-icon{font-size:20px;flex-shrink:0}
-.success-text{font-size:14px;color:var(--emerald);font-weight:500}
-
-/* BOTTOM STRIP */
-.bottom-strip{
-  padding:36px 40px;position:relative;overflow:hidden;
-  background:#f8fafc;border-top:1px solid rgba(13,20,32,0.08)
-}
-.bottom-strip::before{
-  content:'';position:absolute;inset:0;pointer-events:none;
-  background-image:
-    repeating-linear-gradient(0deg, transparent, transparent 59px, rgba(59,130,246,0.03) 60px),
-    repeating-linear-gradient(90deg, transparent, transparent 59px, rgba(59,130,246,0.03) 60px);
-  background-size:60px 60px
-}
-.bottom-strip::after{
-  content:'';position:absolute;top:0;left:0;right:0;height:1px;
-  background:linear-gradient(90deg, transparent 0%, rgba(37,99,235,0.12) 35%, rgba(99,102,241,0.08) 65%, transparent 100%)
-}
-.bottom-inner{position:relative;z-index:1}
-.bottom-inner{max-width:1200px;margin:0 auto}
-.trust-bar{display:flex;align-items:center;gap:28px;margin-bottom:28px;flex-wrap:wrap}
-.trust-label{font-family:'DM Mono',monospace;font-size:9px;text-transform:uppercase;letter-spacing:1.5px;color:#94a3b8;white-space:nowrap}
-.trust-logos{display:flex;gap:20px;flex-wrap:wrap;align-items:center}
-.tlogo{font-family:'DM Mono',monospace;font-size:10px;color:#94a3b8;text-transform:uppercase;letter-spacing:0.5px;padding:4px 10px;border:1px solid #e2e8f0;transition:color 0.2s}
-.tlogo:hover{color:#475569}
-.live-metrics{display:flex;gap:0;border:1px solid rgba(13,20,32,0.10);margin-bottom:28px;width:fit-content;background:#ffffff;box-shadow:0 1px 4px rgba(13,20,32,0.05)}
-.lm{padding:12px 20px;border-right:1px solid rgba(13,20,32,0.08);display:flex;align-items:center;gap:8px}
-.lm:last-child{border-right:none}
-.lm-dot{width:6px;height:6px;border-radius:50%;background:#059669;animation:pulse 2s infinite}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
-.lm-val{font-family:'DM Mono',monospace;font-size:12px;color:#059669}
-.lm-key{font-family:'DM Mono',monospace;font-size:9px;text-transform:uppercase;letter-spacing:0.5px;color:#94a3b8}
-.diff-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.diff-card{background:#ffffff;border:1px solid rgba(13,20,32,0.08);padding:20px;box-shadow:0 1px 3px rgba(13,20,32,0.04);transition:border-color 0.2s,box-shadow 0.2s}
-.diff-card:hover{border-color:rgba(37,99,235,0.25);box-shadow:0 2px 8px rgba(37,99,235,0.08)}
-.diff-icon{font-size:18px;margin-bottom:10px;opacity:0.7}
-.diff-title{font-family:'DM Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:0.8px;color:#0d1420;margin-bottom:6px}
-.diff-desc{font-size:12px;color:#475569;line-height:1.7}
-
-footer{
-  background:#f8fafc;
-  border-top:1px solid rgba(13,20,32,0.08);padding:20px 40px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;flex-shrink:0;
-  position:relative
-}
-footer::before{
-  content:'';position:absolute;top:0;left:0;right:0;height:1px;
-  background:linear-gradient(90deg, transparent, rgba(37,99,235,0.10) 40%, rgba(99,102,241,0.07) 60%, transparent)
-}
-.flogo{font-family:'Bebas Neue',sans-serif;font-size:17px;letter-spacing:3px;color:#0d1420;text-decoration:none}
-.flogo em{color:#2563eb;font-style:normal}
-.flinks{display:flex;gap:18px}
-.flinks a{font-size:11px;color:#94a3b8;text-decoration:none;font-family:'DM Mono',monospace;text-transform:uppercase;letter-spacing:0.3px;transition:color 0.2s}
-.flinks a:hover{color:#0d1420}
-/* TESTIMONIAL TICKER */
-.testimonial-strip{
-  background:#eff6ff;
-  border-top:1px solid rgba(37,99,235,0.10);border-bottom:1px solid rgba(37,99,235,0.07);
-  overflow:hidden;padding:0;position:relative
-}
-.testimonial-track{display:flex;gap:0;animation:testimonialScroll 18s ease-in-out infinite}
-.testimonial-slide{min-width:100%;padding:28px 40px;display:flex;gap:32px;align-items:center;flex-shrink:0}
-@keyframes testimonialScroll{0%,38%{transform:translateX(0)}50%,88%{transform:translateX(-100%)}100%{transform:translateX(-200%)}}
-.ttest-quote{font-size:14px;color:#475569;line-height:1.75;font-style:italic;font-weight:300;max-width:560px;flex:1}
-.ttest-quote::before{content:'"';font-family:'Bebas Neue',sans-serif;font-size:32px;color:#2563eb;line-height:0;vertical-align:-12px;margin-right:4px}
-.ttest-quote::after{content:'"';font-family:'Bebas Neue',sans-serif;font-size:32px;color:#2563eb;line-height:0;vertical-align:-12px;margin-left:4px}
-.ttest-meta{flex-shrink:0;text-align:right}
-.ttest-name{font-family:'Bebas Neue',sans-serif;font-size:16px;letter-spacing:1px;color:#0d1420;margin-bottom:3px}
-.ttest-role{font-family:'DM Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:0.8px;color:#94a3b8}
-.ttest-biz{font-family:'DM Mono',monospace;font-size:9px;color:#2563eb;margin-top:2px}
-.ttest-divider{width:1px;height:60px;background:rgba(13,20,32,0.08);flex-shrink:0}
-.testimonial-dots{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);display:flex;gap:5px}
-.tdot{width:4px;height:4px;border-radius:50%;background:rgba(13,20,32,0.15);transition:background 0.3s}
-.tdot.active{background:#2563eb}
-
-/* TEAM SECTION */
-.team-section{
-  padding:52px 40px 44px;border-top:1px solid rgba(13,20,32,0.08);position:relative;overflow:hidden;
-  background:#f8fafc
-}
-.team-section::before{
-  content:'';position:absolute;inset:0;pointer-events:none;
-  background:
-    radial-gradient(ellipse 55% 65% at 5% 55%, rgba(37,99,235,0.04) 0%, transparent 65%),
-    radial-gradient(ellipse 40% 50% at 92% 25%, rgba(99,102,241,0.03) 0%, transparent 60%)
-}
-.team-inner{position:relative;z-index:1}
-.team-inner{max-width:1200px;margin:0 auto}
-.section-eyebrow{font-family:'DM Mono',monospace;font-size:9px;text-transform:uppercase;letter-spacing:2.5px;color:#2563eb;margin-bottom:10px}
-.section-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(24px,3vw,36px);letter-spacing:2px;color:#0d1420;margin-bottom:36px}
-.team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.team-card{background:#ffffff;border:1px solid rgba(13,20,32,0.08);padding:24px;transition:border-color 0.25s,box-shadow 0.25s;box-shadow:0 1px 3px rgba(13,20,32,0.04)}
-.team-card:hover{border-color:rgba(37,99,235,0.22);box-shadow:0 4px 16px rgba(37,99,235,0.08)}
-.team-avatar{width:48px;height:48px;background:rgba(37,99,235,0.08);border:1px solid rgba(37,99,235,0.18);display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:1px;color:#2563eb;margin-bottom:16px}
-.team-avatar.advisor{background:rgba(124,58,237,0.08);border-color:rgba(124,58,237,0.18);color:#7c3aed}
-.team-name{font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:1px;color:#0d1420;margin-bottom:3px}
-.team-role-tag{display:inline-block;font-family:'DM Mono',monospace;font-size:9px;text-transform:uppercase;letter-spacing:0.8px;padding:3px 8px;margin-bottom:10px}
-.tag-founder{background:rgba(37,99,235,0.07);color:#2563eb;border:1px solid rgba(37,99,235,0.16)}
-.tag-advisor{background:rgba(124,58,237,0.07);color:#7c3aed;border:1px solid rgba(124,58,237,0.16)}
-.team-bio{font-size:12px;color:#475569;line-height:1.75;font-weight:300}
-
-.fcopy{font-family:'DM Mono',monospace;font-size:10px;color:#94a3b8}
-
-@media(max-width:900px){
-  nav{padding:0 16px}.nav-links{display:none}
-  .hero-inner{grid-template-columns:1fr}
-  .hero-metrics{display:none}
-  #wizard{grid-template-columns:1fr}
-  .sidebar{display:none}
-  .wizard-main{padding:24px 16px}
-  .domain-grid,.model-grid{grid-template-columns:1fr 1fr}
-  .template-grid,.ds-grid{grid-template-columns:1fr 1fr}
-  .diff-grid{grid-template-columns:1fr}
-  .team-grid{grid-template-columns:1fr}
-  .testimonial-slide{flex-direction:column;gap:14px;text-align:center}
-  .ttest-meta{text-align:center}
-  .ttest-divider{display:none}
-  .team-section{padding:36px 16px 32px}
-  footer{padding:16px}
-}
-</style>
-<style id="argovaa-nav-v2">
-.nav-links a{white-space:nowrap}
-.nav-links a.nav-gs{color:#2563eb!important;font-weight:500}
-.subnav{display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:10px 40px;background:#f8fafc;border-bottom:1px solid rgba(13,20,32,0.08);font-family:'DM Sans',system-ui,sans-serif}
-.subnav-label{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:1.2px;text-transform:uppercase;color:#94a3b8;margin-right:6px}
-.subnav a{font-size:13px;color:#475569;text-decoration:none;padding:6px 12px;border:1px solid #e2e8f0;border-radius:999px;background:#fff;white-space:nowrap}
-.subnav a:hover{color:#0d1420;border-color:#cbd5e1}
-.subnav a.on{color:#fff;background:#2563eb;border-color:#2563eb}
-@media(max-width:1180px){.nav-links{min-width:0;flex-shrink:1;overflow-x:auto;scrollbar-width:none}.nav-links::-webkit-scrollbar{display:none}.nav-links a{padding-left:8px!important;padding-right:8px!important;letter-spacing:0!important}}
-@media(max-width:700px){.subnav{padding:10px 16px}}
 </style>
 </head>
-<body>
+<body class="maya-card-visible">
 
-<!-- NAV -->
-<nav>
-  <a href="index.html" class="logo">ARG<em>O</em>VAA</a>
-  <ul class="nav-links">
-    <li><a href="index.html" class="act">Home</a></li>
-    <li><a href="agent-builder.html">Build</a></li>
-    <li><a href="tokenomics.html">Cost</a></li>
-    <li><a href="benchmarks.html">Performance</a></li>
-    <li><a href="golden-signals.html">Monitor</a></li>
-    <li><a href="platform.html#pricing">Pricing</a></li>
-    <li><a href="get-started.html" class="nav-gs">Get started</a></li>
-  </ul>
-  <div class="nav-right">
-    <span id="nav-user" style="font-family:'DM Mono',monospace;font-size:11px;color:rgba(13,20,32,0.45)"></span>
-    <a href="login.html" class="btn-so">Sign in</a>
+<nav class="nav" id="nav" aria-label="Main">
+  <div class="wrap">
+    <a href="index.html" class="logo">Argovaa</a>
+    <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-menu">Menu</button>
+    <ul class="nav-menu" id="nav-menu">
+      <li><a href="#services">Services</a></li>
+      <li><a href="agent-builder.html">Build</a></li>
+      <li><a href="benchmarks.html">Performance</a></li>
+      <li><a href="golden-signals.html">Monitor</a></li>
+      <li><a href="tokenomics.html">Cost</a></li>
+      <li><a href="platform.html#pricing">Plans</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="login.html" class="signin">Sign in</a>
+      <a href="get-started.html" class="btn btn-primary">Get started</a>
+    </div>
   </div>
 </nav>
 
-<!-- HERO STRIP -->
-<div class="hero-strip">
-  <div class="hero-inner">
+<main>
+<header class="hero on-dark">
+  <div class="wrap hero-grid">
     <div>
-      <div class="hero-eyebrow">AI Infrastructure Intelligence Platform</div>
-      <div class="hero-headline">RUN AI AGENTS WITH FULL<br>VISIBILITY INTO <span class="acc">COST, PERFORMANCE</span><br>&amp; RELIABILITY</div>
-      <div class="hero-sub">Build production-ready agents in minutes. Connect your data, pick a model, test live — then deploy with observability baked in from day one.</div>
+      <h1>AI that answers when your business can’t.</h1>
+      <p class="hero-lede">Argovaa builds websites and AI assistants for small businesses, so every customer question gets a reply, day or night. For technical teams, we show what your AI costs and how it performs.</p>
       <div class="hero-ctas">
-        <a href="get-started.html" class="btn-hero-primary">Get a free consultation →</a>
-        <a href="#" class="btn-hero-ghost" data-talk-to-maya>Talk to Maya, our AI assistant</a>
-        <a href="agent-builder.html" class="btn-hero-ghost">Build an agent</a>
+        <a href="get-started.html" class="btn btn-primary">Book a free consultation</a>
+        <a href="#services" class="btn btn-secondary">See what we build</a>
       </div>
+      <p class="hero-note">Based in San Ramon, California. We reply within 24 hours.</p>
     </div>
-    <div class="hero-metrics">
-      <div class="hm">
-        <div class="hm-val">99.94%</div>
-        <div class="hm-label">Availability</div>
-      </div>
-      <div class="hm">
-        <div class="hm-val">360+</div>
-        <div class="hm-label">Models tracked</div>
-      </div>
-      <div class="hm">
-        <div class="hm-val">5 min</div>
-        <div class="hm-label">To deploy</div>
-      </div>
-    </div>
-  </div>
-</div>
 
-<!-- WHAT WE DO (the agent builder lives only on agent-builder.html) -->
-<style>
-.svc{background:#fff;padding:56px 40px;border-bottom:1px solid rgba(13,20,32,0.06)}
-.svc-inner{max-width:1200px;margin:0 auto}
-.svc-tag{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#2563eb;margin-bottom:8px}
-.svc-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(30px,3.4vw,44px);letter-spacing:2px;color:#0d1420;margin-bottom:28px}
-.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.svc-card{border:1px solid #e2e8f0;padding:24px;display:flex;flex-direction:column;gap:10px;background:#fff;text-decoration:none;color:inherit;transition:border-color .2s,box-shadow .2s}
-.svc-card:hover{border-color:#2563eb;box-shadow:0 4px 18px rgba(37,99,235,0.08)}
-.svc-card h3{font-size:17px;font-weight:500;color:#0d1420;margin:0}
-.svc-card p{font-size:14px;line-height:1.65;color:#475569;margin:0;font-weight:300;flex:1}
-.svc-card span{font-family:'DM Mono',monospace;font-size:11px;color:#2563eb;text-transform:uppercase;letter-spacing:.5px}
-.svc-domains{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;align-items:center}
-.svc-domains b{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:1.2px;text-transform:uppercase;color:#94a3b8;font-weight:400;margin-right:4px}
-.svc-domains a{font-size:13px;color:#475569;text-decoration:none;padding:6px 12px;border:1px solid #e2e8f0;border-radius:999px}
-.svc-domains a:hover{border-color:#2563eb;color:#2563eb}
-@media(max-width:900px){.svc{padding:40px 16px}.svc-grid{grid-template-columns:1fr}}
-</style>
-<section class="svc" id="services">
-  <div class="svc-inner">
-    <div class="svc-tag">What we do</div>
-    <div class="svc-title">Websites, AI agents &amp; the visibility to run them</div>
-    <div class="svc-grid">
-      <a class="svc-card" href="get-started.html">
-        <h3>A website and AI assistant for your business</h3>
-        <p>No website yet, or one that doesn't answer customers after hours? We build it for you and add an assistant that handles questions, intake and bookings.</p>
-        <span>Free consultation →</span>
-      </a>
-      <a class="svc-card" href="agent-builder.html">
-        <h3>Build and test an AI agent yourself</h3>
-        <p>Pick your industry and a template, connect your data, choose a model and try the agent live in six guided steps.</p>
-        <span>Open the agent builder →</span>
-      </a>
-      <a class="svc-card" href="tokenomics.html">
-        <h3>Know what your AI costs and how it performs</h3>
-        <p>Cost per request, token pricing tiers, cloud bills, model benchmarks and live reliability signals, all in one platform.</p>
-        <span>Explore cost tools →</span>
-      </a>
+    <aside class="maya" aria-label="Talk to Maya">
+      <div class="maya-photo">
+        <img src="/img/maya.jpg" alt="Maya, Argovaa's AI assistant" width="480" height="480">
+        <span class="maya-live"><i aria-hidden="true"></i>Available now</span>
+      </div>
+      <div class="maya-body">
+        <h2>Meet Maya, our AI front desk</h2>
+        <p>Ask her what we do, face to face, by voice. This is the kind of assistant we can build for you.</p>
+        <button type="button" class="btn btn-primary" data-talk-to-maya>Talk to Maya</button>
+      </div>
+    </aside>
+  </div>
+</header>
+
+<section class="band on-light" id="services">
+  <div class="wrap">
+    <div class="head">
+      <h2>Built for businesses that run on phone calls.</h2>
+      <p>Most small businesses lose customers after hours, on hold or to a website that doesn't answer. We fix that with a site and an assistant that work for you around the clock.</p>
     </div>
-    <div class="svc-domains"><b>Start an agent for</b>
-      <a href="agent-builder.html?domain=finance">Finance</a>
-      <a href="agent-builder.html?domain=healthcare">Healthcare</a>
-      <a href="agent-builder.html?domain=retail">Retail</a>
-      <a href="agent-builder.html?domain=technology">Technology</a>
-      <a href="agent-builder.html?domain=general">General business</a>
+    <div class="rows">
+      <a class="row" href="get-started.html">
+        <h3>A professional website</h3>
+        <p>A fast, modern site with your services, hours and booking. Most are live within 3 to 5 days.</p>
+        <span class="go">Get a website</span>
+      </a>
+      <a class="row" href="get-started.html">
+        <h3>An AI assistant</h3>
+        <p>Answers questions, takes intake details and books appointments on your site, in your words, with your rules.</p>
+        <span class="go">Add an assistant</span>
+      </a>
+      <a class="row" href="agent-builder.html">
+        <h3>Custom AI agents</h3>
+        <p>Agents connected to your own data for intake, returns, triage or internal questions. Try one yourself in the builder.</p>
+        <span class="go">Open the builder</span>
+      </a>
     </div>
   </div>
 </section>
 
-<!-- BOTTOM STRIP: trust + differentiators -->
-<div class="bottom-strip">
-  <div class="bottom-inner">
-    <div class="trust-bar">
-      <span class="trust-label">Connects to</span>
-      <div class="trust-logos">
-        <span class="tlogo">OpenAI</span>
-        <span class="tlogo">Anthropic</span>
-        <span class="tlogo">Azure OAI</span>
-        <span class="tlogo">AWS Bedrock</span>
-        <span class="tlogo">Google Cloud</span>
-        <span class="tlogo">Llama</span>
-        <span class="tlogo">Datadog</span>
-        <span class="tlogo">PagerDuty</span>
-      </div>
+<section class="band on-fog" id="industries">
+  <div class="wrap">
+    <div class="head">
+      <h2>Made for the way your industry works.</h2>
+      <p>Every assistant starts from the questions your customers actually ask. Pick your industry to tell us where to begin.</p>
     </div>
-    <div class="live-metrics">
-      <div class="lm">
-        <div class="lm-dot"></div>
-        <div>
-          <div class="lm-val">$0.00087</div>
-          <div class="lm-key">Avg cost/req</div>
-        </div>
-      </div>
-      <div class="lm">
-        <div class="lm-dot"></div>
-        <div>
-          <div class="lm-val">284ms</div>
-          <div class="lm-key">P95 latency</div>
-        </div>
-      </div>
-      <div class="lm">
-        <div class="lm-dot"></div>
-        <div>
-          <div class="lm-val">0.06%</div>
-          <div class="lm-key">Error rate</div>
-        </div>
-      </div>
-    </div>
-    <div class="diff-grid">
-      <div class="diff-card">
-        <div class="diff-icon">📊</div>
-        <div class="diff-title">Full cost visibility</div>
-        <div class="diff-desc">Track spend per agent, per model, per user — in real time. Set budgets and get alerts before you blow past them.</div>
-      </div>
-      <div class="diff-card">
-        <div class="diff-icon">⚡</div>
-        <div class="diff-title">Performance intelligence</div>
-        <div class="diff-desc">P50/P95/P99 latency, error rates, and token throughput across every provider — so you always know which model is actually faster.</div>
-      </div>
-      <div class="diff-card">
-        <div class="diff-icon">🛡</div>
-        <div class="diff-title">Reliability by design</div>
-        <div class="diff-desc">Automatic failover, circuit breakers, and SRE golden signals baked into every deployed agent from day one.</div>
-      </div>
+    <div class="chips">
+      <a href="get-started.html">Restaurants and cafés</a>
+      <a href="get-started.html">Salons and spas</a>
+      <a href="get-started.html">Dental and medical</a>
+      <a href="get-started.html">Law firms</a>
+      <a href="get-started.html">Auto repair</a>
+      <a href="get-started.html">Contractors and trades</a>
+      <a href="get-started.html">Real estate</a>
+      <a href="get-started.html">Fitness studios</a>
+      <a href="get-started.html">Accounting</a>
+      <a href="get-started.html">Retail stores</a>
     </div>
   </div>
-</div>
+</section>
 
-<!-- ROLLING TESTIMONIALS -->
-<div style="background:#f8fafc;border-top:1px solid rgba(13,20,32,0.06);border-bottom:1px solid rgba(13,20,32,0.06)">
-  <div class="testimonial-strip">
-    <div class="testimonial-track" id="testimonial-track">
-      <!-- Slide 1 — Auto mechanic -->
-      <div class="testimonial-slide">
-        <div class="ttest-quote">We run a busy shop and I had no idea AI could actually help us. Argovaa built us an agent in under 10 minutes that handles customer intake questions, estimates wait times, and looks up part availability. Our service advisor spends half as much time on the phone now.</div>
-        <div class="ttest-divider"></div>
-        <div class="ttest-meta">
-          <div class="ttest-name">Alan T.</div>
-          <div class="ttest-role">Owner &amp; Head Mechanic</div>
-          <div class="ttest-biz">▸ Dublin Auto Works · Retail customer</div>
-        </div>
-      </div>
-      <!-- Slide 2 — Cosmetics prospective client -->
-      <div class="testimonial-slide">
-        <div class="ttest-quote">I run an aesthetic beauty studio and we were losing leads because no one could answer calls after hours. We trialled the Argovaa intake agent and within the first week it captured 14 consultation requests we would have missed. The ROI case is obvious — we're onboarding properly next month.</div>
-        <div class="ttest-divider"></div>
-        <div class="ttest-meta">
-          <div class="ttest-name">S.W.</div>
-          <div class="ttest-role">Founder, Aesthetic Clinic</div>
-          <div class="ttest-biz">▸ Prospective client</div>
-        </div>
-      </div>
-      <!-- Slide 3 — duplicate first to loop smoothly -->
-      <div class="testimonial-slide">
-        <div class="ttest-quote">We run a busy shop and I had no idea AI could actually help us. Argovaa built us an agent in under 10 minutes that handles customer intake questions, estimates wait times, and looks up part availability. Our service advisor spends half as much time on the phone now.</div>
-        <div class="ttest-divider"></div>
-        <div class="ttest-meta">
-          <div class="ttest-name">Alan T.</div>
-          <div class="ttest-role">Owner &amp; Head Mechanic</div>
-          <div class="ttest-biz">▸ Dublin Auto Works · Retail customer</div>
-        </div>
-      </div>
+<section class="band on-dark" id="platform">
+  <div class="wrap">
+    <div class="head">
+      <h2>For teams running AI in production.</h2>
+      <p>Know what every AI request costs, which model is fastest for your workload and when something starts to fail.</p>
     </div>
-    <div class="testimonial-dots">
-      <div class="tdot active" id="tdot-0"></div>
-      <div class="tdot" id="tdot-1"></div>
+    <div class="platform">
+      <a class="tool" href="agent-builder.html">
+        <h3>Build</h3>
+        <p>Design an agent from a template, connect data, choose a model and test it live.</p>
+        <span class="go">Open the builder</span>
+      </a>
+      <a class="tool" href="benchmarks.html">
+        <h3>Performance</h3>
+        <p>Compare models, load test your API and find out why a service is slow.</p>
+        <span class="go">See benchmarks</span>
+      </a>
+      <a class="tool" href="golden-signals.html">
+        <h3>Monitor</h3>
+        <p>Track throughput, availability, latency and errors for every agent.</p>
+        <span class="go">Monitor signals</span>
+      </a>
+      <a class="tool" href="tokenomics.html">
+        <h3>Cost</h3>
+        <p>Compare token prices and tiers, and see the true cost of each request.</p>
+        <span class="go">Model your costs</span>
+      </a>
     </div>
+    <p class="platform-links">Also available:
+      <a href="https://finops.argovaa.com/integrations" target="_blank" rel="noopener">FinOps for cloud bills</a>
+      <a href="https://llm.argovaa.com/ui/?page=models" target="_blank" rel="noopener">LLM gateway</a>
+    </p>
   </div>
-</div>
+</section>
 
-<!-- TEAM SECTION -->
-<div class="team-section">
-  <div class="team-inner">
-    <div class="section-eyebrow">The team</div>
-    <div class="section-title">BUILT BY PEOPLE WHO KNOW AI INFRASTRUCTURE</div>
-    <div class="team-grid">
-      <!-- Founder 1 -->
-      <div class="team-card">
-        <div class="team-avatar">AS</div>
-        <div class="team-name">Akshaj Seetharaman</div>
-        <span class="team-role-tag tag-founder">Co-Founder &amp; CEO</span>
-        <div class="team-bio">Builder and systems thinker. Akshaj leads product vision and platform architecture at Argovaa — focused on making AI agent infrastructure legible, cost-efficient, and production-ready for teams of any size.</div>
+<section class="band on-light" id="process">
+  <div class="wrap">
+    <div class="head">
+      <h2>How we work together.</h2>
+      <p>No long contracts and no jargon. You'll know what we're building and what it costs before we start.</p>
+    </div>
+    <ol class="steps">
+      <li>
+        <h3>Free consultation</h3>
+        <p>Tell us about your business. We'll call or text within 24 hours to learn what you need.</p>
+      </li>
+      <li>
+        <h3>A clear proposal</h3>
+        <p>You get a simple plan with transparent pricing and no hidden fees.</p>
+      </li>
+      <li>
+        <h3>Live in days</h3>
+        <p>Most websites launch in 3 to 5 days, and AI assistants in under a week.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="band on-fog" id="customers">
+  <div class="wrap">
+    <figure class="quote">
+      <blockquote>“We run a busy shop and I had no idea AI could actually help us. Argovaa built us an agent in under 10 minutes that handles customer intake questions, estimates wait times, and looks up part availability. Our service advisor spends half as much time on the phone now.”</blockquote>
+      <figcaption><b>Alan T.</b>, owner of an auto repair shop in Dublin, California</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="band on-light" id="team">
+  <div class="wrap">
+    <div class="head">
+      <h2>The people behind Argovaa.</h2>
+      <p>A small team in the Bay Area, so you always talk to the people who build your project.</p>
+    </div>
+    <div class="team">
+      <div class="person">
+        <h3>Akshaj Seetharaman</h3>
+        <div class="role">Co-founder and CEO</div>
+        <p>Leads product and platform architecture, with a focus on making AI agents reliable and affordable for businesses of any size.</p>
       </div>
-      <!-- Founder 2 -->
-      <div class="team-card">
-        <div class="team-avatar">AN</div>
-        <div class="team-name">Ananya Seetharaman</div>
-        <span class="team-role-tag tag-founder">Co-Founder &amp; CTO</span>
-        <div class="team-bio">Ananya leads engineering and model research at Argovaa. Her work spans robotics, generative AI, and LLM-driven systems — she brings deep technical rigour to every layer of the platform stack.</div>
-      </div>
-      <!-- Advisor -->
-      <div class="team-card">
-        <div class="team-avatar advisor">SA</div>
-        <div class="team-name">Senior Advisor</div>
-        <span class="team-role-tag tag-advisor">Strategic Advisor</span>
-        <div class="team-bio">Senior technology leader advising Argovaa on enterprise go-to-market strategy, infrastructure scaling, and AI governance. Background spans multiple decades of senior engineering and product leadership at major technology organisations.</div>
+      <div class="person">
+        <h3>Ananya Seetharaman</h3>
+        <div class="role">Co-founder and CTO</div>
+        <p>Leads engineering and model research, with work spanning robotics, generative AI and LLM-driven systems.</p>
       </div>
     </div>
   </div>
-</div>
+</section>
 
-<footer>
-  <a href="index.html" class="flogo">ARG<em>O</em>VAA</a>
-  <div class="flinks">
-    <a href="agent-builder.html">Build</a>
-    <a href="tokenomics.html">Cost</a>
-    <a href="benchmarks.html">Performance</a>
-    <a href="golden-signals.html">Monitor</a>
-    <a href="platform.html#pricing">Pricing</a>
-    <a href="get-started.html">Get started</a>
+<section class="closing on-dark">
+  <div class="wrap">
+    <h2>Tell us about your business.</h2>
+    <p>A short form, a reply within 24 hours and no commitment. Or ask Maya anything right now.</p>
+    <div class="hero-ctas">
+      <a href="get-started.html" class="btn btn-primary">Book a free consultation</a>
+      <button type="button" class="btn btn-secondary" data-talk-to-maya>Talk to Maya</button>
+    </div>
   </div>
-  <div class="fcopy">© 2025 ARGOVAA.COM · seeth.gudetee@gmail.com</div>
+</section>
+</main>
+
+<footer class="on-dark">
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a href="index.html" class="logo">Argovaa</a>
+        <p class="tag">Websites and AI assistants for small businesses, and visibility for the teams who run AI.</p>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul>
+          <li><a href="get-started.html">Websites</a></li>
+          <li><a href="get-started.html">AI assistants</a></li>
+          <li><a href="agent-builder.html">Custom agents</a></li>
+          <li><a href="get-started.html">Free consultation</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="agent-builder.html">Build</a></li>
+          <li><a href="benchmarks.html">Performance</a></li>
+          <li><a href="golden-signals.html">Monitor</a></li>
+          <li><a href="tokenomics.html">Cost</a></li>
+          <li><a href="platform.html#pricing">Plans</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#team">Team</a></li>
+          <li><a href="mailto:support@argovaa.com">support@argovaa.com</a></li>
+          <li><a href="login.html">Sign in</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal">
+      <span>© 2026 Argovaa AI · San Ramon, California</span>
+      <span>Maya is an AI assistant.</span>
+    </div>
+  </div>
 </footer>
 
 <script>
-// ── Testimonial dot sync ──────────────────────────────────────────────────────
 (function(){
-  const dots = [document.getElementById('tdot-0'), document.getElementById('tdot-1')];
-  let current = 0;
-  function updateDots() {
-    dots.forEach((d,i) => d && d.classList.toggle('active', i === current));
-    current = (current + 1) % 2;
-  }
-  setInterval(updateDots, 9000);
+  var nav=document.getElementById('nav'), t=document.getElementById('nav-toggle');
+  t.addEventListener('click',function(){
+    var open=nav.classList.toggle('open');
+    t.setAttribute('aria-expanded',open?'true':'false');
+    t.textContent=open?'Close':'Menu';
+  });
 })();
-
-// Session
-try {
-  const s = JSON.parse(localStorage.getItem('argovaa_session')||'{}');
-  if(s.name) document.getElementById('nav-user').textContent = '👤 '+s.name;
-} catch(e){}
+</script>
+<script>
+(function(){
+  var card=document.querySelector('.maya');
+  if(!card||!('IntersectionObserver' in window)){document.body.classList.remove('maya-card-visible');return;}
+  new IntersectionObserver(function(entries){
+    document.body.classList.toggle('maya-card-visible',entries[0].isIntersecting);
+  },{threshold:0.15}).observe(card);
+})();
 </script>
 <script type="module" src="/maya-widget.js"></script>
 </body>
