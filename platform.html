@@ -7,7 +7,6 @@
 <meta name="description" content="Build, benchmark, and operate AI systems with real-time insights into latency, token usage, and infrastructure cost — all in one platform.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -20,7 +19,7 @@
   --shadow:0 0 0 1px var(--bd),0 8px 32px rgba(0,0,0,0.4)
 }
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--white);font-family:'Inter',system-ui,sans-serif;font-size:15px;line-height:1.6;overflow-x:hidden}
+body{background:var(--bg);color:var(--white);font-family:'Instrument Sans',system-ui,sans-serif;font-size:15px;line-height:1.6;overflow-x:hidden}
 
 nav{position:fixed;top:0;left:0;right:0;z-index:500;height:60px;display:flex;align-items:center;justify-content:space-between;padding:0 48px;border-bottom:1px solid var(--bd);background:rgba(6,9,18,0.95);backdrop-filter:blur(20px)}
 .logo{font-family:'DM Mono',monospace;font-size:18px;font-weight:500;color:var(--white);text-decoration:none}
@@ -32,9 +31,9 @@ nav{position:fixed;top:0;left:0;right:0;z-index:500;height:60px;display:flex;ali
 .nav-live{display:flex;align-items:center;gap:6px;font-family:'DM Mono',monospace;font-size:10px;color:var(--mid);padding:4px 10px;border:1px solid var(--bd)}
 .live-dot{width:5px;height:5px;border-radius:50%;background:var(--green);animation:glow 2s infinite}
 @keyframes glow{0%,100%{opacity:1}50%{opacity:0.4}}
-.btn-signin{background:transparent;color:var(--mid);padding:7px 16px;font-size:13px;border:1px solid var(--bd);cursor:pointer;font-family:'Inter',sans-serif;transition:all 0.15s;text-decoration:none;display:inline-block;font-weight:500}
+.btn-signin{background:transparent;color:var(--mid);padding:7px 16px;font-size:13px;border:1px solid var(--bd);cursor:pointer;font-family:'Instrument Sans',sans-serif;transition:all 0.15s;text-decoration:none;display:inline-block;font-weight:500}
 .btn-signin:hover{border-color:rgba(255,255,255,0.2);color:var(--white)}
-.btn-cta{background:var(--accent);color:#fff;padding:8px 18px;font-size:13px;font-weight:600;border:none;cursor:pointer;font-family:'Inter',sans-serif;transition:all 0.2s;text-decoration:none;display:inline-block}
+.btn-cta{background:var(--accent);color:#fff;padding:8px 18px;font-size:13px;font-weight:600;border:none;cursor:pointer;font-family:'Instrument Sans',sans-serif;transition:all 0.2s;text-decoration:none;display:inline-block}
 .btn-cta:hover{background:var(--accent-bright);transform:translateY(-1px);box-shadow:0 4px 16px rgba(59,111,255,0.35)}
 
 .hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:100px 48px 80px;position:relative;overflow:hidden}
@@ -48,9 +47,9 @@ h1{font-size:clamp(36px,4.2vw,56px);font-weight:700;line-height:1.1;letter-spaci
 h1 em{font-style:normal;background:linear-gradient(135deg,#3b6fff,#8b5cf6);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
 .hero-sub{font-size:17px;color:var(--mid);line-height:1.75;margin-bottom:32px;max-width:480px}
 .hero-btns{display:flex;gap:12px;margin-bottom:48px}
-.btn-primary{background:var(--accent);color:#fff;padding:13px 28px;font-size:14px;font-weight:600;border:none;cursor:pointer;font-family:'Inter',sans-serif;transition:all 0.2s;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn-primary{background:var(--accent);color:#fff;padding:13px 28px;font-size:14px;font-weight:600;border:none;cursor:pointer;font-family:'Instrument Sans',sans-serif;transition:all 0.2s;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
 .btn-primary:hover{background:var(--accent-bright);transform:translateY(-2px);box-shadow:0 8px 24px rgba(59,111,255,0.4)}
-.btn-outline{background:transparent;color:var(--mid);padding:13px 28px;font-size:14px;border:1px solid var(--bd);cursor:pointer;font-family:'Inter',sans-serif;transition:all 0.2s;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn-outline{background:transparent;color:var(--mid);padding:13px 28px;font-size:14px;border:1px solid var(--bd);cursor:pointer;font-family:'Instrument Sans',sans-serif;transition:all 0.2s;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
 .btn-outline:hover{border-color:rgba(255,255,255,0.2);color:var(--white)}
 .hero-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--bd);max-width:400px}
 .hm{background:var(--surface);padding:14px 16px}
@@ -207,7 +206,7 @@ h1 em{font-style:normal;background:linear-gradient(135deg,#3b6fff,#8b5cf6);-webk
 .plan-features{display:flex;flex-direction:column;gap:9px;margin-bottom:26px}
 .plan-feature{display:flex;gap:9px;align-items:flex-start;font-size:13px;color:rgba(255,255,255,0.6);line-height:1.5}
 .pf-check{color:var(--green);flex-shrink:0;font-weight:700}
-.plan-btn{display:block;width:100%;padding:11px;text-align:center;font-size:14px;font-weight:600;font-family:'Inter',sans-serif;text-decoration:none;border:1px solid var(--bd);color:var(--white);background:transparent;cursor:pointer;transition:all 0.2s}
+.plan-btn{display:block;width:100%;padding:11px;text-align:center;font-size:14px;font-weight:600;font-family:'Instrument Sans',sans-serif;text-decoration:none;border:1px solid var(--bd);color:var(--white);background:transparent;cursor:pointer;transition:all 0.2s}
 .plan.featured .plan-btn{background:var(--accent);border-color:var(--accent);color:#fff}
 .plan-btn:hover{background:var(--accent);border-color:var(--accent);color:#fff}
 .plan-roi{font-family:'DM Mono',monospace;font-size:10px;color:var(--green);margin-top:12px;text-align:center}
@@ -249,7 +248,7 @@ footer{background:var(--surface);border-top:1px solid var(--bd);padding:52px 48p
 .cmsg.bot{background:var(--surface2);color:var(--white);border-radius:0 8px 8px 8px}
 .cmsg.user{background:var(--accent);color:#fff;margin-left:auto;border-radius:8px 0 8px 8px}
 .chat-inp-row{display:flex;border-top:1px solid var(--bd)}
-.chat-inp{flex:1;background:transparent;border:none;outline:none;padding:11px 13px;font-size:13px;color:var(--white);font-family:'Inter',sans-serif}
+.chat-inp{flex:1;background:transparent;border:none;outline:none;padding:11px 13px;font-size:13px;color:var(--white);font-family:'Instrument Sans',sans-serif}
 .chat-inp::placeholder{color:var(--mid)}
 .chat-send-btn{background:var(--accent);color:#fff;border:none;padding:0 16px;cursor:pointer;font-size:14px;transition:background 0.15s}
 .chat-send-btn:hover{background:var(--accent-bright)}
@@ -267,37 +266,19 @@ footer{background:var(--surface);border-top:1px solid var(--bd);padding:52px 48p
   footer{padding:40px 20px 24px}.footer-top{grid-template-columns:1fr 1fr;gap:28px}
 }
 </style>
-<style id="argovaa-nav-v2">
-.nav-links a{white-space:nowrap}
-.nav-links a.nav-gs{color:#2563eb!important;font-weight:500}
-.subnav{display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:10px 40px;background:#f8fafc;border-bottom:1px solid rgba(13,20,32,0.08);font-family:'DM Sans',system-ui,sans-serif}
-.subnav-label{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:1.2px;text-transform:uppercase;color:#94a3b8;margin-right:6px}
-.subnav a{font-size:13px;color:#475569;text-decoration:none;padding:6px 12px;border:1px solid #e2e8f0;border-radius:999px;background:#fff;white-space:nowrap}
-.subnav a:hover{color:#0d1420;border-color:#cbd5e1}
-.subnav a.on{color:#fff;background:#2563eb;border-color:#2563eb}
-@media(max-width:1180px){.nav-links{min-width:0;flex-shrink:1;overflow-x:auto;scrollbar-width:none}.nav-links::-webkit-scrollbar{display:none}.nav-links a{padding-left:8px!important;padding-right:8px!important;letter-spacing:0!important}}
-@media(max-width:700px){.subnav{padding:10px 16px}}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css">
 </head>
 <body>
 
-<nav>
-  <a href="#" class="logo">argovaa<span class="logo-dot">.</span></a>
-  <ul class="nav-links">
-    <li><a href="index.html">Home</a></li>
-    <li><a href="agent-builder.html">Build</a></li>
-    <li><a href="tokenomics.html">Cost</a></li>
-    <li><a href="benchmarks.html">Performance</a></li>
-    <li><a href="golden-signals.html">Monitor</a></li>
-    <li><a href="#pricing" class="act">Pricing</a></li>
-    <li><a href="get-started.html" class="nav-gs">Get started</a></li>
-  </ul>
-  <div class="nav-right">
-    <div class="nav-live"><span class="live-dot"></span>360+ models live</div>
-    <a href="login.html" class="btn-signin">Sign in</a>
-    <a href="login.html" class="btn-cta">Start free &rarr;</a>
+<header class="ax-head" id="ax-head">
+  <div class="ax-bar">
+    <a href="index.html" class="ax-logo">Argovaa</a>
+    <button type="button" class="ax-toggle" id="ax-toggle" aria-expanded="false" aria-controls="ax-menu">Menu</button>
+    <ul class="ax-menu" id="ax-menu"><li><a href="agent-builder.html">Build</a></li><li><a href="tokenomics.html">Cost</a></li><li><a href="benchmarks.html">Performance</a></li><li><a href="golden-signals.html">Monitor</a></li><li><a href="#pricing" aria-current="page">Pricing</a></li></ul>
+    <div class="ax-actions"><a class="ax-link" href="login.html">Sign in</a><a class="ax-btn" href="get-started.html">Get started</a></div>
   </div>
-</nav>
+</header>
 
 <section class="hero">
   <div class="hero-grad"></div>
@@ -676,49 +657,23 @@ footer{background:var(--surface);border-top:1px solid var(--bd);padding:52px 48p
   </div>
 </section>
 
-<footer>
-  <div class="footer-top">
-    <div>
-      <a href="#" class="footer-logo">argovaa<span style="color:var(--accent)">.</span></a>
-      <p class="footer-desc">The intelligence layer for AI systems. Build, benchmark, and operate AI agents with full visibility into cost, performance, and reliability.</p>
-      <div class="footer-contact">Email: <a href="mailto:support@argovaa.com">support@argovaa.com</a></div>
-      <div class="footer-contact" style="margin-top:4px">San Ramon, California</div>
+<footer class="ax-foot" id="ax-foot">
+  <div class="ax-foot-in">
+    <div class="ax-cols">
+      <div><a href="index.html" class="ax-logo">Argovaa</a>
+        <p>Websites and AI assistants for small businesses, and visibility for the teams who run AI.</p></div>
+      <div><h4>Services</h4><ul>
+        <li><a href="get-started.html">Websites</a></li><li><a href="get-started.html">AI assistants</a></li>
+        <li><a href="agent-builder.html">Custom agents</a></li><li><a href="get-started.html">Free consultation</a></li></ul></div>
+      <div><h4>Platform</h4><ul>
+        <li><a href="agent-builder.html">Build</a></li><li><a href="tokenomics.html">Cost</a></li>
+        <li><a href="benchmarks.html">Performance</a></li><li><a href="golden-signals.html">Monitor</a></li>
+        <li><a href="platform.html#pricing">Pricing</a></li></ul></div>
+      <div><h4>Company</h4><ul>
+        <li><a href="index.html#team">Team</a></li><li><a href="mailto:support@argovaa.com">support@argovaa.com</a></li>
+        <li><a href="login.html">Sign in</a></li></ul></div>
     </div>
-    <div>
-      <div class="footer-col-title">Platform</div>
-      <div class="footer-links">
-        <a href="agent-builder.html">Agent builder</a>
-        <a href="benchmarks.html">Benchmark studio</a>
-        <a href="golden-signals.html">SRE signals</a>
-        <a href="tco.html">TCO dashboard</a>
-        <a href="tokenomics.html">Tokenomics</a>
-      </div>
-    </div>
-    <div>
-      <div class="footer-col-title">Resources</div>
-      <div class="footer-links">
-        <a href="analyser.html">GC analyser</a>
-        <a href="perftest.html">Benchmark tools</a>
-        <a href="login.html">Sign in</a>
-      </div>
-    </div>
-    <div>
-      <div class="footer-col-title">Company</div>
-      <div class="footer-links">
-        <a href="#contact">Contact us</a>
-        <a href="mailto:support@argovaa.com">Support</a>
-        <a href="#pricing">Pricing</a>
-        <a href="#trust">Security</a>
-      </div>
-    </div>
-  </div>
-  <div class="footer-bottom">
-    <div class="footer-copy">&copy; 2025 Argovaa, Inc. &middot; San Ramon, CA &middot; Built for AI teams</div>
-    <div class="footer-badges">
-      <span class="footer-badge">MLPerf v4.1</span>
-      <span class="footer-badge">SOC 2 aligned</span>
-      <span class="footer-badge">99.9% SLA</span>
-    </div>
+    <div class="ax-legal"><span>© 2026 Argovaa AI · San Ramon, California</span><span>Maya is an AI assistant.</span></div>
   </div>
 </footer>
 
@@ -774,5 +729,6 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>{
   a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'});}});
 });
 </script>
+<script>(function(){var h=document.getElementById('ax-head'),t=document.getElementById('ax-toggle');if(!h||!t)return;t.addEventListener('click',function(){var o=h.classList.toggle('open');t.setAttribute('aria-expanded',o?'true':'false');t.textContent=o?'Close':'Menu';});})();</script>
 </body>
 </html>
