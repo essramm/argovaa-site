@@ -63,15 +63,20 @@ img{display:block;max-width:100%}
 .hero-ctas{margin-top:36px;display:flex;gap:12px;flex-wrap:wrap}
 .hero-note{margin-top:18px;font-size:14px;color:var(--graphite)}
 
-.maya{border:1px solid var(--line-dark);border-radius:20px;overflow:hidden;background:#050608}
-.maya-photo{position:relative;aspect-ratio:4/5;overflow:hidden}
-.maya-photo img{width:100%;height:100%;object-fit:cover;filter:saturate(.95)}
+.maya{border:1px solid var(--line-dark);border-radius:20px;overflow:hidden;background:#050608;width:100%;max-width:340px;justify-self:end}
+.maya-photo{position:relative;aspect-ratio:1/1;overflow:hidden}
+.maya-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;filter:saturate(.95)}
 .maya-live{position:absolute;left:14px;top:14px;display:flex;align-items:center;gap:8px;background:rgba(0,0,0,.6);backdrop-filter:blur(8px);color:#fff;font-size:13px;padding:6px 11px;border-radius:999px}
 .maya-live i{width:7px;height:7px;border-radius:50%;background:#3ddc84;display:block}
-.maya-body{padding:20px 20px 22px}
+.maya-body{padding:18px 18px 20px}
 .maya-body h2{font-size:19px;font-weight:500;letter-spacing:-.01em}
 .maya-body p{margin-top:6px;font-size:15px;color:var(--graphite);line-height:1.5}
 .maya-body .btn{margin-top:16px;width:100%}
+
+/* The corner Maya button waits until the hero card has scrolled away */
+.maya-launch{transition:opacity .25s,transform .25s,visibility .25s}
+body.maya-card-visible .maya-launch{opacity:0;visibility:hidden;pointer-events:none;transform:translateY(10px)}
+@media (prefers-reduced-motion:reduce){.maya-launch{transition:none}}
 
 /* Sections */
 section{scroll-margin-top:72px}
@@ -146,7 +151,7 @@ footer{border-top:1px solid var(--line-dark);padding:56px 0 40px;color:#b7bdc5;f
 /* Responsive */
 @media (max-width:980px){
   .hero-grid{grid-template-columns:1fr;align-items:start}
-  .maya{max-width:420px}
+  .maya{max-width:360px;justify-self:start}
   .head{grid-template-columns:1fr}
   .platform{grid-template-columns:repeat(2,minmax(0,1fr))}
   .tool:nth-child(2){border-right:0;margin-right:0}
@@ -171,7 +176,7 @@ footer{border-top:1px solid var(--line-dark);padding:56px 0 40px;color:#b7bdc5;f
 }
 </style>
 </head>
-<body>
+<body class="maya-card-visible">
 
 <nav class="nav" id="nav" aria-label="Main">
   <div class="wrap">
@@ -416,6 +421,15 @@ footer{border-top:1px solid var(--line-dark);padding:56px 0 40px;color:#b7bdc5;f
     t.setAttribute('aria-expanded',open?'true':'false');
     t.textContent=open?'Close':'Menu';
   });
+})();
+</script>
+<script>
+(function(){
+  var card=document.querySelector('.maya');
+  if(!card||!('IntersectionObserver' in window)){document.body.classList.remove('maya-card-visible');return;}
+  new IntersectionObserver(function(entries){
+    document.body.classList.toggle('maya-card-visible',entries[0].isIntersecting);
+  },{threshold:0.15}).observe(card);
 })();
 </script>
 <script type="module" src="/maya-widget.js"></script>
