@@ -133,7 +133,17 @@ footer{background:#0a0f1c;border-top:1px solid rgba(255,255,255,0.06);padding:28
   footer{padding:20px 16px;flex-direction:column;align-items:flex-start}
 }
 </style>
-<style>/* nav: keep labels on one line; tighten spacing on smaller laptops */.nav-links a{white-space:nowrap}@media(max-width:1180px){.nav-links{min-width:0;flex-shrink:1;overflow-x:auto;scrollbar-width:none}.nav-links::-webkit-scrollbar{display:none}.nav-links a{padding-left:7px!important;padding-right:7px!important;letter-spacing:0!important}}</style>
+<style id="argovaa-nav-v2">
+.nav-links a{white-space:nowrap}
+.nav-links a.nav-gs{color:#2563eb!important;font-weight:500}
+.subnav{display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:10px 40px;background:#f8fafc;border-bottom:1px solid rgba(13,20,32,0.08);font-family:'DM Sans',system-ui,sans-serif}
+.subnav-label{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:1.2px;text-transform:uppercase;color:#94a3b8;margin-right:6px}
+.subnav a{font-size:13px;color:#475569;text-decoration:none;padding:6px 12px;border:1px solid #e2e8f0;border-radius:999px;background:#fff;white-space:nowrap}
+.subnav a:hover{color:#0d1420;border-color:#cbd5e1}
+.subnav a.on{color:#fff;background:#2563eb;border-color:#2563eb}
+@media(max-width:1180px){.nav-links{min-width:0;flex-shrink:1;overflow-x:auto;scrollbar-width:none}.nav-links::-webkit-scrollbar{display:none}.nav-links a{padding-left:8px!important;padding-right:8px!important;letter-spacing:0!important}}
+@media(max-width:700px){.subnav{padding:10px 16px}}
+</style>
 </head>
 <body>
 
@@ -141,20 +151,18 @@ footer{background:#0a0f1c;border-top:1px solid rgba(255,255,255,0.06);padding:28
   <a href="index.html" class="logo">ARG<em>O</em>VAA</a>
   <ul class="nav-links">
     <li><a href="index.html">Home</a></li>
-    <li><a href="agent-builder.html">Agent builder</a></li>
-    <li><a href="benchmarks.html">Benchmarks</a></li>
-    <li><a href="golden-signals.html" class="act">SRE signals</a></li>
-    <li><a href="tco.html">TCO</a></li>
-    <li><a href="https://finops.argovaa.com/integrations" target="_blank" rel="noopener">FinOps</a></li>
-    <li><a href="tokenomics.html">Tokenomics</a></li>
-    <li><a href="https://llm.argovaa.com/ui/?page=models" target="_blank" rel="noopener">LLM gateway</a></li>
-    <li><a href="analyser.html">GC analyser</a></li>
+    <li><a href="agent-builder.html">Build</a></li>
+    <li><a href="tokenomics.html">Cost</a></li>
+    <li><a href="benchmarks.html">Performance</a></li>
+    <li><a href="golden-signals.html" class="act">Monitor</a></li>
+    <li><a href="platform.html#pricing">Pricing</a></li>
+    <li><a href="get-started.html" class="nav-gs">Get started</a></li>
   </ul>
   <div class="nav-right">
     <a href="login.html" class="btn-signin">Sign in</a>
-    <a href="login.html" class="btn-cta">Get started</a>
   </div>
 </nav>
+<div class="subnav"><span class="subnav-label">Monitor</span><a href="golden-signals.html" class="on">Golden signals</a><a href="analyser.html">GC &amp; thread dump analyser · sign-in</a></div>
 
 <div class="page-hero">
   <div class="page-hero-inner">
@@ -284,13 +292,13 @@ footer{background:#0a0f1c;border-top:1px solid rgba(255,255,255,0.06);padding:28
     <div class="snippet-panel" id="sp-node">
       <div class="code-block">
         <div class="code-head">
-          <span class="code-lang">Node.js — npm install @argovaa/telemetry</span>
+          <span class="code-lang">Node.js — npm install @argovaa/sdk</span>
           <button class="code-copy" onclick="copySnip('node-code')">Copy</button>
         </div>
         <div class="code-body">
-          <pre id="node-code"><span class="kw">import</span> { <span class="var">ArgovaaTelemetry</span> } <span class="kw">from</span> <span class="str">"@argovaa/telemetry"</span>;
+          <pre id="node-code"><span class="kw">import</span> { <span class="var">Argovaa</span> } <span class="kw">from</span> <span class="str">"@argovaa/sdk"</span>;
 
-<span class="kw">const</span> <span class="var">argovaa</span> = <span class="kw">new</span> <span class="fn">ArgovaaTelemetry</span>({
+<span class="kw">const</span> <span class="var">argovaa</span> = <span class="kw">new</span> <span class="fn">Argovaa</span>({
   <span class="var">apiKey</span>: process.<span class="var">env</span>.<span class="var">ARGOVAA_API_KEY</span>,
   <span class="var">service</span>: <span class="str">"agent-runtime-api"</span>,
   <span class="var">environment</span>: <span class="str">"production"</span>
@@ -326,13 +334,13 @@ footer{background:#0a0f1c;border-top:1px solid rgba(255,255,255,0.06);padding:28
     <div class="snippet-panel" id="sp-python">
       <div class="code-block">
         <div class="code-head">
-          <span class="code-lang">Python — pip install argovaa-telemetry</span>
+          <span class="code-lang">Python — pip install argovaa-sdk</span>
           <button class="code-copy" onclick="copySnip('py-code')">Copy</button>
         </div>
         <div class="code-body">
-          <pre id="py-code"><span class="kw">from</span> <span class="var">argovaa.telemetry</span> <span class="kw">import</span> <span class="var">ArgovaaTelemetry</span>
+          <pre id="py-code"><span class="kw">from</span> <span class="var">argovaa</span> <span class="kw">import</span> <span class="var">Argovaa</span>
 
-<span class="var">argovaa</span> = <span class="fn">ArgovaaTelemetry</span>(
+<span class="var">argovaa</span> = <span class="fn">Argovaa</span>(
     api_key=os.environ[<span class="str">"ARGOVAA_API_KEY"</span>],
     service=<span class="str">"agent-runtime-api"</span>,
     environment=<span class="str">"production"</span>
@@ -360,57 +368,12 @@ footer{background:#0a0f1c;border-top:1px solid rgba(255,255,255,0.06);padding:28
   </div>
 </section>
 
-<!-- PRICING -->
-<div class="pricing-strip">
-  <div style="text-align:center;margin-bottom:24px;max-width:1100px;margin:0 auto 24px;padding:0 40px">
-    <div style="font-family:'DM Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:1.5px;color:rgba(255,255,255,0.4);margin-bottom:8px">Reliability suite pricing</div>
-    <div style="font-family:'Bebas Neue',sans-serif;font-size:clamp(28px,4vw,48px);letter-spacing:2px;color:#fff;line-height:0.95">MONITOR YOUR<br>AI STACK FROM $99/MO</div>
-  </div>
-  <div class="pricing-strip-inner">
-    <div class="splan">
-      <div style="font-family:'DM Mono',monospace;font-size:9px;padding:2px 7px;background:rgba(5,150,105,0.2);color:#86efac;border:1px solid rgba(5,150,105,0.3);display:inline-block;margin-bottom:12px">OBSERVE</div>
-      <div class="splan-name">Observe</div>
-      <div class="splan-price">$99</div>
-      <div class="splan-sub">per month</div>
-      <div class="splan-features">
-        <div class="splan-feature"><span style="color:#86efac">✓</span>4 golden signals dashboard</div>
-        <div class="splan-feature"><span style="color:#86efac">✓</span>5 agents monitored</div>
-        <div class="splan-feature"><span style="color:#86efac">✓</span>7-day retention</div>
-        <div class="splan-feature"><span style="color:#86efac">✓</span>Email alerts</div>
-        <div class="splan-feature"><span style="color:#86efac">✓</span>JS + Python snippets</div>
-      </div>
-      <a href="login.html" class="splan-btn outline">Get started</a>
-    </div>
-    <div class="splan feat">
-      <div style="font-family:'DM Mono',monospace;font-size:9px;padding:2px 7px;background:rgba(255,255,255,0.2);color:#fff;display:inline-block;margin-bottom:12px">MOST POPULAR</div>
-      <div class="splan-name">Operate</div>
-      <div class="splan-price">$349</div>
-      <div class="splan-sub">per month</div>
-      <div class="splan-features">
-        <div class="splan-feature"><span style="color:#93c5fd">✓</span>Unlimited agents</div>
-        <div class="splan-feature"><span style="color:#93c5fd">✓</span>30-day retention</div>
-        <div class="splan-feature"><span style="color:#93c5fd">✓</span>PagerDuty + Slack alerts</div>
-        <div class="splan-feature"><span style="color:#93c5fd">✓</span>Multi-tenant signals</div>
-        <div class="splan-feature"><span style="color:#93c5fd">✓</span>P99 latency tracking</div>
-        <div class="splan-feature"><span style="color:#93c5fd">✓</span>Custom alert thresholds</div>
-      </div>
-      <a href="login.html" class="splan-btn">Get started</a>
-    </div>
-    <div class="splan">
-      <div style="font-family:'DM Mono',monospace;font-size:9px;padding:2px 7px;background:rgba(124,58,237,0.2);color:#c4b5fd;border:1px solid rgba(124,58,237,0.3);display:inline-block;margin-bottom:12px">ENTERPRISE</div>
-      <div class="splan-name">Enterprise</div>
-      <div class="splan-price">$999</div>
-      <div class="splan-sub">per month</div>
-      <div class="splan-features">
-        <div class="splan-feature"><span style="color:#c4b5fd">✓</span>Everything in Operate</div>
-        <div class="splan-feature"><span style="color:#c4b5fd">✓</span>90-day retention</div>
-        <div class="splan-feature"><span style="color:#c4b5fd">✓</span>RBAC + audit logs</div>
-        <div class="splan-feature"><span style="color:#c4b5fd">✓</span>SLA 99.9%</div>
-        <div class="splan-feature"><span style="color:#c4b5fd">✓</span>Custom integrations</div>
-      </div>
-      <a href="mailto:seeth.gudetee@gmail.com" class="splan-btn outline">Contact us</a>
-    </div>
-  </div>
+<!-- PRICING: single table lives on platform.html#pricing -->
+<div style="background:#0d1420;padding:36px 40px;text-align:center;font-family:'DM Sans',system-ui,sans-serif">
+  <div style="font-family:'DM Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:1.5px;color:rgba(255,255,255,0.45);margin-bottom:10px">Plans</div>
+  <div style="color:#fff;font-size:18px;margin-bottom:18px">Golden-signal monitoring is included in every Argovaa plan.</div>
+  <a href="platform.html#pricing" style="background:#2563eb;color:#fff;padding:11px 22px;text-decoration:none;font-size:14px;display:inline-block;margin:4px">See pricing →</a>
+  <a href="get-started.html" style="color:#fff;padding:11px 22px;text-decoration:none;font-size:14px;border:1px solid rgba(255,255,255,0.25);display:inline-block;margin:4px">Free consultation</a>
 </div>
 
 <footer>
