@@ -350,7 +350,7 @@ footer{background:var(--ink);border-top:1px solid rgba(255,255,255,0.06);padding
         </div>
         <div class="field">
           <label>System prompt</label>
-          <textarea id="system-prompt" placeholder="You are a helpful AI agent that...&#10;&#10;Your job is to...&#10;&#10;Always respond with..."></textarea>
+          <textarea id="system-prompt" oninput="updateSummary()" placeholder="You are a helpful AI agent that...&#10;&#10;Your job is to...&#10;&#10;Always respond with..."></textarea>
           <div class="field-hint">Defines how your agent behaves. Templates fill this automatically.</div>
         </div>
       </div>
@@ -833,6 +833,10 @@ function setupTester() {
 function escHtml(t){return String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
 
 function agentInstructions() {
+  const box = document.getElementById('system-prompt');
+  if (box && box.value.trim()) state.systemPrompt = box.value.trim();
+  const nm = document.getElementById('agent-name');
+  if (nm && nm.value.trim()) state.agentName = nm.value.trim();
   return state.systemPrompt ||
     `You are ${state.agentName || 'an AI assistant'} built on Argovaa. Domain: ${state.domain || 'General'}. ${state.template ? 'Role: ' + state.template + '.' : ''} Be helpful, accurate, and concise.`;
 }
