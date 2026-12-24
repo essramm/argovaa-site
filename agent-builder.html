@@ -159,6 +159,21 @@ nav{position:sticky;top:0;z-index:200;height:54px;display:flex;align-items:cente
 .ct-typing span:nth-child(3){animation-delay:0.4s}
 @keyframes typing{0%,80%,100%{opacity:0.3}40%{opacity:1}}
 
+.dep-fields{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;margin-bottom:10px}
+.dep-field{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--mid)}
+.dep-field b{color:#e5484d;font-weight:500}
+.dep-field input[type=text]{border:1px solid var(--bd);padding:10px 12px;font-size:14px;font-family:inherit;color:var(--ink);background:#fff}
+.dep-field input[type=text]:focus{outline:2px solid var(--accent);outline-offset:-1px}
+.dep-color input{width:54px;height:40px;border:1px solid var(--bd);background:#fff;padding:2px;cursor:pointer}
+.dep-note{font-size:12.5px;color:var(--mid);margin-bottom:14px}
+.dep-error{color:#e5484d;font-size:13px;margin-bottom:10px;min-height:0}
+.dep-error:empty{display:none}
+.dep-steps{margin-top:18px;font-size:13.5px;color:var(--ink);line-height:1.6}
+.dep-steps-title{font-weight:600;margin-bottom:6px}
+.dep-steps ul{margin:0 0 10px 18px;padding:0}
+.dep-steps p{color:var(--mid);margin:0}
+#widget-code{white-space:pre-wrap;word-break:break-all}
+@media(max-width:700px){.dep-fields{grid-template-columns:1fr}}
 /* DEPLOY PANEL */
 .deploy-card{background:var(--surface);border:1px solid var(--bd);padding:24px;margin-bottom:16px}
 .deploy-endpoint{background:var(--ink);border:1px solid rgba(255,255,255,0.08);padding:12px 16px;font-family:'DM Mono',monospace;font-size:12px;color:#86efac;display:flex;align-items:center;justify-content:space-between;margin:10px 0}
@@ -335,7 +350,7 @@ footer{background:var(--ink);border-top:1px solid rgba(255,255,255,0.06);padding
         </div>
         <div class="field">
           <label>System prompt</label>
-          <textarea id="system-prompt" placeholder="You are a helpful AI agent that...&#10;&#10;Your job is to...&#10;&#10;Always respond with..."></textarea>
+          <textarea id="system-prompt" oninput="updateSummary()" placeholder="You are a helpful AI agent that...&#10;&#10;Your job is to...&#10;&#10;Always respond with..."></textarea>
           <div class="field-hint">Defines how your agent behaves. Templates fill this automatically.</div>
         </div>
       </div>
@@ -523,13 +538,23 @@ footer{background:var(--ink);border-top:1px solid rgba(255,255,255,0.06);padding
       <div class="step-header">
         <div class="step-tag">Step 6 of 6</div>
         <div class="step-title">DEPLOY YOUR <span class="acc">AGENT</span></div>
-        <div class="step-desc">Your agent is ready to deploy. Click Deploy to get a live REST endpoint and embed widget.</div>
+        <div class="step-desc">Tell us which website the agent will live on, then deploy to get a one-line code to paste into that site.</div>
       </div>
 
       <div id="pre-deploy">
         <div class="deploy-card">
           <div style="font-family:'Instrument Sans',sans-serif;font-size:20px;color:var(--ink);margin-bottom:16px;font-weight:500;letter-spacing:-0.02em">DEPLOYMENT SUMMARY</div>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--bd);border:1px solid var(--bd);margin-bottom:20px" id="deploy-summary"></div>
+          <div class="dep-fields">
+            <label class="dep-field"><span>Website where this agent will run <b>*</b></span>
+              <input id="dep-website" type="text" placeholder="yourbusiness.com" autocomplete="off"></label>
+            <label class="dep-field"><span>Greeting visitors see first</span>
+              <input id="dep-greeting" type="text" maxlength="240" placeholder="Hi! How can I help you today?"></label>
+            <label class="dep-field dep-color"><span>Chat colour</span>
+              <input id="dep-color" type="color" value="#2f5bff"></label>
+          </div>
+          <div class="dep-note">The agent only answers on this website (and its subdomains), so nobody can copy it onto another site.</div>
+          <div id="deploy-error" class="dep-error" role="alert"></div>
           <div style="display:flex;gap:10px">
             <button class="btn-deploy" onclick="deployAgent()" id="deploy-btn" style="display:flex;align-items:center;gap:8px">
               <span id="deploy-spinner" class="spinner" style="display:none"></span>
@@ -543,37 +568,30 @@ footer{background:var(--ink);border-top:1px solid rgba(255,255,255,0.06);padding
       <div id="post-deploy" style="display:none">
         <div class="success-banner">
           <div class="success-icon">✅</div>
-          <div><div class="success-text">Agent deployed successfully!</div><div style="font-size:12px;color:var(--mid);margin-top:2px">Your agent is live at the endpoint below</div></div>
+          <div><div class="success-text">Your agent is ready to add to <span id="dep-site">your website</span></div><div style="font-size:12px;color:var(--mid);margin-top:2px">Copy the code below into your site. It works on any website builder.</div></div>
         </div>
 
         <div class="deploy-card">
-          <div style="font-family:'DM Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:0.8px;color:var(--mid);margin-bottom:8px">REST API endpoint</div>
-          <div class="deploy-endpoint">
-            <span id="endpoint-url">https://agents.argovaa.com/v1/—</span>
-            <button class="copy-btn" onclick="copyEndpoint()">Copy</button>
+          <div class="code-block">
+            <div class="code-head"><span class="code-lang">Embed code — paste before &lt;/body&gt;</span><button class="copy-btn" style="color:var(--accent)" onclick="copyWidget(event)">Copy code</button></div>
+            <div class="code-body"><pre id="widget-code"></pre></div>
           </div>
 
-          <div class="code-block">
-            <div class="code-head"><span class="code-lang">cURL — test your deployed agent</span><button class="copy-btn" style="color:var(--accent)" onclick="copyCurl()">Copy</button></div>
-            <div class="code-body"><pre id="curl-code"><span class="fn">curl</span> -X POST <span class="str">"https://agents.argovaa.com/v1/ask"</span> \
-  -H <span class="str">"Authorization: Bearer arg_live_xxxx"</span> \
-  -H <span class="str">"Content-Type: application/json"</span> \
-  -d <span class="str">'{"agent_id":"<span id="agent-id-curl">agent_xxxx</span>","question":"Hello!"}'</span></pre></div>
-          </div>
-
-          <div class="code-block">
-            <div class="code-head"><span class="code-lang">Embed widget — one line of HTML</span><button class="copy-btn" style="color:var(--accent)" onclick="copyWidget()">Copy</button></div>
-            <div class="code-body"><pre id="widget-code"><span class="kw">&lt;script</span>
-  src=<span class="str">"https://cdn.argovaa.com/widget.js"</span>
-  data-agent=<span class="str">"<span id="agent-id-widget">agent_xxxx</span>"</span>
-  data-theme=<span class="str">"light"</span>
-  data-title=<span class="str">"<span id="agent-name-widget">My agent</span>"</span>
-<span class="kw">&gt;&lt;/script&gt;</span></pre></div>
+          <div class="dep-steps">
+            <div class="dep-steps-title">Where to paste it</div>
+            <ul>
+              <li><b>WordPress:</b> Appearance → Theme File Editor → footer.php before &lt;/body&gt;, or a plugin like “Insert Headers and Footers” (footer section).</li>
+              <li><b>Wix:</b> Settings → Custom code → Add custom code → place in Body - end, all pages.</li>
+              <li><b>Squarespace:</b> Settings → Advanced → Code injection → Footer.</li>
+              <li><b>Shopify:</b> Online Store → Themes → Edit code → theme.liquid, before &lt;/body&gt;.</li>
+              <li><b>Any other site:</b> paste it just before the closing &lt;/body&gt; tag on every page.</li>
+            </ul>
+            <p>To change the agent later, build it again and replace the code. The old code keeps working until you remove it.</p>
           </div>
 
           <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">
-            <a href="golden-signals.html" style="background:var(--accent);color:#fff;padding:10px 20px;font-size:13px;font-weight:500;font-family:'Instrument Sans',sans-serif;text-decoration:none;display:inline-block">Monitor golden signals →</a>
-            <a href="tco.html" style="background:transparent;color:var(--mid);padding:10px 20px;font-size:13px;border:1px solid var(--bd);font-family:'Instrument Sans',sans-serif;text-decoration:none;display:inline-block">Track TCO →</a>
+            <button onclick="tryWidget()" class="btn-deploy" id="try-widget-btn">Try it on this page</button>
+            <a href="golden-signals.html" style="background:var(--accent);color:#fff;padding:10px 20px;font-size:13px;font-weight:500;font-family:'Instrument Sans',sans-serif;text-decoration:none;display:inline-block">Monitor this agent →</a>
             <button onclick="resetWizard()" style="background:transparent;color:var(--mid);padding:10px 20px;font-size:13px;border:1px solid var(--bd);font-family:'Instrument Sans',sans-serif;cursor:pointer">Build another agent</button>
           </div>
         </div>
@@ -812,66 +830,54 @@ function setupTester() {
   ).join('');
 }
 
+function escHtml(t){return String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+
+function agentInstructions() {
+  const box = document.getElementById('system-prompt');
+  if (box && box.value.trim()) state.systemPrompt = box.value.trim();
+  const nm = document.getElementById('agent-name');
+  if (nm && nm.value.trim()) state.agentName = nm.value.trim();
+  return state.systemPrompt ||
+    `You are ${state.agentName || 'an AI assistant'} built on Argovaa. Domain: ${state.domain || 'General'}. ${state.template ? 'Role: ' + state.template + '.' : ''} Be helpful, accurate, and concise.`;
+}
+
+const testHistory = [];
 async function sendTest() {
   const inp = document.getElementById('ct-input');
   const msg = inp.value.trim();
   if(!msg) return;
-
   const msgs = document.getElementById('ct-msgs');
   inp.value = '';
 
-  // Add user message
   const userDiv = document.createElement('div');
   userDiv.className = 'ct-msg msg-user';
-  userDiv.innerHTML = `<div class="ct-av">You</div><div class="ct-bubble">${msg}</div>`;
+  userDiv.innerHTML = `<div class="ct-av">You</div><div class="ct-bubble">${escHtml(msg)}</div>`;
   msgs.appendChild(userDiv);
-  msgs.scrollTop = msgs.scrollHeight;
 
-  // Typing indicator
   const typingDiv = document.createElement('div');
   typingDiv.className = 'ct-msg msg-agent';
-  typingDiv.id = 'ct-typing';
   typingDiv.innerHTML = `<div class="ct-av">AI</div><div class="ct-bubble"><div class="ct-typing"><span></span><span></span><span></span></div></div>`;
   msgs.appendChild(typingDiv);
   msgs.scrollTop = msgs.scrollHeight;
-
   document.getElementById('ct-send').disabled = true;
 
-  // Build system prompt with agent config
-  const sysPrompt = state.systemPrompt ||
-    `You are ${state.agentName || 'an AI assistant'} built on Argovaa. Domain: ${state.domain || 'General'}. ${state.template ? 'Role: ' + state.template + '.' : ''} Be helpful, accurate, and concise.`;
-
+  testHistory.push({role:'user', content: msg});
+  let answer;
   try {
-    const res = await fetch('https://api.anthropic.com/v1/messages', {
+    const res = await fetch('/api/agent-run', {
       method: 'POST',
       headers: {'Content-Type':'application/json'},
-      body: JSON.stringify({
-        model: 'claude-sonnet-4-20250514',
-        max_tokens: 1000,
-        system: sysPrompt,
-        messages: [{role:'user', content: msg}]
-      })
+      body: JSON.stringify({ draft: { name: state.agentName || 'Your agent', instructions: agentInstructions() }, messages: testHistory.slice(-20) })
     });
-
-    const data = await res.json();
-    const answer = data.content?.[0]?.text || 'I couldn\'t process that request.';
-    typingDiv.remove();
-
-    const botDiv = document.createElement('div');
-    botDiv.className = 'ct-msg msg-agent';
-    botDiv.innerHTML = `<div class="ct-av">AI</div><div class="ct-bubble">${answer.replace(/\n/g,'<br>')}</div>`;
-    msgs.appendChild(botDiv);
-
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || !data.reply) throw new Error(data.error || 'The test agent is unavailable right now.');
+    answer = data.reply;
+    testHistory.push({role:'assistant', content: answer});
   } catch(e) {
-    typingDiv.remove();
-    // Fallback local response
-    const fallback = generateFallback(msg, state.domain, state.template, state.agentName);
-    const botDiv = document.createElement('div');
-    botDiv.className = 'ct-msg msg-agent';
-    botDiv.innerHTML = `<div class="ct-av">AI</div><div class="ct-bubble">${fallback}</div>`;
-    msgs.appendChild(botDiv);
+    testHistory.pop();
+    answer = e.message || 'The test agent is unavailable right now.';
   }
-
+  typingDiv.querySelector('.ct-bubble').innerHTML = escHtml(answer).replace(/\n/g,'<br>');
   document.getElementById('ct-send').disabled = false;
   msgs.scrollTop = msgs.scrollHeight;
 }
@@ -905,53 +911,71 @@ async function deployAgent() {
   const btn = document.getElementById('deploy-btn');
   const spinner = document.getElementById('deploy-spinner');
   const text = document.getElementById('deploy-text');
+  const errBox = document.getElementById('deploy-error');
+  const website = document.getElementById('dep-website').value.trim();
+  errBox.textContent = '';
+  if (!website) { errBox.textContent = 'Enter the website where the agent will run, like yourbusiness.com.'; document.getElementById('dep-website').focus(); return; }
+
   btn.disabled = true;
   spinner.style.display = 'block';
   text.textContent = 'Deploying...';
+  try {
+    const res = await fetch('/api/agent-deploy', {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({
+        name: state.agentName || 'My agent',
+        instructions: agentInstructions(),
+        website,
+        greeting: document.getElementById('dep-greeting').value.trim(),
+        color: document.getElementById('dep-color').value,
+        template: state.template || state.domain || ''
+      })
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || !data.agentKey) throw new Error(data.error || 'Deployment failed. Please try again.');
 
-  // Simulate deployment
-  await new Promise(r => setTimeout(r, 2000));
+    state.agentId = data.id;
+    state.agentKey = data.agentKey;
+    const src = location.origin + '/widget.js';
+    document.getElementById('widget-code').textContent =
+      `<script src="${src}" data-agent="${data.agentKey}" defer><\/script>`;
+    document.getElementById('dep-site').textContent = data.website;
 
-  // Generate agent ID
-  state.agentId = 'agent_' + Math.random().toString(36).substr(2,8);
-  const agentName = (state.agentName||'agent').toLowerCase().replace(/\s+/g,'-');
-
-  // Show post-deploy
-  document.getElementById('pre-deploy').style.display = 'none';
-  document.getElementById('post-deploy').style.display = 'block';
-
-  const endpoint = `https://agents.argovaa.com/v1/${state.agentId}`;
-  document.getElementById('endpoint-url').textContent = endpoint;
-  document.getElementById('agent-id-curl').textContent = state.agentId;
-  document.getElementById('agent-id-widget').textContent = state.agentId;
-  document.getElementById('agent-name-widget').textContent = state.agentName || 'My agent';
-
-  // Update sidebar
-  document.getElementById('sum-status').textContent = 'Live ✓';
-  document.getElementById('sum-status').style.color = '#86efac';
-  document.querySelectorAll('.wstep').forEach(s => s.classList.add('done'));
-  document.querySelector('#s6').classList.remove('done');
-  document.querySelector('#s6').classList.add('active');
+    document.getElementById('pre-deploy').style.display = 'none';
+    document.getElementById('post-deploy').style.display = 'block';
+    document.getElementById('sum-status').textContent = 'Ready ✓';
+    document.getElementById('sum-status').style.color = '#86efac';
+    document.querySelectorAll('.wstep').forEach(s => s.classList.add('done'));
+    document.querySelector('#s6').classList.remove('done');
+    document.querySelector('#s6').classList.add('active');
+  } catch (e) {
+    errBox.textContent = e.message;
+  } finally {
+    btn.disabled = false;
+    spinner.style.display = 'none';
+    text.textContent = '🚀 Deploy agent';
+  }
 }
 
-function copyEndpoint() {
-  navigator.clipboard.writeText(document.getElementById('endpoint-url').textContent);
-  event.target.textContent = 'Copied!';
-  setTimeout(() => event.target.textContent = 'Copy', 2000);
+function copyWidget(ev) {
+  navigator.clipboard.writeText(document.getElementById('widget-code').textContent);
+  ev.target.textContent = 'Copied!';
+  setTimeout(() => ev.target.textContent = 'Copy code', 2000);
 }
-function copyCurl() {
-  navigator.clipboard.writeText(document.getElementById('curl-code').innerText);
-  event.target.textContent = 'Copied!';
-  setTimeout(() => event.target.textContent = 'Copy', 2000);
-}
-function copyWidget() {
-  navigator.clipboard.writeText(document.getElementById('widget-code').innerText);
-  event.target.textContent = 'Copied!';
-  setTimeout(() => event.target.textContent = 'Copy', 2000);
+
+function tryWidget() {
+  if (!state.agentKey || window.__argovaaAgentWidget) return;
+  const sc = document.createElement('script');
+  sc.src = '/widget.js';
+  sc.setAttribute('data-agent', state.agentKey);
+  sc.setAttribute('data-open', 'true');
+  document.body.appendChild(sc);
+  document.getElementById('try-widget-btn').textContent = 'Open in the corner ↘';
 }
 
 function resetWizard() {
-  Object.assign(state, {step:1,domain:'',template:'',agentName:'',systemPrompt:'',model:'',dataSources:[],agentId:''});
+  Object.assign(state, {step:1,domain:'',template:'',agentName:'',systemPrompt:'',model:'',dataSources:[],agentId:'',agentKey:''});
   document.querySelectorAll('.dcard,.tcard,.mcard,.ds-item').forEach(el => el.classList.remove('selected'));
   document.getElementById('sum-domain').textContent = '—';
   document.getElementById('sum-template').textContent = '—';
