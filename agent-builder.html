@@ -73,6 +73,7 @@ nav{position:sticky;top:0;z-index:200;height:54px;display:flex;align-items:cente
 
 /* DOMAIN CARDS */
 .domain-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:28px}
+.domain-grid .dcard:last-child:nth-child(3n+1){grid-column:1/-1}
 .dcard{background:var(--surface);border:1px solid var(--bd);padding:20px;cursor:pointer;transition:all 0.15s;position:relative}
 .dcard:hover{border-color:var(--accent);background:var(--accent-dim)}
 .dcard.selected{border:2px solid var(--accent);background:var(--accent-dim)}
@@ -208,6 +209,8 @@ footer{background:var(--ink);border-top:1px solid rgba(255,255,255,0.06);padding
   .sidebar{display:none}
   .wizard-main{padding:24px 16px}
   .domain-grid,.model-grid{grid-template-columns:1fr 1fr}
+  .domain-grid .dcard:last-child:nth-child(3n+1){grid-column:auto}
+  .domain-grid .dcard:last-child:nth-child(odd){grid-column:1/-1}
   .template-grid,.ds-grid{grid-template-columns:1fr 1fr}
   footer{padding:16px}
 }
@@ -279,6 +282,11 @@ footer{background:var(--ink);border-top:1px solid rgba(255,255,255,0.06);padding
         <div class="step-desc">Select the industry vertical your agent will operate in. This loads the right templates, guardrails, and compliance defaults for your use case.</div>
       </div>
       <div class="domain-grid">
+        <div class="dcard" onclick="selectDomain(this,'Service Agent','🛎')">
+          <div class="dcard-icon">🛎</div>
+          <div class="dcard-name">Service Agent</div>
+          <div class="dcard-desc">Customer support, bookings and appointments, service quotes, complaints and follow-up</div>
+        </div>
         <div class="dcard" onclick="selectDomain(this,'Finance','💼')">
           <div class="dcard-icon">💼</div>
           <div class="dcard-name">Finance</div>
@@ -620,6 +628,12 @@ const state = {
 
 // ── Templates per domain ──────────────────────────────────────────────────────
 const TEMPLATES = {
+  'Service Agent': [
+    {name:'Customer Support Agent',desc:'Answers customer questions about your services, hours, pricing and policies, and hands off to your team when needed.',prompt:'You are a friendly customer support agent for this business. Answer questions about services, opening hours, pricing, locations and policies using only the information you have been given. Keep answers short and clear. If you do not know something, say so and offer to connect the customer with the team, sharing the phone number or email. Never invent prices, availability or policies.',tags:['FAQ docs','Website','Help desk']},
+    {name:'Booking & Appointment Agent',desc:'Takes booking requests, collects the details your team needs, and explains how scheduling works.',prompt:'You are a booking assistant for this business. Help customers request an appointment: ask which service they need, their preferred date and time, their name and the best phone number or email. Repeat the details back to confirm them. Do not promise a time slot is booked unless the scheduling system confirms it; otherwise tell the customer the team will confirm shortly.',tags:['Calendar','Scheduler','SMS']},
+    {name:'Service Quote Assistant',desc:'Gathers job details and gives price ranges from your published price list.',prompt:'You are a quoting assistant for a service business. Ask questions to understand the job (what is needed, size, location, urgency) and give price ranges only from the published price list you have been given. Always say a final quote comes from the team after they review the job. If a service is not on the price list, collect the details and offer a call back.',tags:['Price list','CRM','Forms']},
+    {name:'Complaint & Follow-up Agent',desc:'Listens to problems with a job or order, logs the details, and routes them to the right person.',prompt:'You are a customer care agent. When a customer reports a problem, acknowledge it calmly, ask for their name, contact details, what happened and when, and any order or job number. Summarise the issue back to them, explain what happens next and how soon they will hear from the team. Do not admit fault, offer refunds or make promises you are not authorised to make; escalate urgent or safety issues right away.',tags:['Ticketing','Email','CRM']},
+  ],
   'Finance': [
     {name:'Portfolio Assistant',desc:'Answers questions about portfolio performance, allocation, and risk based on your data.',prompt:'You are a financial portfolio assistant. Analyse portfolio data, explain performance metrics, and provide clear investment summaries. Always cite data sources. Never provide investment advice or recommendations — only analysis.',tags:['CSV data','Bloomberg','Postgres']},
     {name:'Revenue Variance Analyst',desc:'Explains revenue variances vs plan, identifies drivers, and summarises findings.',prompt:'You are a revenue analytics agent. When asked about revenue variances, query the connected data, identify the top 3-5 drivers, and explain them clearly with numbers.',tags:['Snowflake','Salesforce','ERP']},
@@ -658,6 +672,7 @@ const TEMPLATES = {
 };
 
 const TEST_PROMPTS = {
+  'Service Agent':['What are your hours this weekend?','I would like to book an appointment for next Tuesday','How much does a standard service cost?'],
   'Finance':['What was our revenue last quarter?','Show me the top 5 variances vs budget','Any unusual transactions this week?'],
   'Healthcare':['Summarise the last 3 patient intake forms','Are there any pending claims over 30 days?','What appointments are scheduled for tomorrow?'],
   'Retail':['What products should I reorder this week?','Show me our best-performing promotions last month','Which customers are most likely to churn?'],
