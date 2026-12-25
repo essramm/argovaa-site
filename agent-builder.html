@@ -115,6 +115,21 @@ nav{position:sticky;top:0;z-index:200;height:54px;display:flex;align-items:cente
 .ds-conn-input{flex:1;background:transparent;border:none;outline:none;font-size:12px;font-family:'DM Mono',monospace;color:var(--mid)}
 .ds-conn-input::placeholder{color:var(--faint)}
 .ds-conn-remove{background:none;border:none;color:var(--faint);cursor:pointer;font-size:14px;padding:0}
+.ds-docs{flex-direction:column;align-items:stretch;gap:12px;padding:14px}
+.ds-docs-head{display:flex;align-items:center;gap:10px}
+.ds-drop{border:1.5px dashed var(--bd);padding:18px;text-align:center;font-size:13px;color:var(--mid);transition:border-color .15s,background .15s}
+.ds-drop.over{border-color:var(--accent);background:var(--accent-dim)}
+.ds-drop-btn{display:inline-block;background:var(--accent);color:#fff;font-size:13px;font-weight:500;padding:8px 14px;cursor:pointer;margin-bottom:8px}
+.ds-drop-btn:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+.ds-drop-btn input{position:absolute;width:1px;height:1px;opacity:0}
+.ds-drop small{display:block;color:var(--faint);font-size:11px;margin-top:4px}
+.doc-list{display:flex;flex-direction:column;gap:6px}
+.doc-row{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--ink);border-top:1px solid var(--bd);padding-top:6px}
+.doc-row .doc-name{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.doc-row .doc-meta{color:var(--mid);font-size:11px}
+.doc-row .doc-meta.err{color:#c0392b}
+.doc-total{font-size:11px;color:var(--mid)}
+.doc-total.warn{color:#b45309}
 
 /* MODEL CARDS */
 .model-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
@@ -641,6 +656,7 @@ const state = {
   systemPrompt: '',
   model: '',
   dataSources: [],
+  docs: [],
   agentId: '',
 };
 
@@ -796,6 +812,26 @@ function toggleDS(el, type, icon, label) {
   if(isSelected) {
     state.dataSources.push(type);
     const row = document.createElement('div');
+    if (type === 'pdf') {
+      row.className = 'ds-conn ds-docs';
+      row.id = 'conn-pdf';
+      row.innerHTML = `<div class="ds-docs-head"><span class="ds-conn-icon">${icon}</span>
+          <span style="font-family:'DM Mono',monospace;font-size:10px;color:var(--ink);flex:1">${label}</span>
+          <button class="ds-conn-remove" aria-label="Remove PDF / Docs" onclick="removeDS('pdf',this.closest('.ds-conn'),document.querySelector('[onclick*=\\'pdf\\']'))">✕</button></div>
+        <div class="ds-drop" id="doc-drop">
+          <label class="ds-drop-btn">Choose files<input type="file" id="doc-input" multiple accept=".pdf,.docx,.txt,.md,.csv,.html,.htm,.json,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/*"></label>
+          <div>or drag files here</div>
+          <small>PDF, Word (.docx), text, Markdown, CSV or HTML. Your agent answers from what's in them.</small>
+        </div>
+        <div class="doc-list" id="doc-list"></div>
+        <div class="doc-total" id="doc-total"></div>`;
+      const placeholder = conns.querySelector('div[style]:not(.ds-conn)');
+      if (placeholder && !placeholder.closest('.ds-conn')) placeholder.remove();
+      conns.appendChild(row);
+      wireDocs();
+      document.getElementById('sum-datasources').textContent = state.dataSources.length + ' connected';
+      return;
+    }
     row.className = 'ds-conn';
     row.id = 'conn-'+type;
     row.innerHTML = `<span class="ds-conn-icon">${icon}</span>
@@ -814,6 +850,7 @@ function toggleDS(el, type, icon, label) {
 
 function removeDS(type, row, card) {
   state.dataSources = state.dataSources.filter(d => d !== type);
+  if (type === 'pdf') state.docs = [];
   if(row) row.remove();
   if(card) card.classList.remove('selected');
   const conns = document.getElementById('ds-connections');
@@ -821,6 +858,114 @@ function removeDS(type, row, card) {
     conns.innerHTML = '<div style="font-family:DM Mono,monospace;font-size:11px;color:var(--faint);text-align:center;padding:16px">Select data sources above to configure connection strings</div>';
   }
   document.getElementById('sum-datasources').textContent = state.dataSources.length + ' connected';
+}
+
+// ── Documents: read uploaded files in the browser ─────────────────────────────
+const MAX_DOC_CHARS = 30000;   // total across all documents (matches the server limit)
+const MAX_DOC_BYTES = 20 * 1024 * 1024;
+
+function loadScript(src) {
+  return new Promise((ok, fail) => {
+    if (document.querySelector(`script[src="${src}"]`)) return ok();
+    const s = document.createElement('script');
+    s.src = src; s.onload = ok; s.onerror = () => fail(new Error('Could not load the file reader. Check your connection.'));
+    document.head.appendChild(s);
+  });
+}
+
+async function pdfText(file) {
+  const base = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+  await loadScript(base + 'pdf.min.js');
+  pdfjsLib.GlobalWorkerOptions.workerSrc = base + 'pdf.worker.min.js';
+  const pdf = await pdfjsLib.getDocument({ data: await file.arrayBuffer() }).promise;
+  const pages = [];
+  for (let i = 1; i <= pdf.numPages; i++) {
+    const tc = await (await pdf.getPage(i)).getTextContent();
+    pages.push(tc.items.map(it => it.str + (it.hasEOL ? '\n' : ' ')).join(''));
+  }
+  return pages.join('\n\n');
+}
+
+async function docxText(file) {
+  await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js');
+  const zip = await JSZip.loadAsync(await file.arrayBuffer());
+  const xml = zip.file('word/document.xml');
+  if (!xml) throw new Error('This is not a Word .docx file.');
+  const doc = new DOMParser().parseFromString(await xml.async('string'), 'application/xml');
+  const W = 'http://schemas.openxmlformats.org/wordprocessingml/2006/main';
+  return [...doc.getElementsByTagNameNS(W, 'p')].map(p => {
+    let s = '';
+    p.querySelectorAll('*').forEach(n => {
+      if (n.namespaceURI !== W) return;
+      if (n.localName === 't') s += n.textContent;
+      else if (n.localName === 'tab') s += '\t';
+      else if (n.localName === 'br') s += '\n';
+    });
+    return s;
+  }).join('\n');
+}
+
+async function fileText(file) {
+  const name = file.name.toLowerCase();
+  if (file.size > MAX_DOC_BYTES) throw new Error('Too large (over 20 MB).');
+  if (name.endsWith('.pdf') || file.type === 'application/pdf') return pdfText(file);
+  if (name.endsWith('.docx')) return docxText(file);
+  if (name.endsWith('.doc')) throw new Error('Old .doc files aren\'t supported. Save it as .docx or PDF.');
+  if (/\.(html?|xhtml)$/.test(name)) return new DOMParser().parseFromString(await file.text(), 'text/html').body.textContent;
+  if (/\.(txt|md|markdown|csv|tsv|json)$/.test(name) || (file.type || '').startsWith('text/')) return file.text();
+  throw new Error('Unsupported file type. Use PDF, .docx, text, Markdown, CSV or HTML.');
+}
+
+const tidy = s => String(s || '').replace(/\r/g, '').replace(/[ \t\u00a0]+/g, ' ').replace(/ *\n */g, '\n').replace(/\n{3,}/g, '\n\n').trim();
+
+function wireDocs() {
+  const input = document.getElementById('doc-input');
+  const drop = document.getElementById('doc-drop');
+  input.addEventListener('change', () => { addDocs(input.files); input.value = ''; });
+  ['dragenter','dragover'].forEach(e => drop.addEventListener(e, ev => { ev.preventDefault(); drop.classList.add('over'); }));
+  ['dragleave','drop'].forEach(e => drop.addEventListener(e, ev => { ev.preventDefault(); drop.classList.remove('over'); }));
+  drop.addEventListener('drop', ev => addDocs(ev.dataTransfer.files));
+  renderDocs();
+}
+
+async function addDocs(files) {
+  for (const file of [...files]) {
+    const doc = { id: Math.random().toString(36).slice(2), name: file.name, text: '', status: 'reading' };
+    state.docs.push(doc); renderDocs();
+    try {
+      doc.text = tidy(await fileText(file));
+      doc.status = doc.text ? 'ok' : 'empty';
+    } catch (e) {
+      doc.status = 'error'; doc.error = e.message || 'Could not read this file.';
+    }
+    renderDocs();
+  }
+}
+
+function removeDoc(id) { state.docs = state.docs.filter(d => d.id !== id); renderDocs(); }
+
+function knowledgeText() {
+  return state.docs.filter(d => d.status === 'ok')
+    .map(d => `=== ${d.name} ===\n${d.text}`).join('\n\n').slice(0, MAX_DOC_CHARS);
+}
+
+function renderDocs() {
+  const list = document.getElementById('doc-list');
+  if (!list) return;
+  list.innerHTML = state.docs.map(d => {
+    const meta = d.status === 'reading' ? '<span class="doc-meta">Reading…</span>'
+      : d.status === 'ok' ? `<span class="doc-meta">${d.text.length.toLocaleString()} characters</span>`
+      : d.status === 'empty' ? '<span class="doc-meta err">No text found. Scanned PDFs need a text version.</span>'
+      : `<span class="doc-meta err">${escHtml(d.error)}</span>`;
+    return `<div class="doc-row"><span aria-hidden="true">📄</span><span class="doc-name" title="${escHtml(d.name)}">${escHtml(d.name)}</span>${meta}<button class="ds-conn-remove" aria-label="Remove ${escHtml(d.name)}" onclick="removeDoc('${d.id}')">✕</button></div>`;
+  }).join('');
+  const total = state.docs.filter(d => d.status === 'ok').reduce((n, d) => n + d.text.length + d.name.length + 10, 0);
+  const el = document.getElementById('doc-total');
+  const ok = state.docs.filter(d => d.status === 'ok').length;
+  el.className = 'doc-total' + (total > MAX_DOC_CHARS ? ' warn' : '');
+  el.textContent = !ok ? '' : total > MAX_DOC_CHARS
+    ? `${total.toLocaleString()} characters. Only the first ${MAX_DOC_CHARS.toLocaleString()} will be used; remove a file or upload shorter ones to include everything.`
+    : `${ok} document${ok > 1 ? 's' : ''} ready · ${total.toLocaleString()} of ${MAX_DOC_CHARS.toLocaleString()} characters`;
 }
 
 // ── Step 4: Model ─────────────────────────────────────────────────────────────
@@ -882,7 +1027,7 @@ async function sendTest() {
     const res = await fetch('/api/agent-run', {
       method: 'POST',
       headers: {'Content-Type':'application/json'},
-      body: JSON.stringify({ draft: { name: state.agentName || 'Your agent', instructions: agentInstructions() }, messages: testHistory.slice(-20) })
+      body: JSON.stringify({ draft: { name: state.agentName || 'Your agent', instructions: agentInstructions(), knowledge: knowledgeText() }, messages: testHistory.slice(-20) })
     });
     const data = await res.json().catch(() => ({}));
     if (!res.ok || !data.reply) throw new Error(data.error || 'The test agent is unavailable right now.');
@@ -913,6 +1058,7 @@ function renderDeploySummary() {
     {label:'Template', val: state.template || 'Custom'},
     {label:'Model', val: state.model || '—'},
     {label:'Data sources', val: state.dataSources.length + ' connected'},
+    {label:'Documents', val: state.docs.filter(d => d.status === 'ok').length ? state.docs.filter(d => d.status === 'ok').length + ' uploaded' : 'None'},
     {label:'Budget', val: '$' + (document.getElementById('token-budget')?.value || '100') + '/mo'},
     {label:'Guardrails', val: document.getElementById('guardrails')?.value || 'standard'},
     {label:'Human approval', val: document.getElementById('human-approval')?.value || 'no'},
@@ -944,7 +1090,8 @@ async function deployAgent() {
         website,
         greeting: document.getElementById('dep-greeting').value.trim(),
         color: document.getElementById('dep-color').value,
-        template: state.template || state.domain || ''
+        template: state.template || state.domain || '',
+        knowledge: knowledgeText()
       })
     });
     const data = await res.json().catch(() => ({}));
@@ -990,7 +1137,7 @@ function tryWidget() {
 }
 
 function resetWizard() {
-  Object.assign(state, {step:1,domain:'',template:'',agentName:'',systemPrompt:'',model:'',dataSources:[],agentId:'',agentKey:''});
+  Object.assign(state, {step:1,domain:'',template:'',agentName:'',systemPrompt:'',model:'',dataSources:[],docs:[],agentId:'',agentKey:''});
   document.querySelectorAll('.dcard,.tcard,.mcard,.ds-item').forEach(el => el.classList.remove('selected'));
   document.getElementById('sum-domain').textContent = '—';
   document.getElementById('sum-template').textContent = '—';

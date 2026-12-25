@@ -3,7 +3,8 @@
 // Turns an agent built in the agent builder into an embeddable agent.
 //
 //   POST /api/agent-deploy
-//     { name, instructions, website, greeting?, color?, template? }
+//     { name, instructions, website, greeting?, color?, template?, knowledge? }
+//   knowledge: plain text from documents uploaded in the builder (up to 30,000 characters)
 //   -> 200 { id, agentKey, name, website }
 //
 // Only our own site (the builder page) may call this. The returned agentKey goes
@@ -15,6 +16,7 @@ import { sealAgent, cleanDomain, isOwnSite, limited, clientIp } from './_agent-t
 const MAX_NAME = 60;
 const MAX_INSTRUCTIONS = 4000;
 const MAX_GREETING = 240;
+const MAX_KNOWLEDGE = 30000; // text from uploaded documents, kept inside the sealed key
 
 export default async function handler(req, res) {
   const origin = req.headers.origin;
@@ -45,6 +47,7 @@ export default async function handler(req, res) {
   const greeting = String(body.greeting || '').trim().slice(0, MAX_GREETING);
   const color = /^#[0-9a-fA-F]{6}$/.test(body.color || '') ? body.color : '#2f5bff';
   const template = String(body.template || '').trim().slice(0, 80);
+  const knowledge = String(body.knowledge || '').trim().slice(0, MAX_KNOWLEDGE);
 
   if (!name) return res.status(400).json({ error: 'Give your agent a name.' });
   if (!instructions) return res.status(400).json({ error: 'Add instructions for your agent.' });
@@ -55,7 +58,7 @@ export default async function handler(req, res) {
     const agentKey = sealAgent({
       v: 1, id, n: name, p: instructions, d: [website],
       g: greeting || `Hi! I'm ${name}. How can I help you today?`,
-      c: color, t: template, iat: Math.floor(Date.now() / 1000),
+      c: color, t: template, ...(knowledge ? { k: knowledge } : {}), iat: Math.floor(Date.now() / 1000),
     });
     res.setHeader('Cache-Control', 'no-store');
     return res.status(200).json({ id, agentKey, name, website });

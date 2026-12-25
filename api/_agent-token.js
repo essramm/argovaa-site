@@ -39,7 +39,7 @@ export function sealAgent(agent) {
 
 export function openAgent(token) {
   const k = key();
-  if (!k || typeof token !== 'string' || !token.startsWith(PREFIX) || token.length > 12000) return null;
+  if (!k || typeof token !== 'string' || !token.startsWith(PREFIX) || token.length > 60000) return null;
   try {
     const raw = unb64u(token.slice(PREFIX.length));
     const iv = raw.subarray(0, 12);
