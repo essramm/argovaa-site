@@ -123,7 +123,10 @@
   }
 
   function start() {
-    fetch(API + '?agent=' + encodeURIComponent(AGENT))
+    var req = AGENT.length > 6000
+      ? fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ agent: AGENT, info: true }) })
+      : fetch(API + '?agent=' + encodeURIComponent(AGENT));
+    req
       .then(function (r) { if (!r.ok) throw new Error('agent not found'); return r.json(); })
       .then(build)
       .catch(function (e) { console.warn('Skale Labs widget:', e.message); });
