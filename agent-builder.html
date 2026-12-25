@@ -147,6 +147,24 @@ nav{position:sticky;top:0;z-index:200;height:54px;display:flex;align-items:cente
 .src-preview{font-family:'DM Mono',monospace;font-size:11px;color:var(--mid);background:var(--accent-dim);padding:8px 10px;white-space:pre-wrap;max-height:120px;overflow:auto;display:none}
 @media(max-width:700px){.src-form{grid-template-columns:1fr}}
 .doc-total.warn{color:#b45309}
+.acct{border:1px solid var(--bd);background:var(--surface);padding:16px;margin-bottom:18px}
+.acct h4{margin:0 0 4px;font-size:15px;font-weight:600;color:var(--ink)}
+.acct p{margin:0 0 12px;font-size:13px;color:var(--mid);line-height:1.5}
+.acct-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.acct-google{display:inline-flex;align-items:center;gap:8px;background:#fff;color:#1f1f1f;border:1px solid var(--bd);font-size:13px;font-weight:500;padding:9px 14px;cursor:pointer}
+.acct-google:hover{border-color:var(--accent)}
+.acct-or{font-size:12px;color:var(--mid);margin:10px 0 8px}
+.acct input[type=email]{flex:1;min-width:220px;font-size:13px;padding:9px 10px;border:1px solid var(--bd);outline:none;background:#fff;color:var(--ink)}
+.acct input[type=email]:focus{border-color:var(--accent)}
+.acct-send{background:var(--accent);color:#fff;border:none;font-size:13px;font-weight:500;padding:9px 14px;cursor:pointer}
+.acct-send:disabled{opacity:.6;cursor:wait}
+.acct-msg{font-size:12px;margin-top:10px;color:var(--mid)}
+.acct-msg.ok{color:#047857}.acct-msg.err{color:#c0392b}
+.acct-in{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.acct-in b{color:var(--ink)}
+.acct-link{background:none;border:none;color:var(--accent);font-size:12px;cursor:pointer;text-decoration:underline;padding:0}
+.acct-flag{font-size:12px;color:#b45309;margin-top:8px}
+.btn-deploy:disabled{opacity:.5;cursor:not-allowed}
 
 /* MODEL CARDS */
 .model-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
@@ -586,6 +604,29 @@ footer{background:var(--ink);border-top:1px solid rgba(255,255,255,0.06);padding
         <div class="deploy-card">
           <div style="font-family:'Instrument Sans',sans-serif;font-size:20px;color:var(--ink);margin-bottom:16px;font-weight:500;letter-spacing:-0.02em">DEPLOYMENT SUMMARY</div>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--bd);border:1px solid var(--bd);margin-bottom:20px" id="deploy-summary"></div>
+
+          <div class="acct" id="acct">
+            <div id="acct-out">
+              <h4>Sign in to deploy</h4>
+              <p>Use your company email, like you@yourbusiness.com. Personal addresses such as Gmail or Yahoo can't deploy agents.</p>
+              <div class="acct-row">
+                <button type="button" class="acct-google" onclick="acctGoogle()">
+                  <svg width="16" height="16" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>
+                  Continue with Google
+                </button>
+              </div>
+              <div class="acct-or">or get a sign-in link by email</div>
+              <form class="acct-row" onsubmit="event.preventDefault();acctSendLink()">
+                <input type="email" id="acct-email" placeholder="you@yourbusiness.com" autocomplete="email" required aria-label="Company email">
+                <button class="acct-send" id="acct-send" type="submit">Email me a link</button>
+              </form>
+            </div>
+            <div id="acct-in" style="display:none">
+              <div class="acct-in"><span>Deploying as <b id="acct-who"></b></span><button type="button" class="acct-link" onclick="acctSignOut()">Use a different email</button></div>
+              <div class="acct-flag" id="acct-flag" style="display:none"></div>
+            </div>
+            <div class="acct-msg" id="acct-msg" role="status"></div>
+          </div>
           <div class="dep-fields">
             <label class="dep-field"><span>Website where this agent will run <b>*</b></span>
               <input id="dep-website" type="text" placeholder="yourbusiness.com" autocomplete="off"></label>
@@ -597,7 +638,7 @@ footer{background:var(--ink);border-top:1px solid rgba(255,255,255,0.06);padding
           <div class="dep-note">The agent only answers on this website (and its subdomains), so nobody can copy it onto another site.</div>
           <div id="deploy-error" class="dep-error" role="alert"></div>
           <div style="display:flex;gap:10px">
-            <button class="btn-deploy" onclick="deployAgent()" id="deploy-btn" style="display:flex;align-items:center;gap:8px">
+            <button class="btn-deploy" onclick="deployAgent()" id="deploy-btn" disabled title="Sign in first" style="display:flex;align-items:center;gap:8px">
               <span id="deploy-spinner" class="spinner" style="display:none"></span>
               <span id="deploy-text">🚀 Deploy agent</span>
             </button>
@@ -609,7 +650,7 @@ footer{background:var(--ink);border-top:1px solid rgba(255,255,255,0.06);padding
       <div id="post-deploy" style="display:none">
         <div class="success-banner">
           <div class="success-icon">✅</div>
-          <div><div class="success-text">Your agent is ready to add to <span id="dep-site">your website</span></div><div style="font-size:12px;color:var(--mid);margin-top:2px">Copy the code below into your site. It works on any website builder.</div></div>
+          <div><div class="success-text">Your agent is ready to add to <span id="dep-site">your website</span></div><div style="font-size:12px;color:var(--mid);margin-top:2px">Copy the code below into your site. It works on any website builder.</div><div id="dep-owner-note" class="acct-flag" style="display:none"></div></div>
         </div>
 
         <div class="deploy-card">
@@ -1194,9 +1235,11 @@ async function deployAgent() {
   spinner.style.display = 'block';
   text.textContent = 'Deploying...';
   try {
+    const token = window.acctToken ? await window.acctToken() : '';
+    if (!token) throw new Error('Sign in with your company email to deploy.');
     const res = await fetch('/api/agent-deploy', {
       method: 'POST',
-      headers: {'Content-Type':'application/json'},
+      headers: {'Content-Type':'application/json', 'Authorization': 'Bearer ' + token},
       body: JSON.stringify({
         name: state.agentName || 'My agent',
         instructions: agentInstructions(),
@@ -1216,6 +1259,12 @@ async function deployAgent() {
     document.getElementById('widget-code').textContent =
       `<script src="${src}" data-agent="${data.agentKey}" defer><\/script>`;
     document.getElementById('dep-site').textContent = data.website;
+    const mm = document.getElementById('dep-owner-note');
+    if (mm) {
+      mm.textContent = data.domainMatch ? '' : `Your email (${data.owner}) isn't on ${data.website}, so we may contact you to confirm you manage that website.`;
+      mm.style.display = data.domainMatch ? 'none' : 'block';
+    }
+    try { localStorage.removeItem('agent-builder-draft'); } catch (e) {}
 
     document.getElementById('pre-deploy').style.display = 'none';
     document.getElementById('post-deploy').style.display = 'block';
@@ -1227,7 +1276,7 @@ async function deployAgent() {
   } catch (e) {
     errBox.textContent = e.message;
   } finally {
-    btn.disabled = false;
+    btn.disabled = !(window.acctReady && window.acctReady());
     spinner.style.display = 'none';
     text.textContent = '🚀 Deploy agent';
   }
@@ -1286,6 +1335,146 @@ try {
   const s = JSON.parse(localStorage.getItem('argovaa_session')||'{}');
   if(s.name) document.getElementById('nav-user').textContent = '👤 '+s.name;
 } catch(e){}
+</script>
+
+<script type="module">
+// Sign-in for the Deploy step (Firebase: Google, or a sign-in link by email).
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, sendSignInLinkToEmail, isSignInWithEmailLink,
+  signInWithEmailLink, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+
+const app = initializeApp({
+  apiKey: "AIzaSyDGegYZydV4snkEop2v7_npM9sMni30-Ys",
+  authDomain: "argovaa-3df53.firebaseapp.com",
+  projectId: "argovaa-3df53",
+  appId: "1:31247980724:web:67ad37b502019791dc1fe1",
+});
+const auth = getAuth(app);
+const $ = (id) => document.getElementById(id);
+const EMAIL_KEY = 'agent-builder-signin-email';
+const DRAFT_KEY = 'agent-builder-draft';
+const PERSONAL = /@(gmail|googlemail|yahoo|ymail|rocketmail|hotmail|outlook|live|msn|icloud|me|mac|aol|proton|protonmail|pm|gmx|mail|email|zoho|zohomail|yandex|qq|163|126|comcast|att|sbcglobal|verizon|duck|mailinator|yopmail)\.[a-z.]+$/i;
+
+function msg(text, kind = '') { const m = $('acct-msg'); m.textContent = text; m.className = 'acct-msg' + (kind ? ' ' + kind : ''); }
+const personal = (email) => PERSONAL.test(email || '');
+const domainOf = (email) => (email.split('@')[1] || '').toLowerCase();
+
+function websiteFlag() {
+  const u = auth.currentUser; const f = $('acct-flag');
+  if (!u || !u.email || personal(u.email)) { f.style.display = 'none'; return; }
+  let site = ($('dep-website').value || '').trim().toLowerCase().replace(/^https?:\/\//, '').split('/')[0].replace(/^www\./, '');
+  const d = domainOf(u.email);
+  const match = !site || site === d || site.endsWith('.' + d) || d.endsWith('.' + site);
+  f.textContent = match ? '' : `${site} isn't your email's domain (${d}). You can still deploy; we may contact you to confirm you manage that website.`;
+  f.style.display = match ? 'none' : 'block';
+}
+
+function render(user) {
+  const ok = !!(user && user.email && user.emailVerified && !personal(user.email));
+  $('acct-out').style.display = user ? 'none' : 'block';
+  $('acct-in').style.display = user ? 'block' : 'none';
+  if (user) {
+    $('acct-who').textContent = user.email || 'your account';
+    if (personal(user.email)) msg(`${domainOf(user.email)} is a personal email provider. Sign in with your company email to deploy.`, 'err');
+    else if (!user.emailVerified) msg('Confirm your email address first: sign in with Google or an email link.', 'err');
+    else msg('');
+  }
+  const btn = $('deploy-btn');
+  btn.disabled = !ok; btn.title = ok ? '' : 'Sign in with your company email first';
+  websiteFlag();
+}
+
+window.acctReady = () => { const u = auth.currentUser; return !!(u && u.email && u.emailVerified && !personal(u.email)); };
+window.acctToken = async () => (auth.currentUser ? auth.currentUser.getIdToken() : '');
+
+window.acctGoogle = async () => {
+  msg('');
+  try {
+    const p = new GoogleAuthProvider(); p.setCustomParameters({ prompt: 'select_account' });
+    await signInWithPopup(auth, p);
+  } catch (e) {
+    if (e.code === 'auth/popup-closed-by-user' || e.code === 'auth/cancelled-popup-request') return;
+    if (e.code === 'auth/popup-blocked') return msg('Your browser blocked the sign-in window. Allow pop-ups for this site, or use the email link.', 'err');
+    if (e.code === 'auth/unauthorized-domain') return msg(`Sign-in isn't switched on for ${location.hostname} yet. Please contact us and we'll set it up.`, 'err');
+    msg('Google sign-in didn\'t work. Try the email link instead.', 'err');
+  }
+};
+
+function saveDraft() {
+  try {
+    const draft = {
+      at: Date.now(), domain: state.domain, template: state.template, model: state.model,
+      name: $('agent-name').value.trim(), prompt: agentInstructions(), knowledge: knowledgeText(),
+      parts: knowledgeParts().length, website: $('dep-website').value.trim(),
+      greeting: $('dep-greeting').value.trim(), color: $('dep-color').value,
+    };
+    localStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
+  } catch (e) {}
+}
+
+function restoreDraft() {
+  let d = null;
+  try { d = JSON.parse(localStorage.getItem(DRAFT_KEY) || 'null'); } catch (e) {}
+  if (!d || Date.now() - d.at > 24 * 3600 * 1000) return false;
+  Object.assign(state, { domain: d.domain || 'General Business', template: d.template || '', model: d.model || state.model || 'Claude Sonnet' });
+  $('agent-name').value = d.name || ''; $('system-prompt').value = d.prompt || '';
+  updateSummary();
+  if (d.knowledge) state.imports.__saved = { name: `Your data (${d.parts || 1} source${d.parts > 1 ? 's' : ''})`, text: d.knowledge.replace(/^=== [^\n]* ===\n/, '') };
+  $('dep-website').value = d.website || ''; $('dep-greeting').value = d.greeting || ''; if (d.color) $('dep-color').value = d.color;
+  ['sum-domain', 'sum-template', 'sum-model'].forEach((id, i) => { const el = $(id); if (el) el.textContent = [state.domain, state.template || 'Custom', state.model][i]; });
+  state.step = 5; goStep(6);
+  return true;
+}
+
+window.acctSendLink = async () => {
+  const email = $('acct-email').value.trim().toLowerCase();
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return msg('Enter a valid email address.', 'err');
+  if (personal(email)) return msg(`${domainOf(email)} is a personal email provider. Use your company email.`, 'err');
+  const b = $('acct-send'); b.disabled = true; b.textContent = 'Sending…';
+  try {
+    saveDraft();
+    await sendSignInLinkToEmail(auth, email, { url: location.origin + location.pathname + '?signin=1', handleCodeInApp: true });
+    localStorage.setItem(EMAIL_KEY, email);
+    msg(`We sent a sign-in link to ${email}. Open it on this device. Your agent is saved and will be waiting here.`, 'ok');
+  } catch (e) {
+    if (e.code === 'auth/operation-not-allowed') msg('Email links aren\'t switched on yet. Use Continue with Google for now.', 'err');
+    else if (e.code === 'auth/unauthorized-continue-uri' || e.code === 'auth/unauthorized-domain') msg(`Sign-in isn't switched on for ${location.hostname} yet. Please contact us and we'll set it up.`, 'err');
+    else if (e.code === 'auth/quota-exceeded') msg('Too many sign-in emails were sent today. Use Continue with Google, or try tomorrow.', 'err');
+    else msg('Could not send the link. Check the address and try again.', 'err');
+  } finally { b.disabled = false; b.textContent = 'Email me a link'; }
+};
+
+window.acctSignOut = async () => { await signOut(auth); msg(''); };
+
+onAuthStateChanged(auth, render);
+$('dep-website').addEventListener('input', websiteFlag);
+
+// Coming back from the email link: finish signing in and bring the agent back.
+if (isSignInWithEmailLink(auth, location.href)) {
+  const email = localStorage.getItem(EMAIL_KEY);
+  const finish = async (addr) => {
+    try {
+      await signInWithEmailLink(auth, addr, location.href);
+      localStorage.removeItem(EMAIL_KEY);
+      history.replaceState(null, '', location.pathname);
+      const back = restoreDraft();
+      msg(back ? 'You\'re signed in. Your agent is ready to deploy.' : 'You\'re signed in. Build your agent, then deploy it here.', 'ok');
+    } catch (e) {
+      history.replaceState(null, '', location.pathname);
+      msg(e.code === 'auth/invalid-action-code' || e.code === 'auth/expired-action-code'
+        ? 'That sign-in link has expired or was already used. Request a new one.' : 'Sign-in didn\'t finish. Request a new link.', 'err');
+      restoreDraft();
+    }
+  };
+  if (email) finish(email);
+  else {
+    // Link opened on another device or browser: ask for the email to finish.
+    restoreDraft() || (state.step = 5, goStep(6));
+    msg('You opened the link in a different browser. Enter the email address you used, then click Finish signing in.', '');
+    $('acct-send').textContent = 'Finish signing in';
+    $('acct-send').closest('form').onsubmit = (ev) => { ev.preventDefault(); finish($('acct-email').value.trim().toLowerCase()); };
+  }
+}
 </script>
 <script>(function(){var h=document.getElementById('ax-head'),t=document.getElementById('ax-toggle');if(!h||!t)return;t.addEventListener('click',function(){var o=h.classList.toggle('open');t.setAttribute('aria-expanded',o?'true':'false');t.textContent=o?'Close':'Menu';});})();</script>
 </body>
