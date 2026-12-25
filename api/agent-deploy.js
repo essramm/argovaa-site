@@ -11,7 +11,7 @@
 // in the customer's embed snippet; see api/_agent-token.js for how it works.
 
 import crypto from 'node:crypto';
-import { sealAgent, cleanDomain, isOwnSite, limited, clientIp } from './_agent-token.js';
+import { sealAgent, cleanDomain, isOwnSite, limited, clientIp, cleanText } from './_agent-token.js';
 
 const MAX_NAME = 60;
 const MAX_INSTRUCTIONS = 4000;
@@ -42,12 +42,12 @@ export default async function handler(req, res) {
   body = body || {};
 
   const name = String(body.name || '').trim().slice(0, MAX_NAME);
-  const instructions = String(body.instructions || '').trim().slice(0, MAX_INSTRUCTIONS);
+  const instructions = cleanText(String(body.instructions || '').trim().slice(0, MAX_INSTRUCTIONS));
   const website = cleanDomain(body.website);
   const greeting = String(body.greeting || '').trim().slice(0, MAX_GREETING);
   const color = /^#[0-9a-fA-F]{6}$/.test(body.color || '') ? body.color : '#2f5bff';
   const template = String(body.template || '').trim().slice(0, 80);
-  const knowledge = String(body.knowledge || '').trim().slice(0, MAX_KNOWLEDGE);
+  const knowledge = cleanText(String(body.knowledge || '').trim().slice(0, MAX_KNOWLEDGE));
 
   if (!name) return res.status(400).json({ error: 'Give your agent a name.' });
   if (!instructions) return res.status(400).json({ error: 'Add instructions for your agent.' });
