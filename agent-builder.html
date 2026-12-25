@@ -128,7 +128,24 @@ nav{position:sticky;top:0;z-index:200;height:54px;display:flex;align-items:cente
 .doc-row .doc-name{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .doc-row .doc-meta{color:var(--mid);font-size:11px}
 .doc-row .doc-meta.err{color:#c0392b}
-.doc-total{font-size:11px;color:var(--mid)}
+.doc-total{font-size:12px;color:var(--mid);margin-top:10px}
+.src-form{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.src-field{display:flex;flex-direction:column;gap:4px;min-width:0}
+.src-field.wide{grid-column:1/-1}
+.src-field label{font-size:11px;color:var(--mid)}
+.src-field input,.src-field textarea{font-family:'DM Mono',monospace;font-size:12px;color:var(--ink);background:var(--bg,#fff);border:1px solid var(--bd);padding:8px 10px;outline:none;width:100%;box-sizing:border-box}
+.src-field textarea{min-height:54px;resize:vertical}
+.src-field input:focus,.src-field textarea:focus{border-color:var(--accent)}
+.src-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.src-import{background:var(--accent);color:#fff;border:none;font-size:13px;font-weight:500;padding:8px 14px;cursor:pointer}
+.src-import:disabled{opacity:.6;cursor:wait}
+.src-import:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.src-status{font-size:12px;color:var(--mid)}
+.src-status.ok{color:#047857}
+.src-status.err{color:#c0392b}
+.src-hint{font-size:12px;color:var(--mid);line-height:1.5}
+.src-preview{font-family:'DM Mono',monospace;font-size:11px;color:var(--mid);background:var(--accent-dim);padding:8px 10px;white-space:pre-wrap;max-height:120px;overflow:auto;display:none}
+@media(max-width:700px){.src-form{grid-template-columns:1fr}}
 .doc-total.warn{color:#b45309}
 
 /* MODEL CARDS */
@@ -402,9 +419,10 @@ footer{background:var(--ink);border-top:1px solid rgba(255,255,255,0.06);padding
         <div class="ds-item" onclick="toggleDS(this,'slack','💬','Slack')"><div class="ds-icon">💬</div><div class="ds-name">Slack</div></div>
       </div>
 
-      <div class="ds-connections" id="ds-connections">
+      <div class="ds-connections" id="ds-connections" aria-live="polite">
         <div style="font-family:'DM Mono',monospace;font-size:11px;color:var(--faint);text-align:center;padding:16px">Select data sources above to configure connection strings</div>
       </div>
+      <div class="doc-total" id="kb-total" aria-live="polite"></div>
 
       <div style="margin-top:20px;background:rgba(5,150,105,0.06);border:1px solid rgba(5,150,105,0.15);padding:12px 14px;font-size:12px;color:var(--mid)">
         ✓ You can also skip this step and connect data later — your agent will work with general knowledge until data sources are added.
@@ -657,6 +675,7 @@ const state = {
   model: '',
   dataSources: [],
   docs: [],
+  imports: {},
   agentId: '',
 };
 
@@ -823,8 +842,7 @@ function toggleDS(el, type, icon, label) {
           <div>or drag files here</div>
           <small>PDF, Word (.docx), text, Markdown, CSV or HTML. Your agent answers from what's in them.</small>
         </div>
-        <div class="doc-list" id="doc-list"></div>
-        <div class="doc-total" id="doc-total"></div>`;
+        <div class="doc-list" id="doc-list"></div>`;
       const placeholder = conns.querySelector('div[style]:not(.ds-conn)');
       if (placeholder && !placeholder.closest('.ds-conn')) placeholder.remove();
       conns.appendChild(row);
@@ -832,12 +850,9 @@ function toggleDS(el, type, icon, label) {
       document.getElementById('sum-datasources').textContent = state.dataSources.length + ' connected';
       return;
     }
-    row.className = 'ds-conn';
+    row.className = 'ds-conn ds-docs';
     row.id = 'conn-'+type;
-    row.innerHTML = `<span class="ds-conn-icon">${icon}</span>
-      <span style="font-family:'DM Mono',monospace;font-size:10px;color:var(--ink);min-width:80px">${label}</span>
-      <input class="ds-conn-input" placeholder="${DS_PLACEHOLDERS[type]||'Connection string...'}" oninput="state.dataSources.includes('${type}') || state.dataSources.push('${type}')">
-      <button class="ds-conn-remove" onclick="removeDS('${type}',this.closest('.ds-conn'),document.querySelector('[onclick*=\\'${type}\\']'))">✕</button>`;
+    row.innerHTML = sourceForm(type, icon, label);
     // Remove placeholder if present
     const placeholder = conns.querySelector('div[style]');
     if(placeholder) placeholder.remove();
@@ -851,6 +866,7 @@ function toggleDS(el, type, icon, label) {
 function removeDS(type, row, card) {
   state.dataSources = state.dataSources.filter(d => d !== type);
   if (type === 'pdf') state.docs = [];
+  delete state.imports[type];
   if(row) row.remove();
   if(card) card.classList.remove('selected');
   const conns = document.getElementById('ds-connections');
@@ -858,6 +874,108 @@ function removeDS(type, row, card) {
     conns.innerHTML = '<div style="font-family:DM Mono,monospace;font-size:11px;color:var(--faint);text-align:center;padding:16px">Select data sources above to configure connection strings</div>';
   }
   document.getElementById('sum-datasources').textContent = state.dataSources.length + ' connected';
+  renderTotal();
+}
+
+// ── Connectors: import a snapshot of each source ─────────────────────────────
+const SOURCE_FIELDS = {
+  s3: { fields: [
+      ['location', 'Bucket and folder', 's3://your-bucket/folder/', 'wide'],
+      ['region', 'Region (optional)', 'us-east-1'],
+      ['accessKeyId', 'Access key ID (only for private buckets)', 'AKIA…'],
+      ['secretAccessKey', 'Secret access key', '', 'secret'] ],
+    hint: 'Reads text files (txt, csv, json, md, html, xml, yaml) in that folder. Public buckets need no key; for a private bucket use a key that can only read it (s3:ListBucket, s3:GetObject).' },
+  pg: { fields: [
+      ['conn', 'Connection string', 'postgresql://user:password@host:5432/database', 'wide secret'],
+      ['query', 'Query (optional)', 'SELECT name, price FROM services', 'wide area'] ],
+    hint: 'Leave the query empty to import the first 50 rows of up to 10 tables. Queries run read-only. Use a database user that can only read.' },
+  mysql: { fields: [
+      ['conn', 'Connection string', 'mysql://user:password@host:3306/database', 'wide secret'],
+      ['query', 'Query (optional)', 'SELECT name, stock FROM parts', 'wide area'] ],
+    hint: 'Leave the query empty to import the first 50 rows of up to 10 tables. Queries run read-only. Use a database user that can only read.' },
+  mongo: { fields: [
+      ['conn', 'Connection string', 'mongodb+srv://user:password@cluster.mongodb.net/', 'wide secret'],
+      ['database', 'Database (optional)', 'shop'],
+      ['collection', 'Collection (optional)', 'customers'],
+      ['filter', 'Filter (optional, JSON)', '{"city": "Danville"}', 'wide'] ],
+    hint: 'Leave the collection empty to import 50 documents from up to 10 collections. In MongoDB Atlas, allow access from anywhere (0.0.0.0/0) under Network Access, or the import cannot connect.' },
+  sheets: { fields: [ ['url', 'Google Sheets link', 'https://docs.google.com/spreadsheets/d/…', 'wide'] ],
+    hint: 'In Google Sheets, click Share and set General access to "Anyone with the link" (Viewer). The tab in the link is the one imported.' },
+  api: { fields: [
+      ['url', 'Endpoint (GET)', 'https://api.yourservice.com/v1/faq', 'wide'],
+      ['headerName', 'Header name (optional)', 'Authorization'],
+      ['headerValue', 'Header value', 'Bearer …', 'secret'] ],
+    hint: 'The builder calls this address once and saves the response. JSON lists become tables.' },
+  slack: { fields: [
+      ['token', 'Bot User OAuth Token', 'xoxb-…', 'secret'],
+      ['channel', 'Channel', '#support or C0123ABCD'] ],
+    hint: 'Create a Slack app with the channels:history, channels:read and users:read scopes, install it, then type /invite @your-app in the channel. Imports the last 200 messages.' },
+};
+
+function sourceForm(type, icon, label) {
+  const spec = SOURCE_FIELDS[type];
+  const f = spec.fields.map(([key, lab, ph, opts = '']) => {
+    const id = `src-${type}-${key}`;
+    const input = opts.includes('area')
+      ? `<textarea id="${id}" placeholder="${escHtml(ph)}" spellcheck="false"></textarea>`
+      : `<input id="${id}" type="${opts.includes('secret') ? 'password' : 'text'}" placeholder="${escHtml(ph)}" autocomplete="off" spellcheck="false">`;
+    return `<div class="src-field${opts.includes('wide') ? ' wide' : ''}"><label for="${id}">${lab}</label>${input}</div>`;
+  }).join('');
+  return `<div class="ds-docs-head"><span class="ds-conn-icon">${icon}</span>
+      <span style="font-family:'DM Mono',monospace;font-size:10px;color:var(--ink);flex:1">${label}</span>
+      <button class="ds-conn-remove" aria-label="Remove ${label}" onclick="removeDS('${type}',this.closest('.ds-conn'),document.querySelector('[onclick*=\\'${type}\\']'))">✕</button></div>
+    <div class="src-form">${f}</div>
+    <div class="src-hint">${spec.hint}</div>
+    <div class="src-actions"><button class="src-import" id="src-${type}-btn" onclick="importSource('${type}')">Import</button>
+      <span class="src-status" id="src-${type}-status" role="status"></span></div>
+    <div class="src-preview" id="src-${type}-preview"></div>`;
+}
+
+async function importSource(type) {
+  const body = { type };
+  for (const [key] of SOURCE_FIELDS[type].fields) body[key] = document.getElementById(`src-${type}-${key}`).value.trim();
+  const btn = document.getElementById(`src-${type}-btn`);
+  const st = document.getElementById(`src-${type}-status`);
+  const pv = document.getElementById(`src-${type}-preview`);
+  btn.disabled = true; btn.textContent = 'Importing…';
+  st.className = 'src-status'; st.textContent = '';
+  try {
+    const res = await fetch('/api/agent-source', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || !data.text) throw new Error(data.error || 'Import failed. Please try again.');
+    state.imports[type] = { name: data.name, text: data.text };
+    st.className = 'src-status ok';
+    st.textContent = `Imported ${data.name} · ${data.chars.toLocaleString()} characters${data.truncated ? ' (cut to fit)' : ''}`;
+    pv.textContent = data.text.slice(0, 1200) + (data.text.length > 1200 ? '\n…' : '');
+    pv.style.display = 'block';
+    btn.textContent = 'Import again';
+  } catch (e) {
+    delete state.imports[type];
+    st.className = 'src-status err'; st.textContent = e.message;
+    pv.style.display = 'none';
+    btn.textContent = 'Import';
+  } finally {
+    btn.disabled = false;
+    renderTotal();
+  }
+}
+
+function knowledgeParts() {
+  return [
+    ...state.docs.filter(d => d.status === 'ok').map(d => ({ name: d.name, text: d.text })),
+    ...Object.values(state.imports),
+  ];
+}
+
+function renderTotal() {
+  const el = document.getElementById('kb-total');
+  if (!el) return;
+  const parts = knowledgeParts();
+  const total = parts.reduce((n, d) => n + d.text.length + d.name.length + 10, 0);
+  el.className = 'doc-total' + (total > MAX_DOC_CHARS ? ' warn' : '');
+  el.textContent = !parts.length ? '' : total > MAX_DOC_CHARS
+    ? `${total.toLocaleString()} characters across your data. Only the first ${MAX_DOC_CHARS.toLocaleString()} will be used; remove a source or narrow a query to include everything.`
+    : `Your agent will answer from ${parts.length} source${parts.length > 1 ? 's' : ''} · ${total.toLocaleString()} of ${MAX_DOC_CHARS.toLocaleString()} characters`;
 }
 
 // ── Documents: read uploaded files in the browser ─────────────────────────────
@@ -946,7 +1064,7 @@ async function addDocs(files) {
 function removeDoc(id) { state.docs = state.docs.filter(d => d.id !== id); renderDocs(); }
 
 function knowledgeText() {
-  return state.docs.filter(d => d.status === 'ok')
+  return knowledgeParts()
     .map(d => `=== ${d.name} ===\n${d.text}`).join('\n\n').slice(0, MAX_DOC_CHARS).replace(/[\uD800-\uDBFF]$/, '');
 }
 
@@ -960,13 +1078,7 @@ function renderDocs() {
       : `<span class="doc-meta err">${escHtml(d.error)}</span>`;
     return `<div class="doc-row"><span aria-hidden="true">📄</span><span class="doc-name" title="${escHtml(d.name)}">${escHtml(d.name)}</span>${meta}<button class="ds-conn-remove" aria-label="Remove ${escHtml(d.name)}" onclick="removeDoc('${d.id}')">✕</button></div>`;
   }).join('');
-  const total = state.docs.filter(d => d.status === 'ok').reduce((n, d) => n + d.text.length + d.name.length + 10, 0);
-  const el = document.getElementById('doc-total');
-  const ok = state.docs.filter(d => d.status === 'ok').length;
-  el.className = 'doc-total' + (total > MAX_DOC_CHARS ? ' warn' : '');
-  el.textContent = !ok ? '' : total > MAX_DOC_CHARS
-    ? `${total.toLocaleString()} characters. Only the first ${MAX_DOC_CHARS.toLocaleString()} will be used; remove a file or upload shorter ones to include everything.`
-    : `${ok} document${ok > 1 ? 's' : ''} ready · ${total.toLocaleString()} of ${MAX_DOC_CHARS.toLocaleString()} characters`;
+  renderTotal();
 }
 
 // ── Step 4: Model ─────────────────────────────────────────────────────────────
@@ -1059,7 +1171,7 @@ function renderDeploySummary() {
     {label:'Template', val: state.template || 'Custom'},
     {label:'Model', val: state.model || '—'},
     {label:'Data sources', val: state.dataSources.length + ' connected'},
-    {label:'Documents', val: state.docs.filter(d => d.status === 'ok').length ? state.docs.filter(d => d.status === 'ok').length + ' uploaded' : 'None'},
+    {label:'Knowledge', val: knowledgeParts().length ? knowledgeParts().length + ' source' + (knowledgeParts().length > 1 ? 's' : '') + ' imported' : 'None'},
     {label:'Budget', val: '$' + (document.getElementById('token-budget')?.value || '100') + '/mo'},
     {label:'Guardrails', val: document.getElementById('guardrails')?.value || 'standard'},
     {label:'Human approval', val: document.getElementById('human-approval')?.value || 'no'},
@@ -1138,7 +1250,7 @@ function tryWidget() {
 }
 
 function resetWizard() {
-  Object.assign(state, {step:1,domain:'',template:'',agentName:'',systemPrompt:'',model:'',dataSources:[],docs:[],agentId:'',agentKey:''});
+  Object.assign(state, {step:1,domain:'',template:'',agentName:'',systemPrompt:'',model:'',dataSources:[],docs:[],imports:{},agentId:'',agentKey:''});
   document.querySelectorAll('.dcard,.tcard,.mcard,.ds-item').forEach(el => el.classList.remove('selected'));
   document.getElementById('sum-domain').textContent = '—';
   document.getElementById('sum-template').textContent = '—';
@@ -1149,6 +1261,7 @@ function resetWizard() {
   document.getElementById('pre-deploy').style.display = 'block';
   document.getElementById('post-deploy').style.display = 'none';
   document.getElementById('ds-connections').innerHTML = '<div style="font-family:DM Mono,monospace;font-size:11px;color:var(--faint);text-align:center;padding:16px">Select data sources above to configure connection strings</div>';
+  renderTotal();
   goStep(1);
 }
 
