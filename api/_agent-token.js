@@ -18,6 +18,14 @@ import zlib from 'node:zlib';
 
 const PREFIX = 'ag1.';
 
+// Removes characters the model API rejects: half of a two-part character (often
+// left by PDF extraction or by cutting text at a length limit) and control codes.
+export function cleanText(s) {
+  return String(s || '')
+    .replace(/[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/g, '')
+    .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '');
+}
+
 function key() {
   const base = process.env.AGENT_TOKEN_SECRET || process.env.LIVEKIT_API_SECRET;
   if (!base) return null;

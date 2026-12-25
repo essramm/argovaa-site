@@ -15,7 +15,7 @@
 // Env: AGENTS_LITELLM_API_KEY (falls back to LITELLM_API_KEY), LITELLM_BASE_URL,
 //      AGENTS_MODEL (default claude-haiku-5-5).
 
-import { openAgent, originAllowed, isOwnSite, limited, clientIp } from './_agent-token.js';
+import { openAgent, originAllowed, isOwnSite, limited, clientIp, cleanText } from './_agent-token.js';
 
 const MAX_MESSAGES = 20;
 const MAX_CHARS = 1500;
@@ -56,7 +56,7 @@ function cleanMessages(raw) {
   const msgs = raw
     .slice(-MAX_MESSAGES)
     .filter((m) => m && (m.role === 'user' || m.role === 'assistant') && typeof m.content === 'string')
-    .map((m) => ({ role: m.role, content: m.content.slice(0, MAX_CHARS).trim() }))
+    .map((m) => ({ role: m.role, content: cleanText(m.content.slice(0, MAX_CHARS)).trim() }))
     .filter((m) => m.content);
   while (msgs.length && msgs[0].role !== 'user') msgs.shift();
   if (!msgs.length || msgs[msgs.length - 1].role !== 'user') return null;
@@ -151,7 +151,7 @@ export default async function handler(req, res) {
       body: JSON.stringify({
         model: process.env.AGENTS_MODEL || 'claude-haiku-5-5',
         max_tokens: 400,
-        messages: [{ role: 'system', content: `${RULES(agent.n, site)}\n${agent.p}${docsBlock(agent.k)}` }, ...messages],
+        messages: [{ role: 'system', content: cleanText(`${RULES(agent.n, site)}\n${agent.p}${docsBlock(agent.k)}`) }, ...messages],
         // Shown in Langfuse: one trace per reply, grouped by agent and conversation.
         metadata: {
           trace_name: `agent:${agent.n}`,

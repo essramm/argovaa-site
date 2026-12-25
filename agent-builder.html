@@ -916,7 +916,8 @@ async function fileText(file) {
   throw new Error('Unsupported file type. Use PDF, .docx, text, Markdown, CSV or HTML.');
 }
 
-const tidy = s => String(s || '').replace(/\r/g, '').replace(/[ \t\u00a0]+/g, ' ').replace(/ *\n */g, '\n').replace(/\n{3,}/g, '\n\n').trim();
+const tidy = s => String(s || '')
+  .replace(/[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/g, '').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '').replace(/\r/g, '').replace(/[ \t\u00a0]+/g, ' ').replace(/ *\n */g, '\n').replace(/\n{3,}/g, '\n\n').trim();
 
 function wireDocs() {
   const input = document.getElementById('doc-input');
@@ -946,7 +947,7 @@ function removeDoc(id) { state.docs = state.docs.filter(d => d.id !== id); rende
 
 function knowledgeText() {
   return state.docs.filter(d => d.status === 'ok')
-    .map(d => `=== ${d.name} ===\n${d.text}`).join('\n\n').slice(0, MAX_DOC_CHARS);
+    .map(d => `=== ${d.name} ===\n${d.text}`).join('\n\n').slice(0, MAX_DOC_CHARS).replace(/[\uD800-\uDBFF]$/, '');
 }
 
 function renderDocs() {
