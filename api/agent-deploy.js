@@ -8,12 +8,18 @@
 //   -> 200 { id, agentKey, name, website }
 //
 // Only our own site (the builder page) may call this, signed in with a verified
-// company email (Firebase ID token in the Authorization header). The returned agentKey goes
+// email (Firebase ID token in the Authorization header).
+//
+// Personal emails (Gmail, Yahoo…) are allowed unless the env var
+// COMPANY_EMAIL_ONLY=1 is set; then only company emails can deploy.
+//   GET /api/agent-deploy -> { companyEmailOnly } so the builder can show the rule.
+// The returned agentKey goes
 // in the customer's embed snippet; see api/_agent-token.js for how it works.
 
 import crypto from 'node:crypto';
 import { sealAgent, cleanDomain, isOwnSite, limited, clientIp, cleanText } from './_agent-token.js';
 import { verifyIdToken, bearer, isPersonalEmail, domainMatches } from './_firebase-auth.js';
+const COMPANY_EMAIL_ONLY = process.env.COMPANY_EMAIL_ONLY === '1';
 
 const MAX_NAME = 60;
 const MAX_INSTRUCTIONS = 4000;
@@ -31,6 +37,7 @@ export default async function handler(req, res) {
     res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
     return res.status(204).end();
   }
+  if (req.method === 'GET') return res.status(200).json({ companyEmailOnly: COMPANY_EMAIL_ONLY });
   if (req.method !== 'POST') return res.status(405).json({ error: 'Use POST.' });
   if (!isOwnSite(origin)) return res.status(403).json({ error: 'Not allowed.' });
   if (limited('deploy:' + clientIp(req), 10, 60 * 60 * 1000)) {
@@ -38,11 +45,12 @@ export default async function handler(req, res) {
   }
 
   const user = await verifyIdToken(bearer(req));
-  if (!user) return res.status(401).json({ error: 'Sign in with your company email to deploy.', code: 'signin' });
+  if (!user) return res.status(401).json({ error: 'Sign in to deploy.', code: 'signin' });
   if (!user.email || !user.emailVerified) {
     return res.status(403).json({ error: 'Confirm your email address first, then deploy. Signing in with an email link or Google does this for you.', code: 'verify' });
   }
-  if (isPersonalEmail(user.email)) {
+  const personal = isPersonalEmail(user.email);
+  if (personal && COMPANY_EMAIL_ONLY) {
     return res.status(403).json({ error: `Deploying needs a company email address. ${user.email.split('@')[1]} is a personal email provider. Sign in with your work email, or contact us if your business uses one.`, code: 'personal' });
   }
 
@@ -67,7 +75,7 @@ export default async function handler(req, res) {
   const id = 'ag_' + crypto.randomBytes(5).toString('hex');
   const match = domainMatches(user.email, website);
   // Recorded in the server logs for review until agents are saved to accounts.
-  console.log(JSON.stringify({ event: 'agent_deploy', id, name, website, owner: user.email, uid: user.uid, domainMatch: match, provider: user.provider }));
+  console.log(JSON.stringify({ event: 'agent_deploy', id, name, website, owner: user.email, uid: user.uid, domainMatch: match, personalEmail: personal, provider: user.provider }));
   try {
     const agentKey = sealAgent({
       v: 1, id, n: name, p: instructions, d: [website],
